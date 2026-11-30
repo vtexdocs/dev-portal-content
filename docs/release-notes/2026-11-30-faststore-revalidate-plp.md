@@ -2,8 +2,8 @@
 title: "FastStore: Keep PLP prices and stock up to date with `revalidatePLP`"
 slug: "2026-11-27-faststore-revalidate-plp"
 type: added
-createdAt: "2026-11-27T00:00:00.000Z"
-updatedAt: "2026-11-27T00:00:00.000Z"
+createdAt: "2026-11-30T00:00:00.000Z"
+updatedAt: "2026-11-30T00:00:00.000Z"
 hidden: true
 excerpt: "FastStore now supports the opt-in `revalidatePLP` flag, so stores can set how long Product Listing Pages can be served from cache before they refresh their prices, stock, and product order, keeping that data current for shoppers even between deploys."
 tags:
