@@ -22,4 +22,4 @@ Updating these dependencies keeps your store aligned with the latest security re
 
 ## What needs to be done?
 
-Follow the guide [Next.js and sharp security updates for FastStore stores](https://developers.vtex.com/docs/guides/faststore/security-nextjs-and-sharp-vulnerabilities) to learn more and update your store.
+Follow the guide [Next.js and sharp security updates for FastStore stores](https://developers.vtex.com/docs/guides/faststore/developer-tools-nextjs-and-sharp-vulnerabilities) to learn more and update your store.
