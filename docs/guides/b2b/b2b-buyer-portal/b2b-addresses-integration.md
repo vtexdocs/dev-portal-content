@@ -65,7 +65,7 @@ A B2B address represents a shipping or billing destination owned by a buyer orga
 | Field | Purpose |
 | :---- | :---- |
 | `id` | Address UUID returned on creation. Reuse it as `addressIds` (in recipients) and `auxId` (in locations). The `Id` field returned by `POST` is prefixed (`AD-<uuid>`), use the unprefixed `DocumentId` / `id` value when linking. |
-| `userId` | ID of the buyer organization that owns the address. This is the `id` returned by the [Create contract](https://developers.vtex.com/docs/api-reference/b2b-contracts-api#post-/api/dataentities/CL/documents) request. |
+| `userId` | ID of the buyer organization that owns the address. This is the contract ID without the `CL-` prefix, returned as `id` by the [Create contract](https://developers.vtex.com/docs/api-reference/b2b-contracts-api#post-/api/dataentities/CL/documents) request. |
 
 ### Field constraints
 
