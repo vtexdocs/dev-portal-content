@@ -1,10 +1,10 @@
 ﻿---
 title: "FastStore: Next.js and sharp security updates"
-slug: "2026-12-01-faststore-nextjs-and-sharp-security-updates"
+slug: "2026-11-30-faststore-nextjs-and-sharp-security-updates"
 type: fixed
 excerpt: "Update your FastStore v2, v3, or v4 project to the latest patch release, which includes Next.js and sharp security updates."
-createdAt: "2026-12-01T00:00:00.000Z"
-updatedAt: "2026-12-01T00:00:00.000Z"
+createdAt: "2026-11-30T00:00:00.000Z"
+updatedAt: "2026-11-30T00:00:00.000Z"
 ---
 
 To keep your store secure and avoid vulnerability flags in scanners and audits, update your FastStore project to the latest patch release for your version (v2, v3, or v4). These releases include updated [Next.js](https://nextjs.org) and [`sharp`](https://sharp.pixelplumbing.com) dependencies with the latest security fixes.
