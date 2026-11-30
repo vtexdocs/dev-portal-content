@@ -11,7 +11,7 @@ VTEX recommends keeping your store on the latest patch of your FastStore line. F
 
 ## Instructions
 
-### v4 stores (Next 16)
+### v4 stores (Next.js 16)
 
 `@faststore/core` 4.x depends on `next@^16.4.3` (and `@next/third-parties` in the same range). This version comes in through the core's own dependency, so your store doesn't need to declare `next` in `package.json` or use [`resolutions`](https://classic.yarnpkg.com/lang/en/docs/selective-version-resolutions) for it.
 
@@ -23,16 +23,16 @@ VTEX recommends keeping your store on the latest patch of your FastStore line. F
 3. To confirm the update, run:
 
 ```bash
-yarn why next
+yarn why 
 ```
 
 The dependency tree must show a single version, `16.4.3` or newer within the 16.x line, coming from `@faststore/core`.
 
-If your store added `resolutions` or [`overrides`](https://docs.npmjs.com/cli/v12/configuring-npm/package-json#overrides) for `next`, remove them. Otherwise, your store stays pinned to its current version and doesn't receive the version set by the core.
+If your store added `resolutions` or [`overrides`](https://docs.npmjs.com/cli/v12/configuring-npm/package-json#overrides) for ``, remove them. Otherwise, your store stays pinned to its current version and doesn't receive the version set by the core.
 
-`@faststore/core` and `@faststore/cli` declare Node `>= 20.9.0`, the minimum required by Next 16.4. In WebOps, v4 stores already build on Node 24.
+`@faststore/core` and `@faststore/cli` declare Node `>= 20.9.0`, the minimum required by Next.js 16.4. In WebOps, v4 stores already build on Node 24.
 
-### v2 (Next 12) and v3 (Next 13) stores
+### v2 (Next.js 12) and v3 (Next.js 13) stores
 
 Security fixes for these lines ship in patches of `@faststore/core` 2.x and 3.x, which bump `sharp` to `^0.35.5`.
 
@@ -67,36 +67,36 @@ The practical exposure is low, but the installed version is still flagged by sca
 
 ## Image Optimization with SVG and `sharp`
 
-The SVG RCE ([GHSA-2464-fhr4-w9xw](https://github.com/vercel/next.js/security/advisories/GHSA-2464-fhr4-w9xw)) doesn't live in Next's own code. It comes from `librsvg`, bundled inside `sharp`, the library Next uses to optimize images on Linux glibc ([CVE-2026-96889](https://nvd.nist.gov/vuln/detail/CVE-2026-96889), [GHSA-wq5f-xc86-pv6w](https://github.com/advisories/GHSA-wq5f-xc86-pv6w)). The fix is `sharp >= 0.35.5`. Next 16.4.1 now requires that range.
+The SVG RCE ([GHSA-2464-fhr4-w9xw](https://github.com/vercel/next.js/security/advisories/GHSA-2464-fhr4-w9xw)) doesn't live in Next's own code. It comes from `librsvg`, bundled inside `sharp`, the library Next.js uses to optimize images on Linux glibc ([CVE-2026-96889](https://nvd.nist.gov/vuln/detail/CVE-2026-96889), [GHSA-wq5f-xc86-pv6w](https://github.com/advisories/GHSA-wq5f-xc86-pv6w)). The fix is `sharp >= 0.35.5`. Next.js `16.4.1` now requires that range.
 
-In v4 stores, Next 16.4.3 installs its own `sharp 0.35.5`, and that's the copy the optimizer loads. The same `@faststore/core` release removes the `sharp ^0.32.6` that the core declared without using. As a result, the vulnerable `sharp` disappears from the store's dependency tree and stops appearing in `yarn audit` and scanners.
+In v4 stores, Next.js `16.4.3` installs its own `sharp 0.35.5`, and that's the copy the optimizer loads. The same `@faststore/core` release removes the `sharp ^0.32.6` that the core declared without using. As a result, the vulnerable `sharp` disappears from the store's dependency tree and no longer appears in `yarn audit` or scanners.
 
 If your store's code imports `sharp` directly without declaring it as a dependency, it was relying on the core's copy. With Yarn 1, Next's `sharp 0.35.5` is still accessible at the root of `node_modules`. With strict pnpm, that import breaks. In that case, declare `sharp` in your store's `package.json`.
 
 ## v2 and v3 stores
 
-`@faststore/core` 2.x depends on `next ^12.3.1`, and 3.x depends on `next ^13.5.9`. Neither line received a Next fix for the SVG RCE: the advisory covers `>= 10.0.0, <= 15.5.27`. Next 12 and 13 don't bundle their own `sharp` and instead load the `sharp ^0.32.6` declared by the core.
+`@faststore/core` 2.x depends on `next ^12.3.1`, and 3.x depends on `next ^13.5.9`. Neither line received a Next.js fix for the SVG RCE: the advisory covers `>= 10.0.0, <= 15.5.27`. Next.js `12` and `13` don't bundle their own `sharp` and instead load the `sharp ^0.32.6` declared by the core.
 
 In v2, the `/_next/image` route is active by default. Updating is strongly recommended to apply the latest security fixes. In v3, the core configures its own loader, and the route returns a 404 by default. The update protects stores that customized image handling and clears the warning in scanners. If a customization opened up broad origins in `remotePatterns`, fix that list: the update reduces the risk, but doesn't eliminate it.
 
 The fix ships in patches of `@faststore/core` 2.x and 3.x, which bump `sharp` to `^0.35.5`. To receive the fix, update `@faststore/cli` (or `@faststore/core`) to the new release of your line and trigger a new build in WebOps.
 
-`sharp 0.35.5` requires Node `>= 20.9.0`, and these core versions now declare that minimum. In WebOps, v2 and v3 stores already build on Node 20 or 22, so nothing changes in production. We tested the build and the Next image optimizer for Next 12.3 and Next 13.5 with `sharp 0.35.5` on Node 20, 22, and 24.
+`sharp 0.35.5` requires Node `>= 20.9.0`, and these core versions now declare that minimum. In WebOps, v2 and v3 stores already build on Node 20 or 22, so nothing changes in production. We tested the build and the Next.js image optimizer for Next.js `12.3` and Next.js `13.5` with `sharp 0.35.5` on Node `20`, `22`, and `24`.
 
-Node 18 is out of support. If you still develop locally on it, you need to update, because `yarn install` fails on `sharp`'s own engine check. For v2 and v3, we recommend Node 22: it's the version used by WebOps and by the FastStore CI for these lines, and Next 12 and 13 predate Node 24.
+Node 18 is out of support. If you still develop locally on it, you need to update, because `yarn install` fails on `sharp`'s own engine check. For v2 and v3, we recommend Node 22: it's the version used by WebOps and by the FastStore CI for these lines, and Next.js `12` and `13` predate Node `24`.
 
 The App Router, Server Actions, and `use cache` advisories also don't apply to these versions in the standard flow, for the same reason as v4 stores.
 
 ## 16.4.3 compatibility
 
-The bump doesn't change the contract your store relies on: React 18.2, Node `>= 20.9.0`, and builds with `--webpack` all remain valid. Next 16 notes that React 18 support ends in Next 17. This doesn't break your store now.
+The bump doesn't change the contract your store relies on: React 18.2, Node `>= 20.9.0`, and builds with `--webpack` all remain valid. Next.js `16` notes that React 18 support ends in Next.js `17`. This doesn't break your store now.
 
-We validated `@faststore/core` 4.x with Next 16.4.3 (unit tests, a production build covering all Pages Router routes and `proxy.ts`). We also validated a production store (core 4.2.0): home, listing, PDP, search, and the `/_next/data/{buildId}/{locale}/...` routes all responded correctly.
+We validated `@faststore/core` `4.x` with Next.js `16.4.3` (unit tests, a production build covering all Pages Router routes and `proxy.ts`). We also validated a production store (core `4.2.0`): home, listing, PDP, search, and the `/_next/data/{buildId}/{locale}/...` routes all responded correctly.
 
 Behavior changes worth knowing about:
 
-- Pages Router `/_next/data/*.json` responses bring back `ETag` and `Content-Length` (16.3). A cache sitting in front of these routes may start revalidating.
-- `next dev`'s WebSocket path changes from `/_next/webpack-hmr` to `/_next/hmr` (16.3). This doesn't affect production.
+- Pages Router `/_next/data/*.json` responses bring back `ETag` and `Content-Length` (`16.3`). A cache sitting in front of these routes may start revalidating.
+- `next dev`'s WebSocket path changes from `/_next/webpack-hmr` to `/_next/hmr` (`16.3`). This doesn't affect production.
 - With i18n set to a single default locale, the `/_next/data/{buildId}/...` route without the locale prefix returns 404. This is Pages Router behavior, not something introduced by the bump.
 
 ## Advisories affecting `next@16.2.6`
