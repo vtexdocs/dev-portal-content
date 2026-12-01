@@ -11,11 +11,14 @@ seeAlso:
  - "/docs/guides/changes-in-vtex-features-behavior-to-handle-pii-data"
  - "/docs/guides/limitations-of-the-pii-data-architecture-during-closed-beta"
  - "/docs/guides/data-residency"
+ - "/docs/guides/user-rights-data-erasure"
 ---
 
 >⚠️ **Closed beta:** [Data Protection Plus](https://developers.vtex.com/docs/guides/data-protection-plus) is in closed beta and is only available in select regions.
 >
 > This flow to erase customer data is in **alpha** testing stage, available only for select clients. Do not share this documentation with people outside of your company. If you do not have access yet, please refer to the [Erasing customer data](https://help.vtex.com/en/tutorial/erasing-customer-data--1R9Fn7A06Ifj4R9YD4JTKU) guide instead.
+
+>❗ This API will be deprecated on April 9, 2027. We strongly recommend migrating to the [User Rights API](https://developers.vtex.com/docs/guides/user-rights-data-erasure).
 
 >❗ This feature is part of [VTEX Shield](https://help.vtex.com/en/tutorial/vtex-shield--2CVk6H9eY2CBtHjtDI7BFh), meaning *additional fees may apply.* 
 > 
