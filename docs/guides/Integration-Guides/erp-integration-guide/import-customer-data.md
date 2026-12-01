@@ -39,7 +39,7 @@ Depending on your project’s architecture, it may also be important to:
 
 To register a new customer profile, use the [Create new document](https://developers.vtex.com/docs/api-reference/masterdata-api#post-/api/dataentities/-acronym-/documents) for the `CL` data entity.
 
->❗ When creating a new document, you will receive an `Id` in the response. This identifies the customer in Master Data and will be used later to register addresses associated with that customer. Make sure you save this ID and associate it with the customer’s ID in your source database.
+>❗ When creating a new document, the response returns the customer ID in two forms: `Id`, with the `CL-` prefix, and `DocumentId`, without it. Save the `DocumentId` value, which is also the last segment of `Href`, and associate it with the customer’s ID in your source database. In the following example, it is `b345cbda-e489-11e6-94f4-0ac138d2d42e`. You will use it as `userId` when [registering addresses](#create-new-address).
 
 #### Creating customer profile request example
 
@@ -70,7 +70,8 @@ Response
 ```json
 {
   "Id": "CL-b345cbda-e489-11e6-94f4-0ac138d2d42e",
-  "Href": "http://api.vtex.com/my-store-name/dataentities/CL/documents/b345cbda-e489-11e6-94f4-0ac138d2d42e"
+  "Href": "http://api.vtex.com/my-store-name/dataentities/CL/documents/b345cbda-e489-11e6-94f4-0ac138d2d42e",
+  "DocumentId": "b345cbda-e489-11e6-94f4-0ac138d2d42e"
 }
 ```
 
@@ -78,7 +79,7 @@ Response
 
 To register a new customer address, use the [Create new document](https://developers.vtex.com/docs/api-reference/masterdata-api#post-/api/dataentities/-acronym-/documents) for the `AD` data entity.
 
->⚠️ Note that the `userId` in the request body is the `Id` returned by the API when [creating a customer profile](#create-new-customer-profile). Make sure to send it to associate the address with the corresponding customer.
+>⚠️ Note that the `userId` in the request body is the customer ID without the `CL-` prefix, obtained when [creating a customer profile](#create-new-customer-profile). Make sure to send it to associate the address with the corresponding customer.
 
 #### Creating new address request example
 
@@ -104,7 +105,7 @@ Request body
   "street": "Baker Street",
   "neighborhood": "Upper east side",
   "number": "21",
-  "userId": "7e03m794-a33a-11e9-84rt6-0adfa64s5a8e"
+  "userId": "b345cbda-e489-11e6-94f4-0ac138d2d42e"
 }
 ```
 
