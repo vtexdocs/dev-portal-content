@@ -15,7 +15,7 @@ seeAlso:
 
 >⚠️ **Closed beta:** [Data Protection Plus](https://developers.vtex.com/docs/guides/data-protection-plus) is in closed beta and is only available in select regions.
 >
-> This flow to erase customer data is available only for select accounts using [Data Protection Plus](https://developers.vtex.com/docs/guides/data-protection-plus). Do not share this documentation with people outside of your company. If you do not have access yet, please refer to the [Erasing customer data](https://help.vtex.com/en/tutorial/erasing-customer-data--1R9Fn7A06Ifj4R9YD4JTKU) guide instead.
+> This flow to erase customer data is available only for select accounts using [Data Protection Plus](https://developers.vtex.com/docs/guides/data-protection-plus). Don't share this documentation with people outside of your company. If you do not have access yet, please refer to the [Erasing customer data](https://help.vtex.com/en/docs/tutorials/erasing-customer-data) guide instead.
 
 >❗ This feature is part of [VTEX Shield](https://help.vtex.com/en/tutorial/vtex-shield--2CVk6H9eY2CBtHjtDI7BFh), meaning *additional fees may apply.* 
 > 
@@ -23,7 +23,7 @@ seeAlso:
 >
 > If you are not yet a customer but are interested in this solution, please complete our [contact form](https://vtex.com/us-en/contact/). 
 
-According to data protection policies, such as GDPR and LGPD, companies using customer personal data are required to delete collected information upon the customer's request. Data Subject Rights API allows stores using the [PII data architecture](https://developers.vtex.com/docs/guides/pii-data-architecture) to erase user data collected by Checkout, Orders, VTEX ID and Profile System, without depending on the VTEX Support flow described in the [Erasing customer data](https://help.vtex.com/en/tutorial/erasing-customer-data--1R9Fn7A06Ifj4R9YD4JTKU) guide.
+According to data protection policies, such as GDPR and LGPD, companies using customer personal data are required to delete collected information upon the customer's request. Data Subject Rights API allows stores using the [PII data architecture](https://developers.vtex.com/docs/guides/pii-data-architecture) to erase user data collected by Checkout, Orders, VTEX ID and Profile System, without depending on the VTEX Support flow described in the [Erasing customer data](https://help.vtex.com/en/docs/tutorials/erasing-customer-data) guide.
 
 To begin the data erasing process, make a `POST` request to the [Erase customer data](https://developers.vtex.com/docs/api-reference/data-subject-rights-api#post-/api/user-rights/createAndProcessDeleteUserData) endpoint from the [Data Subject Rights API](https://developers.vtex.com/docs/api-reference/data-subject-rights-api). This action deletes a given customer's data collected in your store by Checkout, Orders, VTEX ID and Profile System.
 
