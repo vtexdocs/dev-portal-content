@@ -658,13 +658,13 @@ Object containing the shipping information of the order: the delivery address, t
 | `address` | Object or null | Main delivery address of the order. See [Address object](#address-object). | See the example above. |
 | `logisticsInfo` | Array of objects | Logistics information. Each object corresponds to an object in the `items` array, based on the respective `itemIndex`. | See the following rows. |
 | `logisticsInfo[].itemIndex` | Integer | Index of the corresponding item in the `items` array, starting at `0`. | `0` |
-| `logisticsInfo[].selectedSla` | String or null | ID of the SLA (shipping option) selected by the customer. If the store uses the [Delivery Options](https://help.vtex.com/en/docs/tutorials/delivery-options-beta) feature, this field returns the delivery option ID selected for this SLA. | `"Normal"` |
+| `logisticsInfo[].selectedSla` | String or null | ID of the SLA (shipping option) selected by the customer. If the store uses the [Delivery Options](https://help.vtex.com/en/docs/tutorials/delivery-options) feature, this field returns the delivery option ID selected for this SLA. | `"Normal"` |
 | `logisticsInfo[].selectedDeliveryChannel` | String or null | Delivery channel selected by the customer. Possible values are `delivery` and `pickup-in-point`. | `"delivery"` |
 | `logisticsInfo[].addressId` | String or null | ID of the address to which the item will be delivered. | `"666c2e830bd9474ab6f6cc53fb6dd2d2"` |
 | `logisticsInfo[].slas` | Array of objects | SLAs (shipping options) available for the item. | See the following rows. |
-| `logisticsInfo[].slas[].id` | String | SLA ID. If the store uses the [Delivery Options](https://help.vtex.com/en/docs/tutorials/delivery-options-beta) feature, this field returns the delivery option ID, as in `1223d5b4-52a4-442f-ab23-01345b60be48`. | `"Normal"` |
+| `logisticsInfo[].slas[].id` | String | SLA ID. If the store uses the [Delivery Options](https://help.vtex.com/en/docs/tutorials/delivery-options) feature, this field returns the delivery option ID, as in `1223d5b4-52a4-442f-ab23-01345b60be48`. | `"Normal"` |
 | `logisticsInfo[].slas[].deliveryChannel` | String | Delivery channel of the SLA. Possible values are `delivery` and `pickup-in-point`. | `"delivery"` |
-| `logisticsInfo[].slas[].name` | String | SLA name. If the store uses the [Delivery Options](https://help.vtex.com/en/docs/tutorials/delivery-options-beta) feature, this field displays the delivery option name, as in `Delivery \| BRA \| Up to 30 hours`. | `"Normal"` |
+| `logisticsInfo[].slas[].name` | String | SLA name. If the store uses the [Delivery Options](https://help.vtex.com/en/docs/tutorials/delivery-options) feature, this field displays the delivery option name, as in `Delivery \| BRA \| Up to 30 hours`. | `"Normal"` |
 | `logisticsInfo[].slas[].deliveryIds` | Array of objects | Information on each delivery that composes the SLA. | See the following rows. |
 | `logisticsInfo[].slas[].deliveryIds[].courierId` | String | Carrier ID. | `"1"` |
 | `logisticsInfo[].slas[].deliveryIds[].warehouseId` | String | Warehouse ID. | `"1_1"` |
@@ -832,7 +832,9 @@ Object containing the payment information of the order: the payment methods avai
   "giftCardMessages": [],
   "availableAccounts": [],
   "availableTokens": [],
-  "availableAssociations": {},
+  "availableAssociations": {
+    "1": ["2"]
+  },
   "transactions": [
     {
       "isActive": true,
@@ -913,7 +915,7 @@ Object containing the payment information of the order: the payment methods avai
 | `giftCardMessages` | Array of strings | Messages related to the gift cards. | `[]` |
 | `availableAccounts` | Array | Saved cards available for the customer. | `[]` |
 | `availableTokens` | Array | Payment tokens available for the customer. | `[]` |
-| `availableAssociations` | Object | Available associations. | `{}` |
+| `availableAssociations` | Object | Payment systems allowed for each cart item. Each key is a cart item (SKU) ID, and each value lists the IDs of the payment systems allowed for that item. Payment system IDs are returned as strings. In accounts that use [payment policies](https://developers.vtex.com/docs/guides/using-payment-policies) or have `availableAssociations` enabled, this field is the source of truth for the payment systems available for the cart. Use it instead of `paymentSystems`, which may omit valid payment systems. This is useful when a shopper pays part of the order with a payment system accepted only by some items (for example, a meal card) and the rest with another payment system. | `{"sku-001": ["4"], "sku-002": ["2", "4"]}` |
 | `transactions` | Array of objects | Transactions related to the order. | See the following rows. |
 | `transactions[].isActive` | Boolean | Indicates whether the transaction is active. | `true` |
 | `transactions[].transactionId` | String | Transaction ID. | `"296D6D245C17437E823EB77E403FC88D"` |
