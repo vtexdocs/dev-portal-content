@@ -1,5 +1,5 @@
 ---
-title: "Erasing customer data"
+title: "Erasing customer data with Data Protection Plus"
 slug: "erasing-customer-data"
 hidden: true
 createdAt: "2023-05-16T09:38:36.446Z"
@@ -15,7 +15,7 @@ seeAlso:
 
 >⚠️ **Closed beta:** [Data Protection Plus](https://developers.vtex.com/docs/guides/data-protection-plus) is in closed beta and is only available in select regions.
 >
-> This flow to erase customer data is in **alpha** testing stage, available only for select clients. Do not share this documentation with people outside of your company. If you do not have access yet, please refer to the [Erasing customer data](https://help.vtex.com/en/tutorial/erasing-customer-data--1R9Fn7A06Ifj4R9YD4JTKU) guide instead.
+> This flow to erase customer data is available only for select accounts using [Data Protection Plus](https://developers.vtex.com/docs/guides/data-protection-plus). Do not share this documentation with people outside of your company. If you do not have access yet, please refer to the [Erasing customer data](https://help.vtex.com/en/tutorial/erasing-customer-data--1R9Fn7A06Ifj4R9YD4JTKU) guide instead.
 
 >❗ This feature is part of [VTEX Shield](https://help.vtex.com/en/tutorial/vtex-shield--2CVk6H9eY2CBtHjtDI7BFh), meaning *additional fees may apply.* 
 > 
