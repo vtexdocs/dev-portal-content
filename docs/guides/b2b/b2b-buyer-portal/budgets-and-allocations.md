@@ -4,7 +4,7 @@ slug: "budgets-and-allocations"
 excerpt: "Learn how to provision budgets and track spendings for B2B organizations using the Budgets API."
 hidden: false
 createdAt: "2026-01-30T00:00:00.000Z"
-updatedAt: "2026-01-30T00:00:00.000Z"
+updatedAt: "2026-12-01T00:00:00.000Z"
 ---
 
 > ⚠️ This feature is only available for stores using B2B Buyer Portal, which is currently available to selected accounts.
@@ -108,21 +108,21 @@ Follow the steps below to create and manage a budget for a given business contex
      
    * Decide which context type and ID will own the budget, for example, contextType \= UNIT, contextId \= "unit-123". For B2B scenarios, contextType must be UNIT.  
    * Ensure the same values are used consistently by all systems that will interact with this budget. 
-2. **Create the budget by calling the** [POST Create budget](http://replace-by-correct-link.create-budget.com/post/api/budgets/-contextType-/-contextId-) **endpoint with the required fields:**
+2. **Create the budget by calling the** [POST Create budget](https://developers.vtex.com/docs/api-reference/budgets-api#post-/api/budgets/-contextType-/-contextId-?endpoint=post-/api/budgets/-contextType-/-contextId-) **endpoint with the required fields:**
    * name, description, and amount required.  
      * cycleConfiguration start and end dates, auto-reset, carry-over.  
      * Optional allocations array if you want to create initial allocations in the same request.
 3. **Store the budget identifier by** saving the returned id and keep it associated with your External Service budget identifier.    
 4. **List and retrieve budgets**
-   * Use [GET List budgets](http://replace-by-correct-link.list-budgets.com/get/api/budgets/-contextType-/-contextId-) to list budgets for a context with pagination.  
-   * Use [GET Get budget](http://replace-by-correct-link.get-budget.com/get/api/budgets/-contextType-/-contextId-/-budgetId-) to retrieve full details, including balance and allocations.
-5. **Update the budget by using the** [PUT Update budget](http://replace-by-correct-link.update-budget.com/put/api/budgets/-contextType-/-contextId-/-budgetId-) endpoint to update fields such as name, description, amount, or cycleConfiguration.
+   * Use [GET List budgets](https://developers.vtex.com/docs/api-reference/budgets-api#get-/api/budgets/-contextType-/-contextId-?endpoint=get-/api/budgets/-contextType-/-contextId-) to list budgets for a context with pagination.  
+   * Use [GET Get budget](https://developers.vtex.com/docs/api-reference/budgets-api#get-/api/budgets/-contextType-/-contextId-/-budgetId-?endpoint=get-/api/budgets/-contextType-/-contextId-/-budgetId-) to retrieve full details, including balance and allocations.
+5. **Update the budget by using the** [PUT Update budget](https://developers.vtex.com/docs/api-reference/budgets-api#put-/api/budgets/-contextType-/-contextId-/-budgetId-?endpoint=put-/api/budgets/-contextType-/-contextId-/-budgetId-) endpoint to update fields such as name, description, amount, or cycleConfiguration.
 6. **Control budget availability**  
      
-   * Use [PUT Update budget status](http://replace-by-correct-link.update-budget-status.com/put/api/budgets/-contextType-/-contextId-/-budgetId-/status) to activate or inactivate a budget.  
-   * Use [DELETE Delete budget](http://replace-by-correct-link.delete-budget.com/delete/api/budgets/-contextType-/-contextId-/-budgetId-) only when you are sure the budget is no longer required.
+   * Use [PUT Update budget status](https://developers.vtex.com/docs/api-reference/budgets-api#put-/api/budgets/-contextType-/-contextId-/-budgetId-/status?endpoint=put-/api/budgets/-contextType-/-contextId-/-budgetId-/status) to activate or inactivate a budget.  
+   * Use [DELETE Delete budget](https://developers.vtex.com/docs/api-reference/budgets-api#delete-/api/budgets/-contextType-/-contextId-/-budgetId-?endpoint=delete-/api/budgets/-contextType-/-contextId-/-budgetId-) only when you are sure the budget is no longer required.
 
-### Request example — Create budget
+### Request example: Create budget
 
 ```shell
 curl -X POST "https://{{accountName}}.{{environment}}.com/api/budgets/UNIT/unit-123" \
@@ -136,7 +136,7 @@ curl -X POST "https://{{accountName}}.{{environment}}.com/api/budgets/UNIT/unit-
   "amount": 50000,
   "cycleConfiguration": {
     "startDate": "2025-04-01T00:00:00.0000000Z",
-    "endDate": "2025-04-08T00:00:00.0000000Z",
+    "endDate": "2025-07-01T00:00:00.0000000Z",
     "autoResetOnPeriodEnd": true,
     "carryOverBalance": true
   },
@@ -173,10 +173,10 @@ curl -X POST "https://{{accountName}}.{{environment}}.com/api/budgets/UNIT/unit-
     },
     "cycleConfiguration": {
         "startDate": "2025-04-01T00:00:00.0000000Z",
-        "endDate": "2025-04-08T00:00:00.0000000Z",
+        "endDate": "2025-07-01T00:00:00.0000000Z",
         "autoResetOnPeriodEnd": true,
         "carryOverBalance": true,
-        "nextRenewal": "2025-04-08T00:00:00.0000000Z"
+        "nextRenewal": "2025-07-01T00:00:00.0000000Z"
     },
     "notificationSettings": {
         "enable": false,
@@ -195,7 +195,7 @@ curl -X POST "https://{{accountName}}.{{environment}}.com/api/budgets/UNIT/unit-
     },
     "status": "ACTIVE",
     "contextType": "UNIT",
-    "contextId": "093f29ac-7a1b-4d6b-a79a-48f89cf73d14"
+    "contextId": "unit-123"
 }
 ```
 
@@ -212,28 +212,28 @@ Allocations allow you to define fine-grained spending rules while still tracking
 
 ### Main endpoints involved
 
-* [POST Create allocations batch](http://replace-by-correct-link.create-allocations-batch.com/post/api/budgets/-contextType-/-contextId-/-budgetId-/allocations/batch)  
-* [GET List budget allocations](http://replace-by-correct-link.list-allocations.com/get/api/budgets/-contextType-/-contextId-/-budgetId-/allocations)  
-* [GET Get allocation](http://replace-by-correct-link.get-allocation.com/get/api/budgets/-contextType-/-contextId-/-budgetId-/allocations/-allocationId-)  
-* [PUT Update allocation](http://replace-by-correct-link.update-allocation.com/put/api/budgets/-contextType-/-contextId-/-budgetId-/allocations/-allocationId-)  
-* [DELETE Delete allocation](http://replace-by-correct-link.delete-allocation.com/delete/api/budgets/-contextType-/-contextId-/-budgetId-/allocations/-allocationId-)
+* [POST Create allocations batch](https://developers.vtex.com/docs/api-reference/budgets-api#post-/api/budgets/-contextType-/-contextId-/-budgetId-/allocations/batch?endpoint=post-/api/budgets/-contextType-/-contextId-/-budgetId-/allocations/batch)  
+* [GET List budget allocations](https://developers.vtex.com/docs/api-reference/budgets-api#get-/api/budgets/-contextType-/-contextId-/-budgetId-/allocations?endpoint=get-/api/budgets/-contextType-/-contextId-/-budgetId-/allocations)  
+* [GET Get allocation](https://developers.vtex.com/docs/api-reference/budgets-api#get-/api/budgets/-contextType-/-contextId-/-budgetId-/allocations/-allocationId-?endpoint=get-/api/budgets/-contextType-/-contextId-/-budgetId-/allocations/-allocationId-)  
+* [PUT Update allocation](https://developers.vtex.com/docs/api-reference/budgets-api#put-/api/budgets/-contextType-/-contextId-/-budgetId-/allocations/-allocationId-?endpoint=put-/api/budgets/-contextType-/-contextId-/-budgetId-/allocations/-allocationId-)  
+* [DELETE Delete allocation](https://developers.vtex.com/docs/api-reference/budgets-api#delete-/api/budgets/-contextType-/-contextId-/-budgetId-/allocations/-allocationId-?endpoint=delete-/api/budgets/-contextType-/-contextId-/-budgetId-/allocations/-allocationId-)
 
 ### Step-by-step
 
 1. **Create allocations for a budget**  
      
-   * Use [POST Create allocations batch](http://replace-by-correct-link.create-allocations-batch.com/post/api/budgets/-contextType-/-contextId-/-budgetId-/allocations/batch).  
+   * Use [POST Create allocations batch](https://developers.vtex.com/docs/api-reference/budgets-api#post-/api/budgets/-contextType-/-contextId-/-budgetId-/allocations/batch?endpoint=post-/api/budgets/-contextType-/-contextId-/-budgetId-/allocations/batch).  
    * The body contains an allocations array. Each allocation includes:  
      * linkedEntity: Linked entity information such as id \= "cost-center-001", type \= "CostCenter".  
      * amount: allocation amount.  
      * referenceId: ID of the related resource, such as a contract.  
      * Optional notificationSettings.
-2. Call the [GET List budget allocations](http://replace-by-correct-link.list-allocations.com/get/api/budgets/-contextType-/-contextId-/-budgetId-/allocations) endpoint to retrieve allocations with pagination.  
-3. **Call the**  [GET Get allocation](http://replace-by-correct-link.get-allocation.com/get/api/budgets/-contextType-/-contextId-/-budgetId-/allocations/-allocationId-) **endpoint to retrieve full allocation details.**
-4. **Call the** [PUT Update allocation](http://replace-by-correct-link.update-allocation.com/put/api/budgets/-contextType-/-contextId-/-budgetId-/allocations/-allocationId-) **endpoint to update fields such as** amount, referenceId, or notificationSettings. 
-5. Call the [DELETE Delete allocation](http://replace-by-correct-link.delete-allocation.com/delete/api/budgets/-contextType-/-contextId-/-budgetId-/allocations/-allocationId-) endpoint to delete an allocation while preserving its history.
+2. Call the [GET List budget allocations](https://developers.vtex.com/docs/api-reference/budgets-api#get-/api/budgets/-contextType-/-contextId-/-budgetId-/allocations?endpoint=get-/api/budgets/-contextType-/-contextId-/-budgetId-/allocations) endpoint to retrieve allocations with pagination.  
+3. **Call the**  [GET Get allocation](https://developers.vtex.com/docs/api-reference/budgets-api#get-/api/budgets/-contextType-/-contextId-/-budgetId-/allocations/-allocationId-?endpoint=get-/api/budgets/-contextType-/-contextId-/-budgetId-/allocations/-allocationId-) **endpoint to retrieve full allocation details.**
+4. **Call the** [PUT Update allocation](https://developers.vtex.com/docs/api-reference/budgets-api#put-/api/budgets/-contextType-/-contextId-/-budgetId-/allocations/-allocationId-?endpoint=put-/api/budgets/-contextType-/-contextId-/-budgetId-/allocations/-allocationId-) **endpoint to update fields such as** amount, referenceId, or notificationSettings. 
+5. Call the [DELETE Delete allocation](https://developers.vtex.com/docs/api-reference/budgets-api#delete-/api/budgets/-contextType-/-contextId-/-budgetId-/allocations/-allocationId-?endpoint=delete-/api/budgets/-contextType-/-contextId-/-budgetId-/allocations/-allocationId-) endpoint to delete an allocation while preserving its history.
 
-### Request example — Create allocations batch
+### Request example: Create allocations batch
 
 ```shell
 curl -X POST "https://{{accountName}}.{{environment}}.com/api/budgets/UNIT/unit-123/ffc4575e-5e5c-420e-bcb7-bf4a271f5d60/allocations/batch" \
@@ -280,24 +280,52 @@ curl -X POST "https://{{accountName}}.{{environment}}.com/api/budgets/UNIT/unit-
 
 ```json
 {
-    "budgetId": "0197c1eb-3f62-73e1-93a2-6fa5d37b74f1",
+    "budgetId": "ffc4575e-5e5c-420e-bcb7-bf4a271f5d60",
     "allocations": [
         {
             "id": "0197c1f8-082a-776a-ade2-992badbcc96a",
-            "budgetId": "0197c1eb-3f62-73e1-93a2-6fa5d37b74f1",
+            "budgetId": "ffc4575e-5e5c-420e-bcb7-bf4a271f5d60",
             "linkedEntity": {
-                "id": "cost-center-001",
-                "type": "CostCenter"
+                "id": "PO-number-2025-001-01",
+                "type": "PO Number"
             },
             "balance": {
-                "amount": 30000,
+                "amount": 2040,
                 "balanceAdjustment": 0,
-                "remaining": 30000
+                "remaining": 2040
             },
             "status": "ACTIVE",
-            "referenceId": "contract-2025-CC001",
+            "referenceId": "21795f6f-5378-11f0-b37f-842fce820b77",
             "contextType": "UNIT",
-            "contextId": "093f29ac-7a1b-4d6b-a79a-48f89cf73d14"
+            "contextId": "unit-123"
+        },
+        {
+            "id": "0197c1f8-082a-776b-9eb4-f9d4822f6c34",
+            "budgetId": "ffc4575e-5e5c-420e-bcb7-bf4a271f5d60",
+            "linkedEntity": {
+                "id": "PO-number-2025-002-02",
+                "type": "PO Number"
+            },
+            "balance": {
+                "amount": 2040,
+                "balanceAdjustment": 0,
+                "remaining": 2040
+            },
+            "notificationSettings": [
+                {
+                    "type": "AMOUNT",
+                    "threshold": 121,
+                    "recipients": [
+                        {
+                            "email": "user1@email.com"
+                        }
+                    ]
+                }
+            ],
+            "status": "ACTIVE",
+            "referenceId": "21795f6f-5378-11f0-b37f-842fce820b77",
+            "contextType": "UNIT",
+            "contextId": "unit-123"
         }
     ]
 }
@@ -317,7 +345,7 @@ Checkout identifies and groups applicable allocations, while OMS processes trans
 
 ### Endpoint involved
 
-* [POST Query allocations](http://replace-by-correct-link.query-allocations.com/post/api/budgets/-contextType-/-contextId-/allocations/query)
+* [POST Query allocations](https://developers.vtex.com/docs/api-reference/budgets-api#post-/api/budgets/-contextType-/-contextId-/allocations/query?endpoint=post-/api/budgets/-contextType-/-contextId-/allocations/query)
 
 ### Instructions
 
@@ -327,7 +355,7 @@ Checkout identifies and groups applicable allocations, while OMS processes trans
      
 3. **Call the Query allocations endpoint**  
      
-   * Use [POST Query allocations](http://replace-by-correct-link.query-allocations.com/post/api/budgets/-contextType-/-contextId-/allocations/query).  
+   * Use [POST Query allocations](https://developers.vtex.com/docs/api-reference/budgets-api#post-/api/budgets/-contextType-/-contextId-/allocations/query?endpoint=post-/api/budgets/-contextType-/-contextId-/allocations/query).  
    * The request body contains an items array with all entities to match.
 
    
@@ -336,7 +364,7 @@ Checkout identifies and groups applicable allocations, while OMS processes trans
      
 5. Pass the result to OMS by including the selected budgetId and allocationId values in the order so that OMS can create transactions.
 
-### Request example — Query allocations
+### Request example: Query allocations
 
 ```shell
 curl -X POST "https://{{accountName}}.{{environment}}.com/api/budgets/UNIT/unit-123/allocations/query" \
@@ -381,7 +409,7 @@ curl -X POST "https://{{accountName}}.{{environment}}.com/api/budgets/UNIT/unit-
             },
             "cycleConfiguration": {
    "startDate": "2025-04-01T00:00:00.0000000Z",
-   "endDate": "2025-04-08T00:00:00.0000000Z",
+   "endDate": "2025-07-01T00:00:00.0000000Z",
    "autoResetOnPeriodEnd": true,
    "carryOverBalance": true
 },
