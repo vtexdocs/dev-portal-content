@@ -3,11 +3,12 @@ title: "VTEX Pick and Pack"
 slug: "vtex-pick-and-pack"
 hidden: false
 createdAt: "2023-04-05T17:08:52.219Z"
-updatedAt: "2026-11-24T00:00:00.000Z"
+updatedAt: "2026-11-26T00:00:00.000Z"
 excerpt: "Check out an overview of VTEX Pick and Pack"
 seeAlso:
   - "/docs/guides/vtex-pick-and-pack-carriers-integration-protocol"
   - "/docs/guides/vtex-pick-and-pack-get-order-status-and-information-api"
+  - "/docs/guides/vtex-pick-and-pack-headless-shipment-api"
 hidePaginationPrevious: false
 hidePaginationNext: false
 ---
