@@ -93,34 +93,34 @@ Use this flow in the following scenarios:
 
 ### Main endpoints involved
 
-* `POST` \- [Create budget](https://developers.vtex.com/docs/api-reference/budgets-api#post-/api/budgets/-contextType-/-contextId-?endpoint=post-/api/budgets/-contextType-/-contextId-)  
-* `GET` \-  [List budgets](https://developers.vtex.com/docs/api-reference/budgets-api#get-/api/budgets/-contextType-/-contextId-?endpoint=get-/api/budgets/-contextType-/-contextId-)  
-* `GET` \-  [Get budget](https://developers.vtex.com/docs/api-reference/budgets-api#get-/api/budgets/-contextType-/-contextId-/-budgetId-?endpoint=get-/api/budgets/-contextType-/-contextId-/-budgetId-)  
-* `PUT` \-  [Update budget](https://developers.vtex.com/docs/api-reference/budgets-api#put-/api/budgets/-contextType-/-contextId-/-budgetId-?endpoint=put-/api/budgets/-contextType-/-contextId-/-budgetId-)  
-* `PUT`  \-  [Update budget status](https://developers.vtex.com/docs/api-reference/budgets-api#put-/api/budgets/-contextType-/-contextId-/-budgetId-/status?endpoint=put-/api/budgets/-contextType-/-contextId-/-budgetId-/status)  
-* `DELETE` \- [Delete budget](https://developers.vtex.com/docs/api-reference/budgets-api#delete-/api/budgets/-contextType-/-contextId-/-budgetId-?endpoint=delete-/api/budgets/-contextType-/-contextId-/-budgetId-)
+- `POST` \- [Create budget](https://developers.vtex.com/docs/api-reference/budgets-api#post-/api/budgets/-contextType-/-contextId-?endpoint=post-/api/budgets/-contextType-/-contextId-)  
+- `GET` \-  [List budgets](https://developers.vtex.com/docs/api-reference/budgets-api#get-/api/budgets/-contextType-/-contextId-?endpoint=get-/api/budgets/-contextType-/-contextId-)  
+- `GET` \-  [Get budget](https://developers.vtex.com/docs/api-reference/budgets-api#get-/api/budgets/-contextType-/-contextId-/-budgetId-?endpoint=get-/api/budgets/-contextType-/-contextId-/-budgetId-)  
+- `PUT` \-  [Update budget](https://developers.vtex.com/docs/api-reference/budgets-api#put-/api/budgets/-contextType-/-contextId-/-budgetId-?endpoint=put-/api/budgets/-contextType-/-contextId-/-budgetId-)  
+- `PUT`  \-  [Update budget status](https://developers.vtex.com/docs/api-reference/budgets-api#put-/api/budgets/-contextType-/-contextId-/-budgetId-/status?endpoint=put-/api/budgets/-contextType-/-contextId-/-budgetId-/status)  
+- `DELETE` \- [Delete budget](https://developers.vtex.com/docs/api-reference/budgets-api#delete-/api/budgets/-contextType-/-contextId-/-budgetId-?endpoint=delete-/api/budgets/-contextType-/-contextId-/-budgetId-)
 
 ### Instructions
 
 Follow the steps below to create and manage a budget for a given business context (for example, a B2B unit) using the Budgets API.
 
 1. **Choose the budget context:**  
-     
-   * Decide which context type and ID will own the budget, for example, contextType \= UNIT, contextId \= "unit-123". For B2B scenarios, contextType must be UNIT.  
-   * Ensure the same values are used consistently by all systems that will interact with this budget. 
+
+   - Decide which context type and ID will own the budget, for example, contextType \= UNIT, contextId \= "unit-123". For B2B scenarios, contextType must be UNIT.  
+   - Ensure the same values are used consistently by all systems that will interact with this budget.
 2. **Create the budget by calling the** [POST Create budget](https://developers.vtex.com/docs/api-reference/budgets-api#post-/api/budgets/-contextType-/-contextId-?endpoint=post-/api/budgets/-contextType-/-contextId-) **endpoint with the required fields:**
-   * name, description, and amount required.  
-     * cycleConfiguration start and end dates, auto-reset, carry-over.  
-     * Optional allocations array if you want to create initial allocations in the same request.
-3. **Store the budget identifier by** saving the returned id and keep it associated with your External Service budget identifier.    
+   - name, description, and amount required.  
+     - cycleConfiguration start and end dates, auto-reset, carry-over.  
+     - Optional allocations array if you want to create initial allocations in the same request.
+3. **Store the budget identifier by** saving the returned id and keep it associated with your External Service budget identifier.
 4. **List and retrieve budgets**
-   * Use [GET List budgets](https://developers.vtex.com/docs/api-reference/budgets-api#get-/api/budgets/-contextType-/-contextId-?endpoint=get-/api/budgets/-contextType-/-contextId-) to list budgets for a context with pagination.  
-   * Use [GET Get budget](https://developers.vtex.com/docs/api-reference/budgets-api#get-/api/budgets/-contextType-/-contextId-/-budgetId-?endpoint=get-/api/budgets/-contextType-/-contextId-/-budgetId-) to retrieve full details, including balance and allocations.
+   - Use [GET List budgets](https://developers.vtex.com/docs/api-reference/budgets-api#get-/api/budgets/-contextType-/-contextId-?endpoint=get-/api/budgets/-contextType-/-contextId-) to list budgets for a context with pagination.  
+   - Use [GET Get budget](https://developers.vtex.com/docs/api-reference/budgets-api#get-/api/budgets/-contextType-/-contextId-/-budgetId-?endpoint=get-/api/budgets/-contextType-/-contextId-/-budgetId-) to retrieve full details, including balance and allocations.
 5. **Update the budget by using the** [PUT Update budget](https://developers.vtex.com/docs/api-reference/budgets-api#put-/api/budgets/-contextType-/-contextId-/-budgetId-?endpoint=put-/api/budgets/-contextType-/-contextId-/-budgetId-) endpoint to update fields such as name, description, amount, or cycleConfiguration.
 6. **Control budget availability**  
-     
-   * Use [PUT Update budget status](https://developers.vtex.com/docs/api-reference/budgets-api#put-/api/budgets/-contextType-/-contextId-/-budgetId-/status?endpoint=put-/api/budgets/-contextType-/-contextId-/-budgetId-/status) to activate or inactivate a budget.  
-   * Use [DELETE Delete budget](https://developers.vtex.com/docs/api-reference/budgets-api#delete-/api/budgets/-contextType-/-contextId-/-budgetId-?endpoint=delete-/api/budgets/-contextType-/-contextId-/-budgetId-) only when you are sure the budget is no longer required.
+
+   - Use [PUT Update budget status](https://developers.vtex.com/docs/api-reference/budgets-api#put-/api/budgets/-contextType-/-contextId-/-budgetId-/status?endpoint=put-/api/budgets/-contextType-/-contextId-/-budgetId-/status) to activate or inactivate a budget.  
+   - Use [DELETE Delete budget](https://developers.vtex.com/docs/api-reference/budgets-api#delete-/api/budgets/-contextType-/-contextId-/-budgetId-?endpoint=delete-/api/budgets/-contextType-/-contextId-/-budgetId-) only when you are sure the budget is no longer required.
 
 ### Request example: Create budget
 
@@ -159,7 +159,7 @@ curl -X POST "https://{{accountName}}.{{environment}}.com/api/budgets/UNIT/unit-
 '
 ```
 
-### Response example
+### Response example: Create budget
 
 ```json
 {
@@ -205,32 +205,32 @@ The allocation management flow subdivides a budget into one or more **allocation
 
 Allocations allow you to define fine-grained spending rules while still tracking the total budget for the broader context.
 
-### When to use this flow
+### When to use the allocation management flow
 
-* To distribute a budget across multiple entities, such as cost centers or projects.  
-* To adjust the amount, status, or notification rules for existing allocations.
+- To distribute a budget across multiple entities, such as cost centers or projects.  
+- To adjust the amount, status, or notification rules for existing allocations.
 
-### Main endpoints involved
+### Allocation management endpoints
 
-* [POST Create allocations batch](https://developers.vtex.com/docs/api-reference/budgets-api#post-/api/budgets/-contextType-/-contextId-/-budgetId-/allocations/batch?endpoint=post-/api/budgets/-contextType-/-contextId-/-budgetId-/allocations/batch)  
-* [GET List budget allocations](https://developers.vtex.com/docs/api-reference/budgets-api#get-/api/budgets/-contextType-/-contextId-/-budgetId-/allocations?endpoint=get-/api/budgets/-contextType-/-contextId-/-budgetId-/allocations)  
-* [GET Get allocation](https://developers.vtex.com/docs/api-reference/budgets-api#get-/api/budgets/-contextType-/-contextId-/-budgetId-/allocations/-allocationId-?endpoint=get-/api/budgets/-contextType-/-contextId-/-budgetId-/allocations/-allocationId-)  
-* [PUT Update allocation](https://developers.vtex.com/docs/api-reference/budgets-api#put-/api/budgets/-contextType-/-contextId-/-budgetId-/allocations/-allocationId-?endpoint=put-/api/budgets/-contextType-/-contextId-/-budgetId-/allocations/-allocationId-)  
-* [DELETE Delete allocation](https://developers.vtex.com/docs/api-reference/budgets-api#delete-/api/budgets/-contextType-/-contextId-/-budgetId-/allocations/-allocationId-?endpoint=delete-/api/budgets/-contextType-/-contextId-/-budgetId-/allocations/-allocationId-)
+- [POST Create allocations batch](https://developers.vtex.com/docs/api-reference/budgets-api#post-/api/budgets/-contextType-/-contextId-/-budgetId-/allocations/batch?endpoint=post-/api/budgets/-contextType-/-contextId-/-budgetId-/allocations/batch)  
+- [GET List budget allocations](https://developers.vtex.com/docs/api-reference/budgets-api#get-/api/budgets/-contextType-/-contextId-/-budgetId-/allocations?endpoint=get-/api/budgets/-contextType-/-contextId-/-budgetId-/allocations)  
+- [GET Get allocation](https://developers.vtex.com/docs/api-reference/budgets-api#get-/api/budgets/-contextType-/-contextId-/-budgetId-/allocations/-allocationId-?endpoint=get-/api/budgets/-contextType-/-contextId-/-budgetId-/allocations/-allocationId-)  
+- [PUT Update allocation](https://developers.vtex.com/docs/api-reference/budgets-api#put-/api/budgets/-contextType-/-contextId-/-budgetId-/allocations/-allocationId-?endpoint=put-/api/budgets/-contextType-/-contextId-/-budgetId-/allocations/-allocationId-)  
+- [DELETE Delete allocation](https://developers.vtex.com/docs/api-reference/budgets-api#delete-/api/budgets/-contextType-/-contextId-/-budgetId-/allocations/-allocationId-?endpoint=delete-/api/budgets/-contextType-/-contextId-/-budgetId-/allocations/-allocationId-)
 
 ### Step-by-step
 
 1. **Create allocations for a budget**  
-     
-   * Use [POST Create allocations batch](https://developers.vtex.com/docs/api-reference/budgets-api#post-/api/budgets/-contextType-/-contextId-/-budgetId-/allocations/batch?endpoint=post-/api/budgets/-contextType-/-contextId-/-budgetId-/allocations/batch).  
-   * The body contains an allocations array. Each allocation includes:  
-     * linkedEntity: Linked entity information such as id \= "cost-center-001", type \= "CostCenter".  
-     * amount: allocation amount.  
-     * referenceId: ID of the related resource, such as a contract.  
-     * Optional notificationSettings.
+
+   - Use [POST Create allocations batch](https://developers.vtex.com/docs/api-reference/budgets-api#post-/api/budgets/-contextType-/-contextId-/-budgetId-/allocations/batch?endpoint=post-/api/budgets/-contextType-/-contextId-/-budgetId-/allocations/batch).  
+   - The body contains an allocations array. Each allocation includes:  
+     - linkedEntity: Linked entity information such as id \= "cost-center-001", type \= "CostCenter".  
+     - amount: allocation amount.  
+     - referenceId: ID of the related resource, such as a contract.  
+     - Optional notificationSettings.
 2. Call the [GET List budget allocations](https://developers.vtex.com/docs/api-reference/budgets-api#get-/api/budgets/-contextType-/-contextId-/-budgetId-/allocations?endpoint=get-/api/budgets/-contextType-/-contextId-/-budgetId-/allocations) endpoint to retrieve allocations with pagination.  
 3. **Call the**  [GET Get allocation](https://developers.vtex.com/docs/api-reference/budgets-api#get-/api/budgets/-contextType-/-contextId-/-budgetId-/allocations/-allocationId-?endpoint=get-/api/budgets/-contextType-/-contextId-/-budgetId-/allocations/-allocationId-) **endpoint to retrieve full allocation details.**
-4. **Call the** [PUT Update allocation](https://developers.vtex.com/docs/api-reference/budgets-api#put-/api/budgets/-contextType-/-contextId-/-budgetId-/allocations/-allocationId-?endpoint=put-/api/budgets/-contextType-/-contextId-/-budgetId-/allocations/-allocationId-) **endpoint to update fields such as** amount, referenceId, or notificationSettings. 
+4. **Call the** [PUT Update allocation](https://developers.vtex.com/docs/api-reference/budgets-api#put-/api/budgets/-contextType-/-contextId-/-budgetId-/allocations/-allocationId-?endpoint=put-/api/budgets/-contextType-/-contextId-/-budgetId-/allocations/-allocationId-) **endpoint to update fields such as** amount, referenceId, or notificationSettings.
 5. Call the [DELETE Delete allocation](https://developers.vtex.com/docs/api-reference/budgets-api#delete-/api/budgets/-contextType-/-contextId-/-budgetId-/allocations/-allocationId-?endpoint=delete-/api/budgets/-contextType-/-contextId-/-budgetId-/allocations/-allocationId-) endpoint to delete an allocation while preserving its history.
 
 ### Request example: Create allocations batch
@@ -276,7 +276,7 @@ curl -X POST "https://{{accountName}}.{{environment}}.com/api/budgets/UNIT/unit-
 
 ```
 
-### Response example
+### Response example: Create allocations batch
 
 ```json
 {
@@ -337,31 +337,29 @@ The checkout allocation lookup flow allows Checkout or any other consuming syste
 
 Checkout identifies and groups applicable allocations, while OMS processes transactions and refunds. If configured, [Order Authorization](https://developers.vtex.com/docs/api-reference/buying-policies-api#post-/commercial-authorizations/-orderAuthId-/callback) can enforce budget rules.
 
-### When to use this flow
+### When to use the checkout allocation lookup flow
 
-* Determine which budgets and allocations should fund a given order.  
-* Centralize budget logic in the Budgets API instead of hardcoding it in Checkout or OMS.  
-* Support complex scenarios where multiple entities determine the applicable budget.
+- Determine which budgets and allocations should fund a given order.  
+- Centralize budget logic in the Budgets API instead of hardcoding it in Checkout or OMS.  
+- Support complex scenarios where multiple entities determine the applicable budget.
 
 ### Endpoint involved
 
-* [POST Query allocations](https://developers.vtex.com/docs/api-reference/budgets-api#post-/api/budgets/-contextType-/-contextId-/allocations/query?endpoint=post-/api/budgets/-contextType-/-contextId-/allocations/query)
+- [POST Query allocations](https://developers.vtex.com/docs/api-reference/budgets-api#post-/api/budgets/-contextType-/-contextId-/allocations/query?endpoint=post-/api/budgets/-contextType-/-contextId-/allocations/query)
 
-### Instructions
+### Checkout allocation lookup instructions
 
 1. Identify the context for the order by determining the contextType and contextId that represent its business context.
 
 2. Identify the relevant entities that influence budget selection, such as user ID, shipping address, and accounting fields like purchase order number or project code, and define for each entity its id and semantic type (for example, User, Address, CostCenter, or PO Number).  
-     
-3. **Call the Query allocations endpoint**  
-     
-   * Use [POST Query allocations](https://developers.vtex.com/docs/api-reference/budgets-api#post-/api/budgets/-contextType-/-contextId-/allocations/query?endpoint=post-/api/budgets/-contextType-/-contextId-/allocations/query).  
-   * The request body contains an items array with all entities to match.
 
-   
+3. **Call the Query allocations endpoint**  
+
+   - Use [POST Query allocations](https://developers.vtex.com/docs/api-reference/budgets-api#post-/api/budgets/-contextType-/-contextId-/allocations/query?endpoint=post-/api/budgets/-contextType-/-contextId-/allocations/query).  
+   - The request body contains an items array with all entities to match.
 
 4. Interpret the response by reading the items array returned by the API, which includes budgetId, allocationId, the linkedEntity, and budget and allocation balance information, and decide how much to deduct from each allocation based on its applicability to the order, item, or address.  
-     
+
 5. Pass the result to OMS by including the selected budgetId and allocationId values in the order so that OMS can create transactions.
 
 ### Request example: Query allocations
@@ -390,7 +388,7 @@ curl -X POST "https://{{accountName}}.{{environment}}.com/api/budgets/UNIT/unit-
   }'
 ```
 
-### Response example
+### Response example: Query allocations
 
 ```json
 {
