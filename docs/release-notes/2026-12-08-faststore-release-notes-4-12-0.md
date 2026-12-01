@@ -1,16 +1,16 @@
 ---
 title: "FastStore Release Notes — Version 4.12.0"
-slug: "2026-12-01-faststore-release-notes-4-12-0"
+slug: "2026-12-08-faststore-release-notes-4-12-0"
 type: improved
 excerpt: "FastStore 4.12.0 adds an optional header Sign up button and fixes My Account, search, cart address, and CMS loading issues"
-createdAt: "2026-12-01T00:00:00.000Z"
-updatedAt: "2026-12-01T00:00:00.000Z"
-hidden: true
+createdAt: "2026-12-08T00:00:00.000Z"
+updatedAt: "2026-12-08T00:00:00.000Z"
+hidden: false
 tags:
   - FastStore
 ---
 
-FastStore `v4.12.0` covers the changes introduced in this minor release after `v4.11.4`. It adds an optional **Sign up** button to the header and merges plugin CMS schemas in `cms-sync` for Content Platform stores. It also fixes issues in My Account, search dropdown labels, cart address coordinates, CMS requests, plugin pages, and analytics page types.
+FastStore `v4.12.0` adds an optional `Sign up` button to the header and merges plugin CMS schemas in `cms-sync` for stores using CMS. It also fixes issues in My Account for B2B Buyer Portal, search dropdown labels, cart address coordinates, CMS requests, plugin pages, and analytics page types.
 
 > ⚠️ Follow the instructions in [Updating the CLI package version](https://developers.vtex.com/docs/guides/faststore/developer-tools-updating-the-cli-package-version) to upgrade to `v4.12.0` and keep your store up-to-date with the following improvements.
 
@@ -22,11 +22,11 @@ The account area of the header, shared by the desktop navbar and the mobile navb
 
 Because the button is off by default, stores that don't enable it see no change. To show it, set `signUp.enabled` to `true` in the Navbar section and set `url` to your organization registration page.
 
-### Merge plugin CMS schemas in `cms-sync` for Content Platform (PR: [#3597](https://github.com/vtex/faststore/pull/3597))
+### Merge plugin CMS schemas in `cms-sync` (PR: [#3597](https://github.com/vtex/faststore/pull/3597))
 
-In Content Platform mode (`contentSource.type` set to `CP`), `cms-sync` now merges the CMS schemas of installed plugins into the schema it publishes. Before this change, plugins couldn't deliver CMS schemas to CP stores, and stores had to copy a plugin's schema by hand. Legacy CMS mode already merged plugin schemas.
+In CMS mode (`contentSource.type` set to `CP`), `cms-sync` now merges the CMS schemas of installed plugins into the schema it publishes. Before this change, plugins couldn't deliver CMS schemas to CP stores, and stores had to copy a plugin's schema by hand. Legacy CMS mode already merged plugin schemas.
 
-Stores on CP that copied a plugin's CMS schema by hand no longer need that copy after upgrading `@faststore/cli`.
+Stores using the CMS that copied a plugin's CMS schema by hand no longer need that copy after upgrading `@faststore/cli`.
 
 ---
 
@@ -36,19 +36,9 @@ Stores on CP that copied a plugin's CMS schema by hand no longer need that copy 
 
 When the session had a postal code but no coordinates, cart validation created the checkout address without `geoCoordinates`. With `api.incrementAddress` set to `false`, Checkout kept that address without coordinates, so it listed no pickup points and pickup-only items came back as `cannotBeDelivered`. Cart validation now looks up the coordinates for the postal code before it creates the address. If the lookup fails, validation continues without coordinates and logs a warning.
 
-No action is required beyond upgrading.
-
 ### Retry CMS responses that can't be parsed or decoded (PR: [#3590](https://github.com/vtex/faststore/pull/3590))
 
 A single bad CMS response, such as a body that isn't valid JSON or a `Content-Encoding` that doesn't match the body, failed every page that depended on it during static generation, because listings fetch their pages together. The CMS client now retries the request once with a cache-busting `cb` query parameter. Retries for the same URL share one cache-busting value per 60-second window, and a URL whose retry also fails isn't retried again for the same window.
-
-No action is required beyond upgrading.
-
-### Load order details for orders without a purchase agent (PR: [#3594](https://github.com/vtex/faststore/pull/3594))
-
-Orders created outside the B2B checkout, such as orders from headless order ingestion, have no purchase agent. On My Account, their order details page redirected to the 404 page, even though the orders list showed them. The `userOrder` resolver now skips the shopper lookup when there is no purchase agent, and a failed authorization or shopper lookup no longer fails the whole order. The "Ordered by" card falls back to the client profile data.
-
-No action is required beyond upgrading.
 
 ### Refresh cached product listing pages with `experimental.revalidatePLP` (PR: [#3595](https://github.com/vtex/faststore/pull/3595))
 
@@ -72,14 +62,6 @@ No other change is needed for plugin pages that already set `appLayout: true`.
 
 Product and home page `page_view` events reached Request Capture without a `type`, so the analytics integration sent them as `otherView` instead of `productView` or `homeView`. The product and home pages now include their page type, so these views are reported with the correct type.
 
-No action is required beyond upgrading.
-
-### Avoid a My Account `/500` when a cached prefetch response is served (PR: [#3609](https://github.com/vtex/faststore/pull/3609))
-
-Fast navigation between My Account links could send shoppers to `/500`. A Next.js prefetch response with an empty body was cached and then served to the real navigation, and the account pages rendered without their props. My Account pages now use full page navigation for their links and recover once from empty page props, and the account sections render safely when they are missing.
-
-No action is required beyond upgrading.
-
 ### List personal and shared cards from separate queries (PR: [#3611](https://github.com/vtex/faststore/pull/3611))
 
 My Account cards (`/pvt/account/cards`) now load the Personal and Shared tabs with separate GraphQL queries. The new `listPersonalCreditCards` query reads `GET /api/saved-cards/credit-card/personal`, and `listCreditCards` reads the shared list. If one query fails, only its tab shows an error state, and the other tab still shows its cards.
@@ -90,4 +72,12 @@ If your store reads `listCreditCards` directly and expects personal cards in the
 
 `useLazyQuery` returned a new `execute` function on every render. Components that listed `execute` in a `useEffect` dependency array re-ran the effect, and sent the request again, on unrelated re-renders. `execute` now keeps the same identity across renders and always runs the latest operation and options.
 
-No action is required beyond upgrading.
+## My Account for B2B Buyer Portal
+
+### Load order details for orders without a purchase agent (PR: [#3594](https://github.com/vtex/faststore/pull/3594))
+
+Orders created outside the B2B checkout, such as orders from headless order ingestion, have no purchase agent. On My Account, their order details page redirected to the 404 page, even though the orders list showed them. The `userOrder` resolver now skips the shopper lookup when there is no purchase agent, and a failed authorization or shopper lookup no longer fails the whole order. The "Ordered by" card falls back to the client profile data.
+
+### Avoid a My Account `/500` when a cached prefetch response is served (PR: [#3609](https://github.com/vtex/faststore/pull/3609))
+
+Fast navigation between My Account links could send shoppers to `/500`. A Next.js prefetch response with an empty body was cached and then served to the real navigation, and the account pages rendered without their props. My Account pages now use full page navigation for their links and recover once from empty page props, and the account sections render safely when they are missing.
