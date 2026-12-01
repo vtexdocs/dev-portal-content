@@ -11,7 +11,7 @@ updatedAt: "2026-11-12T17:00:00.000Z"
 
 This guide shows how to extend My Account by creating your own VTEX IO app. By the end, you'll have a custom page in My Account, reachable from a new link in its menu.
 
-> ⚠️ VTEX doesn't offer support for a customized My Account.
+> ⚠️ VTEX doesn't provide support for a customized My Account.
 
 ## Before you begin
 
@@ -201,7 +201,7 @@ export default BeautyData
 
 ### Step 6 - (Optional) Editing personal information
 
-If you display tailored information inside your customer's profile, you can also let them edit it. The `profile-input-container` extension point lets you do that. It accepts `profile-input` blocks, places your content inside the profile editing form, before the `Toggle business fields` button, and uses the functions you provide to validate and submit that content.
+If you display tailored information inside your customer's profile, you can also let them edit it. The `profile-input-container` extension point allows you to do that. It accepts `profile-input` blocks, places your content inside the profile editing form, before the `Toggle business fields` button, and uses the functions you provide to validate and submit that content.
 
 1. Add `vtex.styleguide` under the `dependencies` field of your `manifest.json` file, since the example below uses its components.
 2. Create the `react/FavColor.js` file with the example below.
@@ -221,7 +221,7 @@ Your component can render form components, text, or any other content. We recomm
 
 When customers click `Submit`, the form works as follows:
 
-1. My Account calls your validation function. It must validate all of your fields and display messages to the user if necessary. If something is invalid, the function must return `false` to halt the submission process. Otherwise, it must return `true`. The function can return the boolean value directly or a `Promise` that resolves to it.
+1. My Account calls your validation function. It must validate all your fields and display messages to the user as needed. If something is invalid, the function must return `false` to halt the submission process. Otherwise, it must return `true`. The function can return the boolean value directly or a `Promise` that resolves to it.
 2. After all validations pass, the form enters the submission state. It sends the default profile information to VTEX databases and calls your submission function so you can do the same.
 
 Don't add user interactions to the submission function. My Account returns to the display page as soon as all the submission functions finish, so customers probably won't notice anything you display.
