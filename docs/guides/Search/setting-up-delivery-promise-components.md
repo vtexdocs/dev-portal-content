@@ -207,7 +207,7 @@ To use Delivery Promise, customers must provide a delivery address early in thei
 
 > ⚠️ Replace values between curly braces according to your scenario.
 
-### Step 5 - Make Delivery Promise live
+### Step 5 - Publish Delivery Promise to production
 
 Once you finish testing, follow the standard release flow to make your theme changes public. For detailed instructions, see [Making your theme content public](https://developers.vtex.com/docs/guides/vtex-io-documentation-making-your-theme-content-public).
 
