@@ -4,16 +4,19 @@ slug: "retrieving-ads"
 excerpt: "Learn how to fetch relevant ads based on context like search terms, categories, or behavior."
 hidden: false
 createdAt: "2025-05-21T13:27:20.000Z"
-updatedAt: "2025-05-21T22:18:24.684Z"
+updatedAt: "2026-12-02T02:38:41.000Z"
 ---
 
-The VTEX Ads API allows you to retrieve three types of ad formats:
+The VTEX Ads API allows you to retrieve four types of ad formats:
 
 - Sponsored products (Product ads)
 - Sponsored brands
 - Banner / Display ads
+- Story ads
 
 Use the `POST` [Get ads](https://developers.vtex.com/docs/api-reference/vtex-ads-api#post-/v1/rma/-publisher_id-) endpoint to fetch both formats through a unified interface.
+
+Story ads need to be enabled for your store through **VTEX Support** first. Once enabled, request them with `"types": ["story"]` and see [Integrating Story ads](https://developers.vtex.com/docs/guides/integrating-story-ads) to show them and send their events.
 
 >ℹ️ Responses are cached for 10 minutes.
 
@@ -183,7 +186,7 @@ The response is a dictionary where:
 
 Sponsored brands campaigns have a different response format that includes brand information and related products.
 
-> 🚧 All events must be triggered for both the ad and its products.
+> ⚠️ All events must be triggered for both the ad and its products.
 
 Request example:
 
