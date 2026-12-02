@@ -7,9 +7,7 @@ createdAt: "2026-XX-XXT12:00:00.000Z"
 excerpt: "Checkout payment method templates are moving to a new model rendered inside an isolated iframe. Custom CSS and JavaScript applied to the content of payment templates must be migrated before each payment method is migrated."
 ---
 
-> ⚠️ This is a breaking change for stores that customize payment templates with CSS or JavaScript. The new model will be rolled out gradually, one group of payment methods at a time, starting on **[DATE]**. Review your customizations before the migration of each payment method you customize.
-
-We're changing how payment method templates are rendered in [Checkout](https://developers.vtex.com/docs/guides/checkout-customization-guide). Payment templates are now loaded dynamically inside an isolated iframe instead of directly in the store's Checkout page. Payment methods will keep working normally, but custom CSS and JavaScript applied directly to the content of payment templates will no longer take effect.
+We're changing how payment method templates are rendered in [Checkout](https://developers.vtex.com/docs/guides/checkout-customization-guide). Payment templates are now loaded dynamically inside an isolated iframe instead of directly in the store's checkout page. Payment methods will keep working normally, but custom CSS and JavaScript applied directly to payment template elements will no longer take effect.
 
 ## What has changed?
 
@@ -21,14 +19,11 @@ Now, payment method templates:
 - Load only the payment methods that your store accepts.
 - Are updated by VTEX without requiring a deploy or a support ticket.
 
-The payment method item in the list of payment methods doesn't change. Customizations that only target the item, such as reordering payment methods or replacing their icons, keep working.
+Because payment template elements now live inside an iframe, CSS selectors and JavaScript in your store's checkout page can't reach them. This affects customizations such as:
 
-Because the content of payment templates now lives inside an iframe, CSS selectors and JavaScript in your store's Checkout page can't reach it. This affects customizations such as:
-
-- Changing colors, fonts, or backgrounds of the payment method content.
-- Hiding the payment method content or part of it, for example, with `display: none`.
+- Changing icons, colors, or backgrounds of a payment method.
+- Hiding payment template elements, for example, with display: none.
 - Injecting content into a payment template, such as warnings or messages.
-- Reading, filling in, or validating fields of the payment method with JavaScript.
 
 Customizations of other Checkout elements outside the payment templates aren't affected.
 
