@@ -1,17 +1,17 @@
 ---
-title: "Delivery filters"
-slug: "delivery-filters"
+title: "Search Delivery Filters"
+slug: "search-delivery-filters"
 hidden: false
 excerpt: "Learn how to let shoppers filter search results by shipping method, Delivery Options, and delivery timeframe in Store Framework and headless stores."
 createdAt: "2026-12-01T00:00:00.000Z"
-updatedAt: "2026-12-01T00:00:00.000Z"
+updatedAt: "2026-12-02T00:00:00.000Z"
 seeAlso:
  - "/docs/guides/setting-up-delivery-promise-components"
  - "/docs/guides/delivery-promise-for-headless-stores"
  - "/docs/guides/faststore/delivery-promise-implementation"
 ---
 
-Delivery filters let shoppers refine search results by how and when they can receive their products. With [Delivery Promise](https://help.vtex.com/en/docs/tutorials/delivery-promise) enabled, shoppers can filter products by shipping method (delivery or pickup), by the [Delivery Options](https://help.vtex.com/en/docs/tutorials/delivery-options) your store offers, such as "Express Delivery", and by delivery timeframe, such as same-day or next-day.
+Search Delivery Filters let shoppers refine search results by how and when they can receive their products. With [Delivery Promise](https://help.vtex.com/en/docs/tutorials/delivery-promise) enabled, shoppers can filter products by shipping method (delivery or pickup), by the [Delivery Options](https://help.vtex.com/en/docs/tutorials/delivery-options) your store offers, such as "Express Delivery", and by delivery timeframe, such as same-day or next-day.
 
 This guide explains how the delivery filters work and how to implement them in [Store Framework](#store-framework-stores) and [headless](#headless-stores) stores. 
 
