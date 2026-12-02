@@ -13,7 +13,7 @@ seeAlso:
 
 Search Delivery Filters let shoppers refine search results by how and when they can receive their products. With [Delivery Promise](https://help.vtex.com/en/docs/tutorials/delivery-promise) enabled, shoppers can filter products by shipping method (delivery or pickup), by the [Delivery Options](https://help.vtex.com/en/docs/tutorials/delivery-options) your store offers, such as "Express Delivery", and by delivery timeframe, such as same-day or next-day.
 
-This guide explains how the delivery filters work and how to implement them in [Store Framework](#store-framework-stores) and [headless](#headless-stores) stores. 
+This guide explains how the delivery filters work and how to implement them in [Store Framework](#store-framework-stores) and [headless](#headless-stores) stores.
 
 > ℹ️ If your store uses FastStore, see [Managing Delivery Promise filters and labels](https://developers.vtex.com/docs/guides/faststore/delivery-promise-implementation#managing-delivery-promise-filters-and-labels).
 
@@ -30,9 +30,9 @@ Delivery filters depend on the shopper's location and on the Delivery Options co
 
 Delivery filters are organized into three groups:
 
-| Group              | What it filters | Example values |
+| Group | What it filters | Example values |
 | ------------------ | --------------- | -------------- |
-| `shipping`         | Products by shipping method. | Delivery, pickup point, nearby pickup |
+| `shipping` | Products by shipping method. | Delivery, pickup point, nearby pickup |
 | `delivery-options` | Products that can be fulfilled by the Delivery Options configured by the merchant in the Admin. | "Express Delivery", "Scheduled Delivery" |
 | `dynamic-estimate` | Products that can be delivered or picked up within a fixed timeframe. | "Same day", "Next day" |
 
