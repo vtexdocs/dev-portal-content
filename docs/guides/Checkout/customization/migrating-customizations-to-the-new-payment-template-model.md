@@ -11,7 +11,7 @@ Checkout payment method templates are moving to a new model, in which the conten
 
 This guide describes how to identify the affected customizations and migrate them. The examples use Pix (`instantPayment`), which is the first payment method to be migrated, but the steps apply to any migrated payment method.
 
-> ⚠️ The migration is gradual. During the adaptation period, payment templates are available in both models, and the previous templates are removed from Checkout one payment method at a time. Make sure your customizations work with both models until the migration of each payment method is complete. For the migration schedule, see the [Checkout: New payment template model may impact CSS and JavaScript customizations](https://developers.vtex.com/updates/release-notes/2026-XX-XX-checkout-new-payment-template-model) release note.
+> ⚠️ The migration is gradual. During the adaptation period, payment templates are available in both models, and the previous templates are removed from Checkout one payment method at a time. Make sure your customizations work with both models until the migration of each payment method is complete. For the migration schedule, see the [Checkout: Change in payment templates may impact CSS and JavaScript customizations](https://developers.vtex.com/updates/release-notes/2026-XX-XX-checkout-change-in-payment-templates-may-impact-css-and-javascript-customizations) release note.
 
 ## How the new model works
 
@@ -39,7 +39,7 @@ If your customizations only use selectors based on the payment method item ID (`
 
 ### Identify the payment methods you customize
 
-List the payment methods that your store customizes and check when each one will be migrated in the [migration schedule](https://developers.vtex.com/updates/release-notes/2026-XX-XX-checkout-new-payment-template-model). Use the adaptation period to update your customizations before the migration of each payment method starts.
+List the payment methods that your store customizes and check when each one will be migrated in the [migration schedule](https://developers.vtex.com/updates/release-notes/2026-XX-XX-checkout-change-in-payment-templates-may-impact-css-and-javascript-customizations). Use the adaptation period to update your customizations before the migration of each payment method starts.
 
 ### Find your customization files
 

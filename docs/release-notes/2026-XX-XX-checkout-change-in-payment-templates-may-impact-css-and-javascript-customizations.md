@@ -1,6 +1,6 @@
 ---
-title: "Checkout: New payment template model may impact CSS and JavaScript customizations"
-slug: "2026-XX-XX-checkout-new-payment-template-model"
+title: "Checkout: Change in payment templates may impact CSS and JavaScript customizations"
+slug: "2026-XX-XX-checkout-change-in-payment-templates-may-impact-css-and-javascript-customizations"
 hidden: true
 type: "deprecated"
 createdAt: "2026-XX-XXT12:00:00.000Z"
