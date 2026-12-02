@@ -8,7 +8,7 @@ excerpt: "Check out an overview of VTEX Pick and Pack"
 seeAlso:
   - "/docs/guides/vtex-pick-and-pack-carriers-integration-protocol"
   - "/docs/guides/vtex-pick-and-pack-get-order-status-and-information-api"
-  - "/docs/guides/vtex-pick-and-pack-headless-shipment-api"
+  - "/docs/guides/implementing-last-mile-without-vtex-pick-and-pack"
 hidePaginationPrevious: false
 hidePaginationNext: false
 ---
