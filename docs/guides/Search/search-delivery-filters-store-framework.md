@@ -60,9 +60,9 @@ To display delivery filters in the search sidebar, configure the [Search Result]
    }
    ```
 
-3. Use the `showDeliveryPromiseFacets` prop to control whether the delivery filters appear in each flexible search layout. By default, the filters appear automatically whenever the page contains a Delivery Promise block, such as the [`shopper-location-setter`](https://developers.vtex.com/docs/guides/setting-up-delivery-promise-components#step-3---display-a-location-selector) block. Set the prop to `true` to show the filters, or to `false` to hide them.
+3. Use the `showDeliveryPromiseFacets` prop to control whether the delivery filters appear in each flexible search layout. By default, the filters appear automatically whenever the page contains a Delivery Promise block, such as the [`shopper-location-setter`](https://developers.vtex.com/docs/guides/setting-up-delivery-promise-components#step-3---display-a-location-selector) block.
 
-   The `showDeliveryPromiseFacets` prop controls the three [filter groups](https://developers.vtex.com/docs/guides/search-delivery-filters#available-filters) (`shipping`, `dynamic-estimate`, and `delivery-options`) together. There is no separate prop for each group. When set to `true`, the prop shows all three groups, as long as the search returns them. When set to `false`, it hides all three. To hide only specific groups, see the `hiddenFacets` configuration in the next item.
+   The `showDeliveryPromiseFacets` prop controls the three [filter groups](https://developers.vtex.com/docs/guides/search-delivery-filters#available-filters) (`shipping`, `dynamic-estimate`, and `delivery-options`) together. There is no separate prop for each group. Set it to `true` to show all three groups, as long as the search returns them, or to `false` to hide all three. To hide only specific groups, see the `hiddenFacets` prop in the next step.
 
    > ℹ️ The `showShippingMethodFacet` prop is deprecated. It still works and has the same effect as `showDeliveryPromiseFacets`, but we recommend using `showDeliveryPromiseFacets` in new implementations.
 
