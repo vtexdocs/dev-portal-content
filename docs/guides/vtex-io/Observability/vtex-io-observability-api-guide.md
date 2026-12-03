@@ -7,8 +7,7 @@ updatedAt: "2026-12-07T12:00:00.000Z"
 excerpt: "Learn how to use the VTEX IO Observability API to query logs and metrics from your VTEX IO apps, with filters, aggregations, and pagination."
 ---
 
-> ⚠️ VTEX IO Observability is currently in beta, which means that VTEX is working to
-improve it. If you have any questions, contact [VTEX Support](https://supporticket.vtex.com/support).
+> ⚠️ VTEX IO Observability is currently in beta, which means that VTEX is working to improve it. If you have any questions, contact [VTEX Support](https://supporticket.vtex.com/support).
 
 The VTEX IO Observability API provides programmatic access to logs and metrics data from your VTEX IO apps. With this API, you can:
 
@@ -18,8 +17,6 @@ The VTEX IO Observability API provides programmatic access to logs and metrics d
 - **Get available fields:** Discover queryable columns for logs ([Get logs fields](#get-logs-fields)) and metrics ([Get metrics fields](#get-metrics-fields)).
 - **Get metric names:** List metric names for a specific app in a time range ([Get metric names](#get-metric-names)).
 - **Get capabilities:** Retrieve API capabilities, supported operators, aggregations, and limits ([Get capabilities](#get-capabilities)).
-
-All data is isolated per tenant (VTEX account), ensuring complete data security and separation.
 
 This guide describes all API endpoints, with a focus on the query endpoints for logs and metrics: how to use filters, aggregations, ordering, and pagination, with individual examples for each use case.
 
@@ -32,8 +29,8 @@ Before querying logs and metrics, make sure you have:
 
 All requests must include the following authentication headers:
 
-- `X-VTEX-API-AppKey`: Your API key (format: `vtexappkey-{accountName}-{suffix}`)
-- `X-VTEX-API-AppToken`: Your API token
+- `X-VTEX-API-AppKey`: Your API key (format: `vtexappkey-{accountName}-{suffix}`).
+- `X-VTEX-API-AppToken`: Your API token.
 
 ## Base URL
 
@@ -411,20 +408,20 @@ Retrieve error logs from a specific app within a time range. This example uses t
     }
   ],
   "meta": {
-    "executedQueryString": "logs query"
+    "executedQueryString": "logs query",
+    "pagination": {
+      "hasMore": true,
+      "page": 1,
+      "pageSize": 50,
+      "total": 1739544
+    }
   },
-  "pagination": {
-    "hasMore": true,
-    "page": 1,
-    "pageSize": 50,
-    "total": 1739544
-  }
 }
 ```
 
 ### Filtering apps with the LIKE operator
 
-Use the `LIKE` operator in `filters` to search for a substring of the app ID. Instead of using the `=` operator in `filters` for an app with a specific vendor, name, and version, retrieve data from multiple apps that share a portion of the app ID. Due to the app ID structure (`{vendor}.{app-name}@{major}.{minor}.{patch}-{beta-name}`), you can filter by a specific app ID segment, changing only the `value` field.
+Use the `LIKE` operator to match part of the app ID. To retrieve data from several apps at once, filter by a segment they share. App IDs follow the format `{vendor}.{app-name}@{major}.{minor}.{patch}-{beta-name}`, so you can filter by changing only the `value` field.
 
 Examples:
 
@@ -1516,7 +1513,7 @@ Use the following best practices to avoid errors and improve request usability:
 
 ## Data retention
 
-The data retention period is three days by default.
+The data retention period is three days.
 
 > ℹ️ Metrics are pre-aggregated to one-minute intervals for efficient storage and querying.
 
