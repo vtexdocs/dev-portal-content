@@ -78,7 +78,7 @@ The query endpoints accept a JSON request body with the following fields:
 
 ### Get metrics fields
 
-`GET /metrics/{tenant}/fields` — Returns available fields (columns) for metrics queries, including each field’s type, whether it is filterable, and whether it is aggregatable. Use this list when building the `columns` and `filters` for the [Query metrics](#query-endpoints-request-body) request body.
+`GET /metrics/{tenant}/fields` — Returns available fields (columns) for metrics queries, including each field's type, whether it is filterable, and whether it is aggregatable. Use this list when building the `columns` and `filters` for the [Query metrics](#query-endpoints-request-body) request body.
 
 ### Get metric names
 
@@ -300,11 +300,11 @@ All query responses follow the same structure:
 
 Each item in the `fields` array corresponds to a column, with all row values for that column in the `values` array. The possible field types are:
 
-- `time`: Timestamp values
-- `string`: Text values
-- `number`: Numeric values
-- `boolean`: Boolean values
-- `other`: Complex types (maps, arrays)
+- `time`: Timestamp values.
+- `string`: Text values.
+- `number`: Numeric values.
+- `boolean`: Boolean values.
+- `other`: Complex types (maps, arrays).
 
 ## Request examples
 
@@ -1518,7 +1518,7 @@ Use the following best practices to avoid errors and improve request usability:
 
 The data retention period is three days by default.
 
-> ℹ️ Metrics are pre-aggregated to 1-minute intervals for efficient storage and querying.
+> ℹ️ Metrics are pre-aggregated to one-minute intervals for efficient storage and querying.
 
 ## Error codes
 
