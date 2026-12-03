@@ -15,11 +15,11 @@ seeAlso:
 
 >⚠️ **Closed beta:** [Data Protection Plus](https://developers.vtex.com/docs/guides/data-protection-plus) is in closed beta and is only available in select regions.
 >
-> This flow to erase customer data is available only for select accounts using [Data Protection Plus](https://developers.vtex.com/docs/guides/data-protection-plus). Don't share this documentation with people outside of your company. If you don't have access yet, please refer to the [Erasing customer data](https://help.vtex.com/en/docs/tutorials/erasing-customer-data) guide instead.
+> This flow to erase customer data is available only for select accounts using Data Protection Plus. Don't share this documentation with people outside of your company. If you don't have access yet, please refer to the [Erasing customer data](https://help.vtex.com/en/docs/tutorials/erasing-customer-data) guide instead.
 
 >❗ This feature is part of [VTEX Shield](https://help.vtex.com/en/tutorial/vtex-shield--2CVk6H9eY2CBtHjtDI7BFh), meaning *additional fees may apply.*
 >
-> If you are already a VTEX customer and want to adopt VTEX Shield for your business, please contact [Commercial Support](https://help.vtex.com/en/tracks/support-at-vtex--4AXsGdGHqExp9ZkiNq9eMy/3KQWGgkPOwbFTPfBxL7YwZ).
+> If you're already a VTEX customer and want to adopt VTEX Shield for your business, please contact [Commercial Support](https://help.vtex.com/en/tracks/support-at-vtex--4AXsGdGHqExp9ZkiNq9eMy/3KQWGgkPOwbFTPfBxL7YwZ).
 >
 > If you're not yet a customer but are interested in this solution, please complete our [contact form](https://vtex.com/us-en/contact/).
 
