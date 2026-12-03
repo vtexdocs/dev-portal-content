@@ -33,6 +33,7 @@ These are the implementation steps that are detailed below:
 
 Make sure that you meet the following prerequisites:
 
+- Your account has **B2B Buyer Portal** enabled. The feature is in closed beta, so VTEX enables it for selected accounts.
 - You have the [**Owner (Admin Super)**](https://help.vtex.com/en/docs/tutorials/predefined-roles) role on the account in the VTEX Admin.
 - The account has a catalog with products. Without a catalog, you can't test listing, search, and checkout.
 - You have a GitHub account or organization with administrator access.
