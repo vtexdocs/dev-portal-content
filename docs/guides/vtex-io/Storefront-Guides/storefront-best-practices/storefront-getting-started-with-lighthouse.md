@@ -3,11 +3,11 @@ title: "Getting started with Lighthouse"
 slug: "storefront-getting-started-with-lighthouse"
 hidden: false
 createdAt: "2024-09-20T14:50:12.165Z"
-updatedAt: "2026-12-02T21:20:00.000Z"
+updatedAt: "2026-12-03T13:00:00.000Z"
 excerpt: "Explore how to leverage Google Lighthouse to improve your store's overall performance."
 ---
 
-<img align="right" src="https://raw.githubusercontent.com/vtexdocs/dev-portal-content/main/images/vtex-io-documentation-getting-started-with-lighthouse-3.png"/>
+<img align="right" alt="Lighthouse logo" src="https://raw.githubusercontent.com/vtexdocs/dev-portal-content/main/images/vtex-io-documentation-getting-started-with-lighthouse-3.png"/>
 
 How users experience your website directly impacts relevant ecommerce metrics, such as user session time and sales conversion rate. Adopting the right tools and strategies to understand how shoppers perceive and interact with your website is important to improving your store performance. One of the most cutting-edge tools available for assessing your website performance from the user's point of view is [Google Lighthouse](https://developer.chrome.com/docs/lighthouse/overview).
 
@@ -70,12 +70,12 @@ To ensure Lighthouse metrics are relevant to users, they are structured around a
 Given these four moments during the page load journey, a series of individual metrics were created to reflect what could be relevant for users in each moment. These metrics include the time it takes for the first contentful paint to be displayed and for the page to become interactive. A weighted average of these metrics determines the final Lighthouse **Performance score**:
 
 | Audit | Weight |
-| -------- | ---------- |
+| --- | --- |
 | [Total Blocking Time (TBT)](#total-blocking-time-tbt--30) | 30% |
 | [Largest Contentful Paint (LCP)](#largest-contentful-paint-lcp--25) | 25% |
 | [Cumulative Layout Shift (CLS)](#cumulative-layout-shift-cls--25) | 25% |
 | [First Contentful Paint (FCP)](#first-contentful-paint-fcp--10) | 10% |
-| [Speed Index (SI)](#speed-index-si--10)| 10% |
+| [Speed Index (SI)](#speed-index-si--10) | 10% |
 
 The following sections briefly explain each of these metrics. Notice that the **Total Blocking Time**, **Largest Contentful Paint**, and **Cumulative Layout Shift** have higher weights and, consequently, a greater impact on the overall **performance score**. Therefore, paying close attention to these two metrics is essential.
 
@@ -84,7 +84,7 @@ The following sections briefly explain each of these metrics. Notice that the **
 When running Lighthouse, you will notice that the metric results follow a color code based on the following ranges:
 
 | Code | Meaning | Range |
-| ---------|-----------|---------- |
+| --- | --- | --- |
 | <span className="text-4xl text-red-500">▲</span> | Poor | 0–49 |
 | <span className="text-3xl text-orange-500">■</span> | Needs improvement | 50–89 |
 | <span className="text-3xl text-green-500">●</span> | Good | 90–100 |
@@ -99,11 +99,11 @@ User interaction is blocked when a long task blocks the main thread and prevents
 
 See below how Lighthouse classifies TBT times:
 
-|TBT time (milliseconds)|Color-coding|
-|--|--|
-|Over 600|<span className="text-2xl text-red-500">▲</span>  Poor|
-|200 – 600|<span className="text-xl text-orange-500">■</span> Needs improvement|
-|0 – 200|<span className="text-xl text-green-500">●</span> Good|
+| TBT time (milliseconds) | Color-coding |
+| --- | --- |
+| Over 600 | <span className="text-2xl text-red-500">▲</span>  Poor |
+| 200 – 600 | <span className="text-xl text-orange-500">■</span> Needs improvement |
+| 0 – 200 | <span className="text-xl text-green-500">●</span> Good |
 
 TBT is mainly affected by the parsing and execution of JavaScript and third-party scripts. Besides removing or reducing JavaScript code, you can improve TBT by splitting long tasks into smaller ones, improving code efficiency, and implementing lazy loading.
 
@@ -113,11 +113,11 @@ TBT is mainly affected by the parsing and execution of JavaScript and third-part
 
 [**Largest Contentful Paint (LCP)**](https://web.dev/lcp/) measures the time it takes to render the largest visible element on the page within the viewport. Fast LCPs help reassure the user that the page is useful.
 
-|LCP time (seconds)|Color-coding|
-|--|--|
-|Over 4|<span className="text-2xl text-red-500">▲</span>  Poor|
-|2.5–4|<span className="text-xl text-orange-500">■</span> Needs improvement|
-|0–2.5|<span className="text-xl text-green-500">●</span> Good|
+| LCP time (seconds) | Color-coding |
+| --- | --- |
+| Over 4 | <span className="text-2xl text-red-500">▲</span>  Poor |
+| 2.5–4 | <span className="text-xl text-orange-500">■</span> Needs improvement |
+| 0–2.5 | <span className="text-xl text-green-500">●</span> Good |
 
 The metric only considers the loading time of elements significantly relevant to the user experience, such as:
 
@@ -146,11 +146,11 @@ A layout shift occurs when a visible element changes its initial position from o
 
 ![Cumulative Layout Shift](https://vtexhelp.vtexassets.com/assets/docs/src/cls___0bb6a4c7ea83b32047329627b93a786a.png)
 
-|CLS|Color-coding|
-|--|--|
-|Over 0.25|<span className="text-2xl text-red-500">▲</span>  Poor|
-|0.1 – 0.25|<span className="text-xl text-orange-500">■</span> Needs improvement|
-|0 – 0.1|<span className="text-xl text-green-500">●</span> Good|
+| CLS | Color-coding |
+| --- | --- |
+| Over 0.25 | <span className="text-2xl text-red-500">▲</span>  Poor |
+| 0.1 – 0.25 | <span className="text-xl text-orange-500">■</span> Needs improvement |
+| 0 – 0.1 | <span className="text-xl text-green-500">●</span> Good |
 
 This metric is mostly affected by images, ads, embeds, iframes without predefined dimensions, and by content dynamically inserted by JavaScript on the client side (for example, a bar that suddenly appears in the header).
 
@@ -166,11 +166,11 @@ In Store Framework, lazy-loaded blocks below the fold are a common cause of CLS.
 
 See below how Lighthouse classifies FCP times:
 
-|FCP time (seconds)|Color-coding|
-|--|--|
-|Over 3|<span className="text-2xl text-red-500">▲</span>  Poor|
-|1.8–3|<span className="text-xl text-orange-500">■</span> Needs improvement|
-|0–1.8|<span className="text-xl text-green-500">●</span> Good|
+| FCP time (seconds) | Color-coding |
+| --- | --- |
+| Over 3 | <span className="text-2xl text-red-500">▲</span>  Poor |
+| 1.8–3 | <span className="text-xl text-orange-500">■</span> Needs improvement |
+| 0–1.8 | <span className="text-xl text-green-500">●</span> Good |
 
 The FCP affects most of the other metrics and serves as a huge red flag if it is taking too long. This metric can be affected by:
 
@@ -190,11 +190,11 @@ The [**Speed Index (SI)**](https://web.dev/speed-index/) indicates how quickly a
 
 See below how Lighthouse classifies SI times:
 
-|SI time (seconds)|Color-coding|
-|--|--|
-|Over 5.8|<span className="text-2xl text-red-500">▲</span>  Poor|
-|3.4–5.8|<span className="text-xl text-orange-500">■</span> Needs improvement|
-|0–3.4|<span className="text-xl text-green-500">●</span> Good|
+| SI time (seconds) | Color-coding |
+| --- | --- |
+| Over 5.8 | <span className="text-2xl text-red-500">▲</span>  Poor |
+| 3.4–5.8 | <span className="text-xl text-orange-500">■</span> Needs improvement |
+| 0–3.4 | <span className="text-xl text-green-500">●</span> Good |
 
 The Speed Index is a unified metric that considers many other metrics and audits, which can help you figure out whether your page speed optimizations are working. Generally, most improvements to your page's [First Contentful Paint](#first-contentful-paint-fcp--10) and [Largest Contentful Paint](#largest-contentful-paint-lcp--25) are also likely to improve the _Speed Index_.
 
