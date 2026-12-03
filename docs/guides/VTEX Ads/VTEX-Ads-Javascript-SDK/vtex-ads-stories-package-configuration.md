@@ -3,7 +3,7 @@ title: "VTEX Ads Stories Package Configuration"
 slug: "vtex-ads-stories-package-configuration"
 hidden: false
 createdAt: "2026-11-30T00:00:00.000Z"
-updatedAt: "2026-11-30T00:00:00.000Z"
+updatedAt: "2026-12-03T20:05:37.000Z"
 excerpt: "Configure the vtex-ads-story-carousel element with its attributes, language and label overrides, CSS variables, and session and user ID rules for Story ads."
 ---
 
@@ -13,24 +13,11 @@ The element requests the placement's Stories from the **VTEX Ads** API with [`@v
 
 You can try the attributes and CSS variables interactively in the [Stories Storybook](https://vtex.github.io/ads-js/storybook/).
 
-## Before you begin
-
-Story ads are off by default. Before your store can show them, open a ticket with [**VTEX Support**](https://help.vtex.com/en/tutorial/how-does-vtex-support-work--2eAT5EyOvaLoHdIWDVaxC3) to request Story enablement for your store. For a network, it's enabled once for the whole network.
-
-After Story is enabled for your store, go to the [**VTEX Ads** platform](https://app.ads.vtex.com/) and complete these steps:
-
-1. In **Settings** > **Ad types**, select **Story** and save.
-2. In **Settings** > **Advertisers**, add **Story** to the ad types of each advertiser that can run Story campaigns.
-
-After this setup, advertisers can create Story campaigns, which run once the store approves them.
-
-You can install the package and build your integration before the store is enabled. Until the placement has eligible Stories, the element renders nothing.
-
-You also need your **VTEX Ads** publisher ID, the Story placement configured for your store (for example, `home_stories`), and the session ID your storefront already uses for **VTEX Ads** events.
+> ⚠️ Story ads are off by default. Request enablement for your store through **VTEX Support** before displaying Stories. For the setup steps, see [Before you begin](https://developers.vtex.com/docs/guides/vtex-ads-stories-package-quickstart#before-you-begin).
 
 ## Attributes
 
-With more than one Story, the highlighted Story is the full-size card. The other visible cards are smaller and dimmed beside it.
+The table lists the attributes you can set on `<vtex-ads-story-carousel>`. The highlighted Story is the full-size card. When the carousel shows multiple Stories, the other visible cards are smaller and dimmed.
 
 | Attribute | Required | Default | Description |
 | --- | --- | --- | --- |
@@ -66,25 +53,22 @@ A failed request is logged to the console, except when it took longer than `time
 
 ## Changing attributes
 
-Changing any attribute requests the Stories again, except these:
-
-- `timeout`
-- `hydration-timeout`
-- `inactive-autoplay`
-- `slide-duration`
-- `currency`
-- `label-add-to-cart`
-- `label-view-product`
+The element requests Stories again only when you change `publisher-id`, `session-id`, `placement`, `user-id`, `account-name`, `channel`, `quantity`, or the hydration strategy (`hydration`).
 
 A new `timeout` applies to the next request. A new `slide-duration` starts the highlighted Story's time over.
 
 ## Language
 
-The element's texts (buttons, `Sold out`, the video notices, which are short messages shown over a video, and the names that screen readers read out) and its prices follow the language of the closest element with a `lang` attribute, including the element itself. This is usually `<html lang>`, or `<vtex-ads-story-carousel lang="es-AR">` to set the language for the carousel alone.
+The element reads `lang` from the carousel itself or the closest ancestor that sets it, usually `<html>`. To set the language for the carousel alone, use `<vtex-ads-story-carousel lang="es-AR">`. The language controls price formatting and the text shoppers see or hear.
+
+- Button labels, such as `Add to cart`.
+- The **Sold out** label.
+- Short notices shown over the video.
+- Accessible names read by screen readers.
 
 The texts come in Portuguese, Spanish, and English, and the element picks them by the language alone. For example, `es-AR` and `es-MX` both get Spanish. Without a `lang` attribute, or with another language, the texts are in Portuguese and the prices use `pt-BR`.
 
-This guide quotes the English texts, such as `Add to cart` and `Sold out`. A page without a `lang` attribute shows them in Portuguese.
+This guide quotes the English texts, such as `Add to cart` and **Sold out**. A page without a `lang` attribute shows them in Portuguese.
 
 The `label-add-to-cart`, `label-view-product`, `label-unavailable`, and `label-sold-out` attributes replace those texts in any language:
 

@@ -4,27 +4,28 @@ slug: "impressions"
 excerpt: "Track when an ad is rendered or visible to a user."
 hidden: false
 createdAt: "2025-05-21T22:18:24.684Z"
-updatedAt: "2025-05-21T22:18:24.684Z"
+updatedAt: "2026-12-03T20:05:37.000Z"
 ---
 
 Impression tracking is fundamental for measuring ad visibility in VTEX Ads. This guide explains how to properly send impression events when your application displays advertisements to users.
 
 ## Impression event rules
 
-- Impression events should be sent when an ad is rendered in the viewport.
-- Each impression is deduplicated within a 1-minute window per user, per device, per ad.
-- Impression events require both `user_id` and `session_id` for proper attribution.
+- For formats other than Story ads, send an impression when the ad renders in the viewport. The API counts repeated impressions of the same ad once per user and device within a 1-minute window.
+- Send `session_id` with each impression. Include `user_id` when you have an opaque ID for the shopper.
 - Impression URLs are unique to each ad and should be obtained from the [Get ads](https://developers.vtex.com/docs/api-reference/vtex-ads-api#post-/v1/rma/-publisher_id-) response.
 
-> 🚧 Don't construct event URLs manually. Always use the URL provided from the `POST` [Get ads](https://developers.vtex.com/docs/api-reference/vtex-ads-api#post-/v1/rma/-publisher_id-) request.
->
-> This is extremely important to ensure long-term stability of the integration, because the parameters of the event URL may change over time, but the integration itself does not.
+> ℹ️ For Story ads, send an impression when the loading skeleton has cleared and at least 30% of the Story's card is on screen. The API counts repeated impressions of the same Story ad only once per session within 5 minutes. See [VTEX Ads Stories Package Events](https://developers.vtex.com/docs/guides/vtex-ads-stories-package-events#impression).
 
->ℹ️ Impression counting is gated by campaign budget validation for CPM-charged ad types, so it is interrupted when a campaign reaches its daily budget cap, even if the ad continues to render. See [Understanding ads events](https://developers.vtex.com/docs/guides/understanding-ads-events) for the full budget-validation model.
+Impression counting is gated by campaign budget validation for CPM-charged ad types, so it is interrupted when a campaign reaches its daily budget cap, even if the ad continues to render. See [Understanding ads events](https://developers.vtex.com/docs/guides/understanding-ads-events) for the full budget-validation model.
 
 ## Sending an impression event
 
 Use the `POST` [Track ad impressions](https://developers.vtex.com/docs/api-reference/vtex-ads-api#post-/v1/beacon/impression/-ad_id-) endpoint to send impression events. Check the endpoint documentation for detailed information about all available fields.
+
+> ⚠️ Don't construct event URLs manually. Always use the URL provided from the `POST` [Get ads](https://developers.vtex.com/docs/api-reference/vtex-ads-api#post-/v1/rma/-publisher_id-) request.
+>
+> This is extremely important to ensure long-term stability of the integration, because the parameters of the event URL may change over time, but the integration itself does not.
 
 Request example:
 

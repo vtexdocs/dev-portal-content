@@ -3,13 +3,13 @@ title: "VTEX Ads Stories Package Quickstart"
 slug: "vtex-ads-stories-package-quickstart"
 hidden: false
 createdAt: "2026-11-27T00:00:00.000Z"
-updatedAt: "2026-11-27T00:00:00.000Z"
+updatedAt: "2026-12-03T20:05:37.000Z"
 excerpt: "Install the @vtex/ads-stories package to render Story ads with the vtex-ads-story-carousel web component on any HTML5 storefront, through npm or a pinned CDN script."
 ---
 
 The `@vtex/ads-stories` package is the web component of the [**VTEX Ads JavaScript SDK**](https://developers.vtex.com/docs/guides/vtex-ads-javascript-sdk) for Story ads, a video ad format. Its `<vtex-ads-story-carousel>` element requests the Stories of a placement from the **VTEX Ads** API, shows them in a carousel of 9:16 videos that open in a player, and sends the impression, view, and click events. It also dispatches an event to your storefront when a shopper adds a product to or removes a product from the cart.
 
-The element is framework-agnostic. It works on any HTML5 page, including **VTEX IO**, **FastStore**, and non-**VTEX**  storefronts. You can load it from npm or, without a build step, from a CDN. The element requests ads through [`@vtex/ads-core`](https://developers.vtex.com/docs/guides/vtex-ads-core-package-quickstart).
+The element is framework-agnostic. It works on any HTML5 page, including **VTEX IO**, **FastStore**, and non-**VTEX** storefronts. You can load it from npm or, without a build step, from a CDN. The element requests ads through [`@vtex/ads-core`](https://developers.vtex.com/docs/guides/vtex-ads-core-package-quickstart).
 
 > ℹ️ To build your own carousel or a native app, call the **VTEX Ads** API directly instead of using the element. See [Retrieving ads](https://developers.vtex.com/docs/guides/retrieving-ads) and [Integrating Story ads](https://developers.vtex.com/docs/guides/integrating-story-ads).
 
@@ -62,24 +62,24 @@ Importing the package doesn't register anything. The element is registered only 
 
 The same build is available as a standalone script from [unpkg](https://unpkg.com) and [jsDelivr](https://www.jsdelivr.com). The script registers `<vtex-ads-story-carousel>` when it loads, so you don't need any JavaScript in the page.
 
-> ⚠️ Always pin an exact version in the URL. A pinned URL never changes, so your storefront doesn't run code you haven't reviewed. Replace `<version>` with a version published on [npm](https://www.npmjs.com/package/@vtex/ads-stories?activeTab=versions).
+> ⚠️ Always pin an exact version in the URL. A pinned URL never changes, so your storefront doesn't run code you haven't reviewed. Replace `{version}` with a version published on [npm](https://www.npmjs.com/package/@vtex/ads-stories?activeTab=versions).
 
 ```html
 <script
-  src="https://unpkg.com/@vtex/ads-stories@<version>"
-  integrity="sha384-<hash>"
+  src="https://unpkg.com/@vtex/ads-stories@{version}"
+  integrity="sha384-{hash}"
   crossorigin="anonymous"
 ></script>
 ```
 
 Keep in mind the following:
 
-- The full file URL also works: `https://unpkg.com/@vtex/ads-stories@<version>/dist/cdn/vtex-ads-stories.js`.
-- jsDelivr serves the same file at `https://cdn.jsdelivr.net/npm/@vtex/ads-stories@<version>`.
+- The full file URL also works: `https://unpkg.com/@vtex/ads-stories@{version}/dist/cdn/vtex-ads-stories.js`.
+- jsDelivr serves the same file at `https://cdn.jsdelivr.net/npm/@vtex/ads-stories@{version}`.
 - The `integrity` attribute is optional. When you set it, the browser refuses the file if its content isn't exactly the published one. To get the hash for a version, run the following command. It prints the hash only if the download succeeds, so a wrong version shows an error instead of the hash of an error page.
 
   ```bash
-  curl -fsSLo vtex-ads-stories.js https://unpkg.com/@vtex/ads-stories@<version>/dist/cdn/vtex-ads-stories.js \
+  curl -fsSLo vtex-ads-stories.js https://unpkg.com/@vtex/ads-stories@{version}/dist/cdn/vtex-ads-stories.js \
     && openssl dgst -sha384 -binary vtex-ads-stories.js | openssl base64 -A
   ```
 
@@ -105,6 +105,18 @@ Place `<vtex-ads-story-carousel>` where you want the carousel to appear. These a
 ```
 
 When you use the CDN, add this element after the `<script>` tag shown in the previous section.
+
+## Check the result
+
+Open the storefront page with the carousel. While the element requests Stories, it shows a loading skeleton. If the placement returns eligible Stories, the skeleton gives way to the carousel. Select the highlighted card to open its video in the player.
+
+If the carousel doesn't appear, check the following.
+
+1. Check that the element is registered and that `publisher-id`, `session-id`, and `placement` have values.
+2. In the browser's network panel, inspect the ad request. If it succeeds but returns an empty list for your placement, confirm that your store has enabled Story ads and has an approved, eligible Story campaign for that placement.
+3. If the request fails, check the browser console for the error. A timeout also leaves the carousel empty, but the element doesn't log it. Compare the request duration with the configured `timeout` (2 seconds by default).
+
+For details, see [Loading and errors](https://developers.vtex.com/docs/guides/vtex-ads-stories-package-configuration#loading-and-errors).
 
 ## Server-side rendering
 

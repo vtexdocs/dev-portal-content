@@ -3,7 +3,7 @@ title: "VTEX Ads Stories Package Events"
 slug: "vtex-ads-stories-package-events"
 hidden: false
 createdAt: "2026-12-01T00:00:00.000Z"
-updatedAt: "2026-12-01T00:00:00.000Z"
+updatedAt: "2026-12-03T20:05:37.000Z"
 excerpt: "Handle the add-to-cart and remove-from-cart events dispatched by the vtex-ads-story-carousel element, and learn when it sends Story ad impression, view, and click events."
 ---
 
@@ -11,20 +11,7 @@ The `<vtex-ads-story-carousel>` element of the `@vtex/ads-stories` package works
 
 If you haven't installed the package yet, see the [VTEX Ads Stories Package Quickstart](https://developers.vtex.com/docs/guides/vtex-ads-stories-package-quickstart).
 
-## Before you begin
-
-Story ads are off by default. Before your store can show them, open a ticket with [**VTEX Support**](https://help.vtex.com/en/tutorial/how-does-vtex-support-work--2eAT5EyOvaLoHdIWDVaxC3) to request Story enablement for your store. For a network, it's enabled once for the whole network.
-
-After Story is enabled for your store, go to the [**VTEX Ads** platform](https://app.ads.vtex.com/) and complete these steps:
-
-1. In **Settings** > **Ad types**, select **Story** and save.
-2. In **Settings** > **Advertisers**, add **Story** to the ad types of each advertiser that can run Story campaigns.
-
-After this setup, advertisers can create Story campaigns, which run once the store approves them.
-
-You can install the package and build your integration before the store is enabled. Until the placement has eligible Stories, the element renders nothing.
-
-You also need your **VTEX Ads** publisher ID, the Story placement configured for your store (for example, `home_stories`), and the session ID your storefront already uses for **VTEX Ads** events.
+> ⚠️ Story ads are off by default. Request enablement for your store through **VTEX Support** before displaying Stories. For the setup steps, see [Before you begin](https://developers.vtex.com/docs/guides/vtex-ads-stories-package-quickstart#before-you-begin).
 
 ## Commerce events
 

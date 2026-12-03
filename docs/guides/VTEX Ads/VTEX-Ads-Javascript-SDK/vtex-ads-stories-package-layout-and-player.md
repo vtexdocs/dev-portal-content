@@ -3,7 +3,7 @@ title: "VTEX Ads Stories Package Layout and Player"
 slug: "vtex-ads-stories-package-layout-and-player"
 hidden: false
 createdAt: "2026-12-01T00:00:00.000Z"
-updatedAt: "2026-12-01T00:00:00.000Z"
+updatedAt: "2026-12-03T20:05:37.000Z"
 excerpt: "Understand how the VTEX Ads Stories carousel arranges videos and how its player handles products, links, accessibility, controls, and playback errors."
 ---
 
@@ -11,20 +11,7 @@ The `<vtex-ads-story-carousel>` element of the `@vtex/ads-stories` package arran
 
 If you haven't installed the package yet, see the [VTEX Ads Stories Package Quickstart](https://developers.vtex.com/docs/guides/vtex-ads-stories-package-quickstart).
 
-## Before you begin
-
-Story ads are off by default. Before your store can show them, open a ticket with [**VTEX Support**](https://help.vtex.com/en/tutorial/how-does-vtex-support-work--2eAT5EyOvaLoHdIWDVaxC3) to request Story enablement for your store. For a network, it's enabled once for the whole network.
-
-After Story is enabled for your store, go to the [**VTEX Ads** platform](https://app.ads.vtex.com/) and complete these steps:
-
-1. In **Settings** > **Ad types**, select **Story** and save.
-2. In **Settings** > **Advertisers**, add **Story** to the ad types of each advertiser that can run Story campaigns.
-
-After this setup, advertisers can create Story campaigns, which run once the store approves them.
-
-You can install the package and build your integration before the store is enabled. Until the placement has eligible Stories, the element renders nothing.
-
-You also need your **VTEX Ads** publisher ID, the Story placement configured for your store (for example, `home_stories`), and the session ID your storefront already uses for **VTEX Ads** events.
+> ⚠️ Story ads are off by default. Request enablement for your store through **VTEX Support** before displaying Stories. For the setup steps, see [Before you begin](https://developers.vtex.com/docs/guides/vtex-ads-stories-package-quickstart#before-you-begin).
 
 ## Carousel layouts
 
@@ -89,7 +76,7 @@ The stepper counts additions and removals for each combination of SKU and seller
 
 ### Sold-out products
 
-When the product availability source marks a product as unavailable, the Story keeps playing and the card and player keep showing the product:
+When the store's [hydration strategy](https://developers.vtex.com/docs/guides/vtex-ads-stories-package-product-hydration#configure-availability) marks a product as unavailable, the Story keeps playing. The card and player still show the product.
 
 - The price remains visible. If there is no price, **Sold out** appears instead.
 - The `Add to cart` button becomes a disabled `Product unavailable` button.
@@ -110,7 +97,7 @@ The highlighted card keeps playing because a paused card would show its play but
 
 ### Destination URL safety
 
-The Story's `destination_url`, whether used for a product page or a call to action, must be one of the following:
+The element follows the campaign's `destination_url` for a product or call to action only when the URL matches one of these formats.
 
 - An absolute `http` or `https` URL.
 - A path on the current store, such as `/product/p`.
@@ -119,7 +106,12 @@ The element ignores paths that could lead to another host, including `//host` an
 
 ## Player behavior
 
-Clicking the highlighted card opens the Story in the mini player at the bottom right of the screen. The video starts with sound or muted if the browser blocks playback with sound. The shopper can expand the player.
+When the shopper selects the highlighted card, the screen width determines how the Story opens.
+
+- On screens wider than 768 px, the Story opens in the mini player at the bottom right. The shopper can expand it.
+- On screens 768 px wide or narrower, the Story opens directly in the expanded player. There is no control to collapse it to the mini player.
+
+In either view, the video starts with sound. If the browser blocks playback with sound, it starts muted.
 
 The player closes when the shopper:
 
@@ -135,9 +127,9 @@ When there is more than one Story, previous and next buttons above the mini play
 
 When there are three or more Stories, the expanded player shows up to two Story covers on each side of the video. Shoppers can click a cover or use the previous and next buttons to change Stories. When a video ends, the next Story starts playing.
 
-With two Stories, the video moves off center and the other Story's cover appears beside it. The previous and next buttons aren't shown.
+With two Stories on screens wider than 576 px, the video moves off center and the other Story's cover appears beside it. Shoppers can select that cover to switch Stories.
 
-On screens 576 px wide or less, the player fills the screen. The side covers aren't shown, and the previous and next buttons appear inside the video's edges.
+On screens 576 px wide or narrower, the expanded player fills the screen and hides the side covers. When there is more than one Story, the previous and next buttons appear inside the video's edges. The sound and close buttons sit at the top right of the video.
 
 ### Keyboard controls
 
@@ -150,7 +142,7 @@ If a video can't load, its cover remains visible with an error notice:
 - On a carousel card, the notice says **Video unavailable**.
 - In the player, the notice says **Couldn't load the video** and provides a `Try again` button.
 
-After the shopper selects `Try again`, a spinner labeled **Loading video** appears. If the video loads, it starts with sound or muted if the browser blocks playback with sound. If it fails again, the error notice returns.
+After the shopper selects `Try again`, a spinner labeled **Loading video** appears. If the video loads, it tries to play with sound. It starts muted if the browser blocks playback with sound. If the video fails to load again, the error notice returns.
 
 These are the English UI texts. The element translates them according to its [language settings](https://developers.vtex.com/docs/guides/vtex-ads-stories-package-configuration#language), with Portuguese as the default.
 

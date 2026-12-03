@@ -1,13 +1,13 @@
 ---
 title: "VTEX Ads JavaScript SDK"
 slug: "vtex-ads-javascript-sdk"
-excerpt: "JavaScript libraries designed to integrate VTEX's advertising platform into your storefront with tools to request, fetch, and display sponsored products."
+excerpt: "Use the VTEX Ads JavaScript SDK to request and display sponsored products and Story ads on your storefront and track how shoppers interact with them."
 hidden: false
 createdAt: "2025-12-02T00:00:00.000Z"
-updatedAt: "2026-12-02T02:03:38.000Z"
+updatedAt: "2026-12-03T20:05:37.000Z"
 ---
 
-The VTEX Ads SDK is a set of JavaScript libraries designed to integrate VTEX's advertising platform into your storefront. It provides tools to request, fetch, and display sponsored products with minimal effort.
+Use the **VTEX Ads JavaScript SDK** to request and display sponsored products and Story ads on your storefront and track impressions, views, and clicks.
 
 The VTEX Ads SDK consists of three main packages:
 
@@ -22,7 +22,7 @@ The VTEX Ads SDK consists of three main packages:
 The SDK supports different types of advertisements:
 
 - **Sponsored Products** - Product listings with sponsored placement
-- **Story ads** - Story-format advertisements displayed in a carousel. Story ads are off by default: open a ticket with [**VTEX Support**](https://help.vtex.com/en/tutorial/how-does-vtex-support-work--2eAT5EyOvaLoHdIWDVaxC3) to request enablement, then select **Story** in **Settings** > **Ad types** and **Settings** > **Advertisers** on the [**VTEX Ads** platform](https://app.ads.vtex.com/). For more information, see [Installing @vtex/ads-stories](https://developers.vtex.com/docs/guides/vtex-ads-stories-package-quickstart).
+- **Story ads** - 9:16 video ads in a carousel that opens in a player. To request enablement through **VTEX Support**, see the [VTEX Ads Stories Package Quickstart](https://developers.vtex.com/docs/guides/vtex-ads-stories-package-quickstart#before-you-begin).
 - **Banners** - Display advertisements (coming soon)
 - **Sponsored Brands** - Brand-focused advertisements (coming soon)
 

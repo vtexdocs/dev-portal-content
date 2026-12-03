@@ -3,7 +3,7 @@ title: "VTEX Ads Stories Package Content Security Policy"
 slug: "vtex-ads-stories-package-content-security-policy"
 hidden: false
 createdAt: "2026-12-01T00:00:00.000Z"
-updatedAt: "2026-12-01T00:00:00.000Z"
+updatedAt: "2026-12-03T20:05:37.000Z"
 excerpt: "Allow the hosts and directives that the vtex-ads-story-carousel element needs in a store with a Content Security Policy to request ads, send events, and load media."
 ---
 
@@ -11,20 +11,7 @@ The `<vtex-ads-story-carousel>` element of the `@vtex/ads-stories` package reach
 
 If you haven't installed the package yet, see the [VTEX Ads Stories Package Quickstart](https://developers.vtex.com/docs/guides/vtex-ads-stories-package-quickstart).
 
-## Before you begin
-
-Story ads are off by default. Before your store can show them, open a ticket with [**VTEX Support**](https://help.vtex.com/en/tutorial/how-does-vtex-support-work--2eAT5EyOvaLoHdIWDVaxC3) to request Story enablement for your store. For a network, it's enabled once for the whole network.
-
-After Story is enabled for your store, go to the [**VTEX Ads** platform](https://app.ads.vtex.com/) and complete these steps:
-
-1. In **Settings** > **Ad types**, select **Story** and save.
-2. In **Settings** > **Advertisers**, add **Story** to the ad types of each advertiser that can run Story campaigns.
-
-After this setup, advertisers can create Story campaigns, which run once the store approves them.
-
-You can install the package and build your integration before the store is enabled. Until the placement has eligible Stories, the element renders nothing.
-
-You also need your **VTEX Ads** publisher ID, the Story placement configured for your store (for example, `home_stories`), and the session ID your storefront already uses for **VTEX Ads** events.
+> ⚠️ Story ads are off by default. Request enablement for your store through **VTEX Support** before displaying Stories. For the setup steps, see [Before you begin](https://developers.vtex.com/docs/guides/vtex-ads-stories-package-quickstart#before-you-begin).
 
 ## Blocked hosts
 
@@ -42,7 +29,7 @@ Allow each host in the directive listed in the following table:
 | :---- | :---- | :---- |
 | `connect-src` | `https://newtail-media.newtail.com.br` | The **VTEX Ads** API, which the element requests the Stories from. |
 | `connect-src` | `https://events.newtail-media.newtail.com.br` | The event URLs (`impression_url`, `view_url`, and `click_url`) in the **VTEX Ads** API response. See [Event host](#event-host). |
-| `connect-src` | `https://<account-name>.vtexcommercestable.com.br` | Product hydration with the default [**Intelligent Search** strategy](https://developers.vtex.com/docs/guides/vtex-ads-stories-package-product-hydration#choose-a-hydration-strategy). `<account-name>` is the value of the element's `account-name` attribute. |
+| `connect-src` | `https://{account-name}.vtexcommercestable.com.br` | Product hydration with the default [**Intelligent Search** strategy](https://developers.vtex.com/docs/guides/vtex-ads-stories-package-product-hydration#choose-a-hydration-strategy). `{account-name}` is the value of the element's `account-name` attribute. |
 | `media-src` | `https://cdn.newtail.com.br` and `https://cdn2.newtail.com.br` | Story videos. |
 | `img-src` | `https://cdn.newtail.com.br` and `https://cdn2.newtail.com.br` | Story covers. |
 | `img-src` | Your store's catalog image hosts | Product images. See [Product images](#product-images). |
@@ -76,13 +63,13 @@ Browsers without constructable stylesheets (Safari before 16.4) get the styles a
 
 ## Example policy
 
-The following policy is for a **VTEX** store that installs the package from npm. It leaves out the other directives the store already has. Replace `<account-name>` with the value of the element's `account-name` attribute.
+The following policy is for a **VTEX** store that installs the package from npm. It leaves out the other directives the store already has. Replace `{account-name}` with the value of the element's `account-name` attribute.
 
 ```http
 Content-Security-Policy:
   connect-src 'self' https://newtail-media.newtail.com.br
     https://events.newtail-media.newtail.com.br
-    https://<account-name>.vtexcommercestable.com.br;
+    https://{account-name}.vtexcommercestable.com.br;
   media-src 'self' https://cdn.newtail.com.br https://cdn2.newtail.com.br;
   img-src 'self' https://cdn.newtail.com.br https://cdn2.newtail.com.br
     https://*.vteximg.com.br https://*.vtexassets.com;

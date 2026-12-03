@@ -3,7 +3,7 @@ title: "Integrating Story ads"
 slug: "integrating-story-ads"
 hidden: false
 createdAt: "2026-12-02T00:00:00.000Z"
-updatedAt: "2026-12-02T00:00:00.000Z"
+updatedAt: "2026-12-03T20:05:37.000Z"
 excerpt: "Call the VTEX Ads API to build your own Story carousel or native app, show the Story videos, and send impression, view, and click events."
 ---
 
@@ -31,7 +31,7 @@ You also need your **VTEX Ads** publisher ID, the Story placement configured for
 To request the Stories of a placement, send a `POST` request to the [Get ads](https://developers.vtex.com/docs/api-reference/vtex-ads-api#post-/v1/rma/-publisher_id-) endpoint, which is the same endpoint described in [Retrieving ads](https://developers.vtex.com/docs/guides/retrieving-ads). Pass the publisher ID in the path and your Story placement as the key of `placements`, with `types` set to `["story"]`.
 
 ```http
-POST https://newtail-media.newtail.com.br/v1/rma/<publisher-id>
+POST https://newtail-media.newtail.com.br/v1/rma/{publisher-id}
 Content-Type: application/json
 ```
 
@@ -53,14 +53,14 @@ For Story ads, keep the following in mind:
 - **`user_id`:** The shopper's opaque ID. It's optional for Story ads.
 - **`context`:** The page type, which is `home`, `search`, `category`, `brand_page`, or `product_page`. The `<vtex-ads-story-carousel>` element sends `home`.
 - **`channel`:** `site` or `app`.
-- **`placements.<placement>.types`:** `["story"]`.
-- **`placements.<placement>.quantity`:** How many Stories to return, which are the carousel positions. One campaign is one Story, so the API returns fewer Stories when fewer campaigns are eligible.
+- **`placements.{placement}.types`:** `["story"]`.
+- **`placements.{placement}.quantity`:** How many Stories to return, which are the carousel positions. One campaign is one Story, so the API returns fewer Stories when fewer campaigns are eligible.
 
 For the full request schema, see `POST` [Get ads](https://developers.vtex.com/docs/api-reference/vtex-ads-api#post-/v1/rma/-publisher_id-) in the API Reference.
 
 > ⚠️ The `session_id` and `user_id` must not be personal data. Use an opaque ID, such as the customer's internal ID, for `user_id`. Never send an email address, a phone number, a name, a document number, or a hash of any of these, because anyone with the same data can match a hash back to the person. Without an opaque ID, leave `user_id` out. The ads and the events work with `session_id` alone. For the rules that apply to both IDs, see [Session and user IDs](https://developers.vtex.com/docs/guides/vtex-ads-stories-package-configuration#session-and-user-ids).
 
-Set a time limit on the request so a slow API doesn't hold your page. The `<vtex-ads-story-carousel>` element gives up after 2 seconds and then renders nothing.
+For a direct API integration, set a request timeout of 500–600 ms so a slow ad request doesn't delay the storefront. See [Request best practices](https://developers.vtex.com/docs/guides/retrieving-ads#request-best-practices). The `<vtex-ads-story-carousel>` element uses a default timeout of 2 seconds.
 
 ## 2. Read the response
 
@@ -115,11 +115,12 @@ The following table summarizes the fields of a Story item. For the full response
 | `product` | The featured product, or `null` when the destination is a link. See [Handle the destination](#3-handle-the-destination). |
 | `product.product_sku`, `product.seller_id` | The SKU and its seller, for the store's cart. `seller_id` can be missing. |
 | `product.product_name`, `product.image_url` | The product's name and image, from the store's catalog. |
+| `product.url` | The product page URL from the catalog. Use `destination_url` for the link the shopper follows from the Story. |
 | `product.product_metadata` | What the catalog indexed, which can be empty. When present, `price` is the regular price and `promotional_price` is the sale price. A `promotional_price` of 0 or a missing one means no sale price. |
 | `call_to_action` | The call-to-action text set in the campaign. It's set only with a link destination. Otherwise, it's `null`. |
 | `impression_url`, `view_url`, `click_url` | Where to send each event. See [Send the events](#5-send-the-events). |
 
-When there are no eligible Stories, the placement comes back as an empty list. An error or a timeout leaves your integration in the same situation. In all three cases, show nothing for Stories, because the space belongs to your store. The `<vtex-ads-story-carousel>` element does the same.
+If the placement returns an empty list, the request fails, or the request times out, skip rendering the Story carousel. Your store can use that space for other content.
 
 ## 3. Handle the destination
 
@@ -165,7 +166,7 @@ For the endpoints that receive the events, see `POST` [Track ad impressions](htt
 
 The impression and view rules in this section apply to Story ads only. They differ from the rules for other ad formats, which are described in the [Impressions](https://developers.vtex.com/docs/guides/impressions) and [Views](https://developers.vtex.com/docs/guides/views) guides. For the other formats, the `POST` [Track ad views](https://developers.vtex.com/docs/api-reference/vtex-ads-api#post-/v1/beacon/view/-ad_id-) endpoint describes a view as the ad occupying at least 50% of the viewport for at least 1 second. Those rules continue to apply to the other formats.
 
-These are the rules the `<vtex-ads-story-carousel>` element follows. For the element's own wording, see [Ad events](https://developers.vtex.com/docs/guides/vtex-ads-stories-package-events#ad-events).
+For details on how `<vtex-ads-story-carousel>` applies these rules, see [Ad events](https://developers.vtex.com/docs/guides/vtex-ads-stories-package-events#ad-events).
 
 - **Impression:** Send a Story's impression when at least 30% of the Story's card is on screen. Only the Stories that the shopper can see send an impression, so rendering the carousel doesn't send one for every Story. A card that is scrolled out of the carousel or is below the fold sends its impression only when it comes into view.
 - **View:** Send a Story's view when the video of a card, or of the open player, plays for 2 continuous seconds while at least 50% of the video is on screen and the page is visible. A card that shows only its cover and a paused video don't count as a view.
@@ -190,7 +191,7 @@ navigator.sendBeacon(
 
 ### Deduplication and conversions
 
-For Story ads, the **VTEX Ads** API also counts each event once per session and ad. It counts an impression and a view within 5 minutes, and a click within 1 hour. This covers a repeated event, not a missing one, so your integration must still send each event when its rule is met.
+For Story ads, the **VTEX Ads** API deduplicates each event type per session and ad. It ignores a repeat of the same impression or view within 5 minutes and a repeat click within 1 hour. Your integration must still send each event when its rule is met.
 
 Conversions aren't Story events. They keep coming from your store's **VTEX Ads** conversion integration. See [Conversion](https://developers.vtex.com/docs/guides/conversion).
 
