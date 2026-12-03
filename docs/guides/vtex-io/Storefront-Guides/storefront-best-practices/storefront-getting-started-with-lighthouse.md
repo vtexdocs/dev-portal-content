@@ -134,7 +134,7 @@ LCP is primarily affected by the following factors:
 - Resource size and load time.
 - Client-side rendering.
 
-In Store Framework, LCP is measured only on the first page load, not on in-app navigations. For more information, see [Optimizing Core Web Vitals in Store Framework](https://developers.vtex.com/docs/guides/store-framework-optimizing-core-web-vitals).
+In Store Framework, LCP is measured only on the first page load, not on in-app navigations. For more information, see [Optimizing Core Web Vitals in Store Framework](https://developers.vtex.com/docs/guides/vtex-io-documentation-optimizing-core-web-vitals).
 
 >ℹ️ For more information about how to improve LCP, see [Google's guidelines](https://web.dev/fcp/#how-to-improve-fcp).
 
@@ -154,7 +154,7 @@ A layout shift occurs when a visible element changes its initial position from o
 
 This metric is mostly affected by images, ads, embeds, iframes without predefined dimensions, and by content dynamically inserted by JavaScript on the client side (for example, a bar that suddenly appears in the header).
 
-In Store Framework, lazy-loaded blocks below the fold are a common cause of CLS. To avoid shifts, reserve the height of these blocks with CSS. Learn how in [Optimizing Core Web Vitals in Store Framework](https://developers.vtex.com/docs/guides/store-framework-optimizing-core-web-vitals).
+In Store Framework, lazy-loaded blocks below the fold are a common cause of CLS. To avoid shifts, reserve the height of these blocks with CSS. Learn how in [Optimizing Core Web Vitals in Store Framework](https://developers.vtex.com/docs/guides/vtex-io-documentation-optimizing-core-web-vitals).
 
 >ℹ️ For more information about improving CLS, see [Google's guidelines](https://web.dev/cls/#how-to-improve-cls).
 

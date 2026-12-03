@@ -75,7 +75,7 @@ linkTitle="See more"
 <WhatsNextCard
 title="Optimizing Core Web Vitals"
 description="Understand how single-page navigation affects Core Web Vitals and prevent layout shifts."
-linkTo="https://developers.vtex.com/docs/guides/store-framework-optimizing-core-web-vitals"
+linkTo="https://developers.vtex.com/docs/guides/vtex-io-documentation-optimizing-core-web-vitals"
 linkTitle="See more"
 />
 

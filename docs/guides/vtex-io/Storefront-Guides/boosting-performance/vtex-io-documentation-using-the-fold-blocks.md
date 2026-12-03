@@ -6,7 +6,7 @@ createdAt: "2020-06-03T16:02:44.215Z"
 updatedAt: "2026-12-03T13:00:00.000Z"
 seeAlso:
   - "/docs/guides/vtex-io-documentation-enabling-performance-settings"
-  - "/docs/guides/store-framework-optimizing-core-web-vitals"
+  - "/docs/guides/vtex-io-documentation-optimizing-core-web-vitals"
 ---
 
 In this guide, you’ll learn how to use the `__fold__` and `__fold__.experimentalLazyAssets` blocks to optimize component loading and improve store performance. Below is an overview of these blocks:
