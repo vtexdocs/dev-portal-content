@@ -4,7 +4,7 @@ slug: "impressions"
 excerpt: "Track when an ad is rendered or visible to a user."
 hidden: false
 createdAt: "2025-05-21T22:18:24.684Z"
-updatedAt: "2026-12-03T20:05:37.000Z"
+updatedAt: "2026-12-03T20:32:28.000Z"
 ---
 
 Impression tracking is fundamental for measuring ad visibility in VTEX Ads. This guide explains how to properly send impression events when your application displays advertisements to users.
@@ -15,7 +15,7 @@ Impression tracking is fundamental for measuring ad visibility in VTEX Ads. This
 - Send `session_id` with each impression. Include `user_id` when you have an opaque ID for the shopper.
 - Impression URLs are unique to each ad and should be obtained from the [Get ads](https://developers.vtex.com/docs/api-reference/vtex-ads-api#post-/v1/rma/-publisher_id-) response.
 
-> ℹ️ For Story ads, send an impression when the loading skeleton has cleared and at least 30% of the Story's card is on screen. The API counts repeated impressions of the same Story ad only once per session within 5 minutes. See [VTEX Ads Stories Package Events](https://developers.vtex.com/docs/guides/vtex-ads-stories-package-events#impression).
+> ℹ️ For Story ads, send an impression when at least 30% of the Story's card is on screen. The API counts repeated impressions of the same Story ad only once per session within 5 minutes. See [Integrating Story ads](https://developers.vtex.com/docs/guides/integrating-story-ads#5-send-the-events).
 
 Impression counting is gated by campaign budget validation for CPM-charged ad types, so it is interrupted when a campaign reaches its daily budget cap, even if the ad continues to render. See [Understanding ads events](https://developers.vtex.com/docs/guides/understanding-ads-events) for the full budget-validation model.
 

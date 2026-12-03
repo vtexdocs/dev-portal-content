@@ -3,7 +3,7 @@ title: "VTEX Ads Stories Package Quickstart"
 slug: "vtex-ads-stories-package-quickstart"
 hidden: false
 createdAt: "2026-11-27T00:00:00.000Z"
-updatedAt: "2026-12-03T20:05:37.000Z"
+updatedAt: "2026-12-03T20:32:28.000Z"
 excerpt: "Install the @vtex/ads-stories package to render Story ads with the vtex-ads-story-carousel web component on any HTML5 storefront, through npm or a pinned CDN script."
 ---
 
@@ -112,9 +112,10 @@ Open the storefront page with the carousel. While the element requests Stories, 
 
 If the carousel doesn't appear, check the following.
 
-1. Check that the element is registered and that `publisher-id`, `session-id`, and `placement` have values.
-2. In the browser's network panel, inspect the ad request. If it succeeds but returns an empty list for your placement, confirm that your store has enabled Story ads and has an approved, eligible Story campaign for that placement.
-3. If the request fails, check the browser console for the error. A timeout also leaves the carousel empty, but the element doesn't log it. Compare the request duration with the configured `timeout` (2 seconds by default).
+1. In the browser console, run `customElements.get("vtex-ads-story-carousel")`. It returns the element's constructor if registration succeeded. If it returns `undefined`, check that your npm integration calls `defineVtexAdsStoryCarousel()` in the browser or, if you use the CDN, that the script loaded.
+2. Inspect the element and confirm that `publisher-id`, `session-id`, and `placement` each have a value.
+3. In the browser's network panel, inspect the ad request. If it succeeds but returns an empty list for your placement, confirm that your store has enabled Story ads and has an approved, eligible Story campaign for that placement.
+4. If the request fails, check the browser console for the error. A timeout also leaves the carousel empty, but the element doesn't log it. Compare the request duration with the configured `timeout` (2 seconds by default).
 
 For details, see [Loading and errors](https://developers.vtex.com/docs/guides/vtex-ads-stories-package-configuration#loading-and-errors).
 
