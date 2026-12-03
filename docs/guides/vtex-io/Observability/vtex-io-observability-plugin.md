@@ -18,7 +18,7 @@ This guide explains how to install the plugin, either manually on a Grafana serv
 Make sure you have the following:
 
 - **VTEX account name:** The [account name](https://help.vtex.com/en/docs/tutorials/what-is-an-account-name) of the store whose app data you want to visualize.
-- **VTEX API key and token:** An [API key and token](https://help.vtex.com/en/docs/tutorials/generated-keys) pair associated with a [role](https://help.vtex.com/en/docs/tutorials/roles) that includes the `colossus-read-logs` [resource](https://help.vtex.com/docs/tutorials/license-manager-resources). You can generate them by following the steps in [Generate an API key and token](#1-generate-an-api-key-and-token).
+- **VTEX API key and token:** An [API key and token](https://help.vtex.com/en/docs/tutorials/generated-keys) pair associated with a [role](https://help.vtex.com/en/docs/tutorials/roles) that includes the **Log Access - Read-only** [resource](https://help.vtex.com/docs/tutorials/license-manager-resources) (key: `colossus-read-logs`). You can generate them by following the steps in [Generate an API key and token](#1-generate-an-api-key-and-token).
 - **VTEX IO apps that meet the plugin requirements:** The plugin only displays logs and metrics from apps that meet all of the following requirements:
   - Your account is the app vendor. Apps installed in your account but developed by other vendors aren't displayed.
   - The app uses version `7.x` of the [`node` builder](https://developers.vtex.com/docs/guides/vtex-io-documentation-node-builder). You can check the builder version in the `builders` field of the app's [`manifest.json`](https://developers.vtex.com/docs/guides/vtex-io-documentation-manifest) file.
@@ -42,9 +42,9 @@ If you don't have a Grafana instance yet, follow these steps to download, instal
 4. Start the Grafana server and open `http://localhost:3000` in your browser. `3000` is the default Grafana port.
 5. Sign in with the default username `admin` and password `admin`.
 
->⚠️ We recommend changing the default password when you first sign in, especially if your Grafana instance is accessible from other machines. Grafana asks you to set a new password on the first sign-in, but this step can be skipped.
+> ⚠️ We recommend changing the default password when you first sign in, especially if your Grafana instance is accessible from other machines. Grafana asks you to set a new password on the first sign-in, but this step can be skipped.
 
->ℹ️ If you use Docker, you don't need to install Grafana separately. The steps in [Installing the plugin with Docker](#installing-the-plugin-with-docker) start Grafana in a container with the plugin installed.
+> ℹ️ If you use Docker, you don't need to install Grafana separately. The steps in [Installing the plugin with Docker](#installing-the-plugin-with-docker) start Grafana in a container with the plugin installed.
 
 ## Installing the plugin manually
 
@@ -70,11 +70,11 @@ Follow these steps to install the plugin on a Grafana server running on Linux, m
 
 3. Check that the extracted folder is named `vtexio-grafana-datasource` and that the `plugin.json` file is at the root of this folder, as in `plugins/vtexio-grafana-datasource/plugin.json`.
 
->ℹ️ Some earlier releases extract to a folder with the version in its name, such as `vtexio-grafana-datasource-0.2.2-beta.0`. In this case, rename the folder to `vtexio-grafana-datasource` so the folder name matches the plugin ID.
+> ℹ️ Some earlier releases extract to a folder with the version in its name, such as `vtexio-grafana-datasource-0.2.2-beta.0`. In this case, rename the folder to `vtexio-grafana-datasource` so the folder name matches the plugin ID.
 
 ### 2. Allow Grafana to load the plugin
 
->ℹ️ If your Grafana root URL is `http://localhost:3000/`, the plugin signature is valid, and you can skip this step.
+> ℹ️ If your Grafana root URL is `http://localhost:3000/`, the plugin signature is valid, and you can skip this step.
 
 Grafana blocks unsigned plugins by default. To allow Grafana to load the plugin, add its ID to the [`allow_loading_unsigned_plugins`](https://grafana.com/docs/grafana/latest/setup-grafana/configure-grafana/#allow_loading_unsigned_plugins) setting in the Grafana configuration file. The default configuration file location depends on your operating system:
 
@@ -135,13 +135,13 @@ When you run Grafana in a Docker container, you install the plugin by mounting t
     └─ 📄 plugin.json
     ```
 
->ℹ️ Some earlier releases extract to a folder with the version in its name, such as `vtexio-grafana-datasource-0.2.2-beta.0`. In this case, rename the folder to `vtexio-grafana-datasource`.
+> ℹ️ Some earlier releases extract to a folder with the version in its name, such as `vtexio-grafana-datasource-0.2.2-beta.0`. In this case, rename the folder to `vtexio-grafana-datasource`.
 
 ### 2. Start the Grafana container
 
 Start Grafana with `docker run` or with Docker Compose. Both options mount the local `vtexio-grafana-datasource` folder into the container plugins directory, `/var/lib/grafana/plugins`, and allow Grafana to load the plugin.
 
-**Using `docker run`**
+#### Using `docker run`
 
 Run the following command in the folder where you extracted the plugin:
 
@@ -154,9 +154,9 @@ docker run -d \
   grafana/grafana:latest
 ```
 
->ℹ️ This command uses Bash syntax. In PowerShell, replace `$(pwd)` with `${PWD}` and the line continuation character `\` with a backtick (`` ` ``).
+> ℹ️ This command uses Bash syntax. In PowerShell, replace `$(pwd)` with `${PWD}` and the line continuation character `\` with a backtick (`` ` ``).
 
-**Using Docker Compose**
+#### Using Docker Compose
 
 1. In the folder where you extracted the plugin, create a `docker-compose.yml` file with the following content:
 
@@ -181,7 +181,7 @@ docker run -d \
 
     If you use the standalone Docker Compose v1, run `docker-compose up -d` instead.
 
->ℹ️ These examples don't persist Grafana data, so data sources and dashboards are lost when you remove the container. To keep them, also mount a volume to `/var/lib/grafana`.
+> ℹ️ These examples don't persist Grafana data, so data sources and dashboards are lost when you remove the container. To keep them, also mount a volume to `/var/lib/grafana`.
 
 ### 3. Verify the installation
 
@@ -200,12 +200,12 @@ After installing the plugin, either manually or with Docker, connect it to your 
 1. In the top bar of the VTEX Admin, click your profile avatar and then click **Account Settings** > **API Keys**.
 2. In the **Generated** tab, click `+ Generate Key`.
 3. In the **Key identification** field, enter a name that identifies the integration, such as `grafana-observability`.
-4. Select a role that includes the `colossus-read-logs` resource. To create a role, see [Creating roles](https://help.vtex.com/en/docs/tutorials/creating-roles).
+4. Select a role that includes the *Log Access - Read-only** resource (key: `colossus-read-logs`). To create a role, see [Creating roles](https://help.vtex.com/en/docs/tutorials/creating-roles).
 5. Click `Generate`.
 6. Copy the single-access link to the new token, open it, and copy the API token. Also copy the API key, which follows the format `vtexappkey-{accountName}-{suffix}`.
 7. Store the API key and token in a secure location, such as a password manager.
 
->⚠️ The API token is displayed only once. Never share it in public channels, emails, or version control repositories. If a token is exposed, [deactivate the API key](https://help.vtex.com/en/docs/tutorials/generated-keys#deactivating-or-activating-generated-keys) immediately.
+> ❗ The API token is displayed only once. Never share it in public channels, emails, or version control repositories. If a token is exposed, [deactivate the API key](https://help.vtex.com/en/docs/tutorials/generated-keys#deactivating-or-activating-generated-keys) immediately.
 
 For more details about this process, see [Generating keys](https://help.vtex.com/en/docs/tutorials/generated-keys#generating-keys).
 
@@ -241,7 +241,7 @@ Like other Grafana data sources, the plugin provides its own [query editor](http
 
 The **App name** list only shows apps that meet the requirements described in [Before you begin](#before-you-begin) and that sent logs or metrics within the selected time range, with the most recent versions first. If an app is missing from the list, expand the [dashboard time range](https://grafana.com/docs/grafana/latest/visualizations/dashboards/use-dashboards/#set-dashboard-time-range).
 
->ℹ️ Logs and metrics are retained for three days. Queries for time ranges older than three days don't return data.
+> ℹ️ Logs and metrics are retained for three days. Queries for time ranges older than three days don't return data.
 
 To run queries, [create a dashboard](https://grafana.com/docs/grafana/latest/visualizations/dashboards/build-dashboards/create-dashboard/) and add a [visualization](https://grafana.com/docs/grafana/latest/visualizations/panels-visualizations/visualizations/), or [open **Explore**](https://grafana.com/docs/grafana/latest/visualizations/explore/get-started-with-explore/#access-explore) from the main menu. Then, follow the steps below for the type of data you want to query.
 
@@ -250,7 +250,7 @@ To run queries, [create a dashboard](https://grafana.com/docs/grafana/latest/vis
 1. Select the data source with the name you defined in the **Name** field when [adding the data source](#2-add-the-vtex-io-data-source), such as `vtex-grafana-datasource`.
 2. In **Query Type**, select `Logs`.
 3. In **App name**, select the app whose logs you want to view. The query runs automatically.
-4. Optionally, change the **Page Size** value to adjust the number of log entries to retrieve.
+4. (Optional) Change the **Page Size** value to adjust the number of log entries to retrieve.
 
 To filter logs, expand a log entry to open its details and click the **Filter for value** or **Filter out value** icon next to the `account`, `workspace`, or `level` field. The active filters appear as tags in the **Filters** row of the query editor. To remove a filter, click its tag.
 
@@ -279,7 +279,7 @@ Request and error rate metrics are based on the `runtime_http_requests_total` me
 
 To update the plugin, download the latest release from the [GitHub releases page](https://github.com/vtex/vtexio-grafana-plugin/releases), replace the contents of the `vtexio-grafana-datasource` folder with the new version, and restart Grafana. For Docker installations, replace the folder on your host machine and run `docker restart grafana`.
 
->⚠️ Version `0.3.2-beta.0` was released with the plugin ID `vtex-grafana-datasource`. If you installed this version, after installing a newer release, remove the `vtex-grafana-datasource` folder from the plugins directory, use `vtexio-grafana-datasource` in the `allow_loading_unsigned_plugins` setting or in the `GF_PLUGINS_ALLOW_LOADING_UNSIGNED_PLUGINS` variable, and add the data source again. Grafana doesn't migrate existing data sources between plugin IDs.
+> ⚠️ Version `0.3.2-beta.0` was released with the plugin ID `vtex-grafana-datasource`. If you installed this version, after installing a newer release, remove the `vtex-grafana-datasource` folder from the plugins directory, use `vtexio-grafana-datasource` in the `allow_loading_unsigned_plugins` setting or in the `GF_PLUGINS_ALLOW_LOADING_UNSIGNED_PLUGINS` variable, and add the data source again. Grafana doesn't migrate existing data sources between plugin IDs.
 
 ## Troubleshooting
 

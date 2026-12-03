@@ -35,11 +35,11 @@ The solution is built around the following components:
 
 ## Authentication
 
-Both the API and the Grafana plugin authenticate with a VTEX [API key and token](https://help.vtex.com/en/docs/tutorials/generated-keys) pair. The API key must be associated with a [role](https://help.vtex.com/en/docs/tutorials/roles) that includes the `colossus-read-logs` [License Manager resource](https://help.vtex.com/docs/tutorials/license-manager-resources).
+Both the API and the Grafana plugin authenticate with a VTEX [API key and token](https://help.vtex.com/en/docs/tutorials/generated-keys) pair. The API key must be associated with a [role](https://help.vtex.com/en/docs/tutorials/roles) that includes the **Log Access - Read-only** [License Manager resource](https://help.vtex.com/docs/tutorials/license-manager-resources) (key: `colossus-read-logs`).
 
 The [account name](https://help.vtex.com/docs/tutorials/what-is-an-account-name) in the API key, which follows the format `vtexappkey-{accountName}-{suffix}`, must match the account you query. Cross-account access is blocked, so you can only access data from the account that generated the key.
 
->ℹ️ For the authentication headers and permission errors, see [Before you begin](https://developers.vtex.com/docs/guides/vtex-io-observability-api-guide#before-you-begin) and [Error codes](https://developers.vtex.com/docs/guides/vtex-io-observability-api-guide#error-codes) in the API guide.
+> ℹ️ For the authentication headers and permission errors, see [Before you begin](https://developers.vtex.com/docs/guides/vtex-io-observability-api-guide#before-you-begin) and [Error codes](https://developers.vtex.com/docs/guides/vtex-io-observability-api-guide#error-codes) in the API guide.
 
 ## App requirements
 
@@ -58,10 +58,10 @@ VTEX IO Observability provides two types of data: logs and metrics. Each type ha
 
 Logs are the entries your app writes with the `logger`, enriched with context about where and when they were generated. You can filter and correlate log entries with the following options:
 
-- **Log level**: Filter entries by `debug`, `info`, `warn`, or `error` level.
-- **Execution context**: Identify the `app`, `account`, and `workspace` of each entry, and whether it comes from a production workspace.
-- **Request tracing**: Correlate entries using the `requestId`, `operationId`, and `TraceId` fields.
-- **Message search**: Search the log message body, stored in the `data` field, by substring pattern.
+- **Log level:** Filter entries by `debug`, `info`, `warn`, or `error` level.
+- **Execution context:** Identify the `app`, `account`, and `workspace` of each entry, and whether it comes from a production workspace.
+- **Request tracing:** Correlate entries using the `requestId`, `operationId`, and `TraceId` fields.
+- **Message search:** Search the log message body, stored in the `data` field, by substring pattern.
 
 For the full list of log columns, see [Logs columns](https://developers.vtex.com/docs/guides/vtex-io-observability-api-guide#logs-columns).
 
@@ -69,10 +69,10 @@ For the full list of log columns, see [Logs columns](https://developers.vtex.com
 
 Metrics are time series that describe your app's behavior, such as request rate, error rate, and latency. They're pre-aggregated to one-minute intervals and support the `gauge`, `sum`, and `histogram` metric types. You can use the following features to work with metrics:
 
-- **HTTP request metrics**: Analyze request count with the `runtime_http_requests_total` metric and latency with the `runtime_http_requests_duration_milliseconds` histogram.
-- **Aggregations**: Calculate `sum`, `avg`, `count`, `min`, and `max` values, grouped by columns of your choice.
-- **Custom attributes**: Filter and group metrics by attributes stored in the `Attributes` map, such as `Attributes['status_code']`.
-- **Metric discovery**: List the metric names an app sent within a time range.
+- **HTTP request metrics:** Analyze request count with the `runtime_http_requests_total` metric and latency with the `runtime_http_requests_duration_milliseconds` histogram.
+- **Aggregations:** Calculate `sum`, `avg`, `count`, `min`, and `max` values, grouped by columns of your choice.
+- **Custom attributes:** Filter and group metrics by attributes stored in the `Attributes` map, such as `Attributes['status_code']`.
+- **Metric discovery:** List the metric names an app sent within a time range.
 
 For the full list of metric columns, see [Metrics columns](https://developers.vtex.com/docs/guides/vtex-io-observability-api-guide#metrics-columns).
 
@@ -91,10 +91,10 @@ The API and the Grafana plugin access the same data. Choose the tool according t
 
 The **VTEX IO Observability API** provides programmatic access to logs and metrics. The query endpoints are the main ones for retrieving data, and the other endpoints help you discover the apps, fields, metric names, and operators you can use to build queries. The API supports the following operations:
 
-- **Query logs and metrics**: Retrieve data with filters, aggregations (metrics only), ordering, and pagination.
-- **Discover apps**: List the apps that sent logs or metrics within a time range.
-- **Discover fields and metric names**: List the queryable columns for logs and metrics, and the metric names an app sent.
-- **Discover capabilities**: Retrieve the supported operators, aggregation functions, and query limits.
+- **Query logs and metrics:** Retrieve data with filters, aggregations (metrics only), ordering, and pagination.
+- **Discover apps:** List the apps that sent logs or metrics within a time range.
+- **Discover fields and metric names:** List the queryable columns for logs and metrics, and the metric names an app sent.
+- **Discover capabilities:** Retrieve the supported operators, aggregation functions, and query limits.
 
 The API provides the following endpoints:
 
@@ -114,10 +114,10 @@ The API provides the following endpoints:
 
 The **VTEX IO Observability plugin for Grafana** is a data source plugin that lets you visualize logs and metrics from your apps in Grafana, without writing API requests. The plugin provides the following features:
 
-- **Flexible installation**: Install the plugin manually on a Grafana server running on Linux, macOS, or Windows, or with Docker.
-- **Log exploration**: View the logs of an app and filter them by `account`, `workspace`, or `level`.
-- **Predefined metrics**: Visualize request rate, error rate, and latency percentiles (p50, p90, p95, and p99) without building queries.
-- **Dashboards and Explore**: Save and share visualizations in dashboards, or investigate data in **Explore**.
+- **Flexible installation:** Install the plugin manually on a Grafana server running on Linux, macOS, or Windows, or with Docker.
+- **Log exploration:** View the logs of an app and filter them by `account`, `workspace`, or `level`.
+- **Predefined metrics:** Visualize request rate, error rate, and latency percentiles (p50, p90, p95, and p99) without building queries.
+- **Dashboards and Explore:** Save and share visualizations in dashboards, or investigate data in **Explore**.
 
 >ℹ️ To use the plugin, install it in your Grafana environment, connect it to your VTEX account, and query logs and metrics. For more details, see the [VTEX IO Observability plugin for Grafana](https://developers.vtex.com/docs/guides/vtex-io-observability-plugin) guide.
 
@@ -125,8 +125,8 @@ The **VTEX IO Observability plugin for Grafana** is a data source plugin that le
 
 Logs and metrics are retained for three days. Queries for time ranges older than the retention period don't return data. The API also enforces the following limits per account:
 
-- **Query timeout**: 30 seconds
-- **Maximum page size**: 1,000 rows
-- **Default page size**: 50 rows
+- **Query timeout:** 30 seconds
+- **Maximum page size:** 1,000 rows
+- **Default page size:** 50 rows
 
 Requests that exceed the rate limit for your account return the `429 - Too Many Requests` status code. To avoid timeouts and reduce the amount of data scanned, always filter queries by time and request only the columns you need. For more recommendations, see [Best practices](https://developers.vtex.com/docs/guides/vtex-io-observability-api-guide#best-practices).
