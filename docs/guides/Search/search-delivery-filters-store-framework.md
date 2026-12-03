@@ -71,7 +71,7 @@ To display delivery filters in the search sidebar, configure the [Search Result]
    - `hideAll`: When `true`, hides all delivery filter groups.
    - `hiddenGroups`: List of groups to hide. Each item must have a `name` property with one of the following values: `shipping`, `dynamic-estimate`, or `delivery-options`.
 
-   The same configuration also applies to the `search-not-found-layout` block.
+   The same prop also applies to the `search-not-found-layout` block.
 
    The following example hides the shipping method filter, showing only the Delivery Options and dynamic estimate filters:
 
