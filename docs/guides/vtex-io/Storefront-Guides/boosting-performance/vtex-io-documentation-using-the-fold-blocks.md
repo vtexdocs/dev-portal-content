@@ -10,7 +10,7 @@ seeAlso:
   - "/docs/guides/vtex-io-documentation-optimizing-core-web-vitals"
 ---
 
-In this guide, you’ll learn how to use the `__fold__` and `__fold__.experimentalLazyAssets` blocks to optimize component loading and improve store performance. Below is an overview of these blocks:
+In this guide, you'll learn how to use the `__fold__` and `__fold__.experimentalLazyAssets` blocks to optimize component loading and improve store performance. Below is an overview of these blocks:
 
 | Block | Description | Instructions |
 | --- | --- | --- |
@@ -42,7 +42,7 @@ In this configuration:
 - Components above `__fold__` (for example, `carousel#home`) will load immediately.
 - Components below `__fold__` (for example, `shelf#home`, `info-card#home`) will load dynamically as the user scrolls.
 
->ℹ️ Use `__fold__` only on scrollable pages. Non-scrollable pages don’t benefit from this optimization.
+>ℹ️ Use `__fold__` only on scrollable pages. Non-scrollable pages don't benefit from this optimization.
 
 ### Device-specific configuration
 
