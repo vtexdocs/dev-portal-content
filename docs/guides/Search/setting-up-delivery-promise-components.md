@@ -8,7 +8,7 @@ updatedAt: "2026-12-01T00:00:00.000Z"
 seeAlso:
  - "/docs/apps/vtex.delivery-promise-components"
  - "/docs/guides/gathering-delivery-promise-information"
- - "/docs/guides/search-delivery-filters"
+ - "/docs/guides/search-delivery-filters-store-framework"
 ---
 
 The [Delivery Promise](https://help.vtex.com/en/docs/tutorials/delivery-promise) feature helps create a more accurate and reliable shopping experience by ensuring customers only see products the store can deliver to the provided address or pick up at available locations.
@@ -25,7 +25,7 @@ Availability is determined by the following rules:
 If you're building your storefront with Store Framework, you can enable this experience using two key apps:
 
 - [Delivery Promise Components](https://developers.vtex.com/docs/apps/vtex.delivery-promise-components): Used to display blocks for postal code, delivery versus pickup, and pickup point selection.
-- [Search Result](https://developers.vtex.com/docs/apps/vtex.search-result): Used to implement sidebar filters. For details, see [Search Delivery Filters](https://developers.vtex.com/docs/guides/search-delivery-filters).
+- [Search Result](https://developers.vtex.com/docs/apps/vtex.search-result): Used to implement sidebar filters. For details, see [Implementing Search Delivery Filters in Store Framework](https://developers.vtex.com/docs/guides/search-delivery-filters-store-framework).
 
 Additionally, you can leverage the [Delivery Promise Suggestions API](https://developers.vtex.com/docs/api-reference/delivery-promise-suggestions-api) to display delivery-related tags and badges directly on product cards in the Product Listing Page (PLP), such as "Same Day Delivery", "Express Delivery", and "Pickup Today". Showing these suggestions brings delivery context into the shopping journey earlier, improving product discoverability and conversion rates. For more details, see [Gathering delivery promise information](https://developers.vtex.com/docs/guides/gathering-delivery-promise-information).
 
@@ -199,7 +199,7 @@ To use Delivery Promise, customers must provide a delivery address early in thei
    | ------ | -------- | ----------- | ---------------------------------- |
    | `mode` | `string` | `"default"` | Display mode: `default` or `icon`. |
 
-> ℹ️ To let shoppers filter search results by shipping method, [Delivery Options](https://help.vtex.com/en/docs/tutorials/delivery-options), or delivery timeframe, configure the sidebar filters described in [Search Delivery Filters](https://developers.vtex.com/docs/guides/search-delivery-filters).
+> ℹ️ To let shoppers filter search results by shipping method, [Delivery Options](https://help.vtex.com/en/docs/tutorials/delivery-options), or delivery timeframe, configure the sidebar filters described in [Implementing Search Delivery Filters in Store Framework](https://developers.vtex.com/docs/guides/search-delivery-filters-store-framework).
 
 ### Step 4 - Validate the experience in the development workspace
 
