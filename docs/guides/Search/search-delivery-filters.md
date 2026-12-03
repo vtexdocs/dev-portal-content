@@ -15,7 +15,7 @@ Search Delivery Filters let shoppers refine search results by how and when they 
 
 This guide explains how the delivery filters work and how to implement them in [Store Framework](#store-framework-stores) and [headless](#headless-stores) stores.
 
-> ℹ️ If your store uses FastStore, see [Managing Delivery Promise filters and labels](https://developers.vtex.com/docs/guides/faststore/delivery-promise-implementation#managing-delivery-promise-filters-and-labels).
+> ℹ️ If your store uses [FastStore](https://developers.vtex.com/docs/guides/faststore), see [Managing Delivery Promise filters and labels](https://developers.vtex.com/docs/guides/faststore/delivery-promise-implementation#managing-delivery-promise-filters-and-labels).
 
 ## Before you begin
 
