@@ -73,7 +73,7 @@ To display delivery filters in the search sidebar, configure the [Search Result]
 
    The same configuration also applies to the `search-not-found-layout` block.
 
-   Example showing only the Delivery Options and dynamic estimate filters, hiding the shipping method filter:
+   The following example hides the shipping method filter, showing only the Delivery Options and dynamic estimate filters:
 
    ```json
    "search-result-layout.desktop": {
