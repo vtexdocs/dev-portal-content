@@ -66,7 +66,7 @@ To display delivery filters in the search sidebar, configure the [Search Result]
 
    > ℹ️ The `showShippingMethodFacet` prop is deprecated. It still works and has the same effect as `showDeliveryPromiseFacets`, but we recommend using `showDeliveryPromiseFacets` in new implementations.
 
-4. Optionally, use the `hiddenFacets` prop with the `delivery-promise` key in the same layout blocks to hide specific delivery filter groups. This configuration supports the following options:
+4. (Optional) Use the `hiddenFacets` prop with the `delivery-promise` key in the same layout blocks to hide specific delivery filter groups. This prop supports the following options:
 
    - `hideAll`: When `true`, hides all delivery filter groups.
    - `hiddenGroups`: List of groups to hide. Each item must have a `name` property with one of the following values: `shipping`, `dynamic-estimate`, or `delivery-options`.
