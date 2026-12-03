@@ -15,6 +15,8 @@ Search Delivery Filters let shoppers refine search results by how and when they 
 
 This guide explains how the delivery filters work and how to implement them in [Store Framework](#store-framework-stores) and [headless](#headless-stores) stores.
 
+> ⚠️ The Delivery Options (`delivery-options`) and dynamic estimate (`dynamic-estimate`) filters are paid features included in the [VTEX Discovery](https://vtex-ucp-gma6zkqm.manus.space/) pack.
+
 > ℹ️ If your store uses [FastStore](https://developers.vtex.com/docs/guides/faststore), see [Managing Delivery Promise filters and labels](https://developers.vtex.com/docs/guides/faststore/delivery-promise-implementation#managing-delivery-promise-filters-and-labels).
 
 ## Before you begin
