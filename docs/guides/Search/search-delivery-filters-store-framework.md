@@ -89,7 +89,7 @@ To display delivery filters in the search sidebar, configure the [Search Result]
    }
    ```
 
-   Example showing only the Delivery Options filter:
+   The following example shows only the Delivery Options filter:
 
    ```json
    "search-result-layout.desktop": {
