@@ -125,6 +125,6 @@ To display delivery filters in the search sidebar, configure the [Search Result]
    }
    ```
 
-> ℹ️ Repeat the configurations from items 3 to 5 in the `search-result-layout.mobile` block to apply them to the mobile layout.
+> ℹ️ Repeat the settings from steps 3 to 5 in the `search-result-layout.mobile` block to apply them to the mobile layout.
 
 After configuring the filters, validate them in your development workspace before making them public, as described in [Setting up Delivery Promise components](https://developers.vtex.com/docs/guides/setting-up-delivery-promise-components#step-4---validate-the-experience-in-the-development-workspace).
