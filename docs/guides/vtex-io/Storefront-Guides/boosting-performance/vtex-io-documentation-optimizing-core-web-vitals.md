@@ -16,18 +16,18 @@ In this guide, you'll learn how Core Web Vitals work in a Store Framework store 
 
 ## Core Web Vitals in single-page applications
 
-Check how single-page navigation affects each metric:
+The following list shows how single-page navigation affects each metric:
 
 - **Largest Contentful Paint (LCP):** Currently, LCP is measured only on the first page load, because the browser stops recording it at the first user interaction. Navigations after the first one aren't measured. This may change, since Chrome and the Chrome User Experience Report (CrUX) are adding [experimental support for soft navigations](https://web.dev/blog/crux-experimental-soft-navs).
 - **Cumulative Layout Shift (CLS):** SPA navigation itself rarely causes layout shifts. The score considers only the worst window of layout shifts, which groups shifts that happen within five seconds of each other (see [Evolving CLS](https://web.dev/articles/evolving-cls)), and not the sum of all shifts during the page lifespan. In Store Framework stores, the main cause of CLS is usually lazy-loaded content below the fold appearing as the user scrolls, especially on the homepage.
 
-Because Lighthouse lab scores simulate a single page load, we recommend also checking field data, such as the data in [PageSpeed Insights](https://pagespeed.web.dev/), and the Interaction to Next Paint (INP) metric. Learn more in [Getting started with Lighthouse](https://developers.vtex.com/docs/guides/storefront-getting-started-with-lighthouse).
+Because Lighthouse lab scores simulate a single page load, we recommend that you also check field data, such as the data in [PageSpeed Insights](https://pagespeed.web.dev/), and the [Interaction to Next Paint (INP)](https://web.dev/articles/inp) metric. To learn how to run a Lighthouse audit, see [Getting started with Lighthouse](https://developers.vtex.com/docs/guides/storefront-getting-started-with-lighthouse).
 
 ## Preventing layout shifts in lazy-loaded blocks
 
 When you use the [`__fold__` block](https://developers.vtex.com/docs/guides/vtex-io-documentation-using-the-fold-blocks), the blocks below it only load as the user scrolls. Until they load, they take no space on the page. When they appear, they push the content below them down, which causes a layout shift.
 
-To prevent this layout shift, reserve the height of each lazy-loaded block with CSS. `render-runtime` helps you do this by adding a class based on the block ID to the `<div>` that wraps the blocks listed at the top level of a template layout, except for the `__fold__` blocks:
+To prevent this layout shift, reserve the height of each lazy-loaded block using CSS. `render-runtime` helps you do this by adding a class based on the block ID to the `<div>` that wraps the blocks listed at the top level of a template layout, except for the `__fold__` blocks:
 
 ```text
 vtex-render__container-id-{blockId}
@@ -42,6 +42,8 @@ The `{blockId}` is the text after the `#` in the block name. If the block name h
 | `newsletter` | `vtex-render__container-id-newsletter` |
 
 > ℹ️ Reserving space is optional. Each store needs to configure it for its own blocks.
+
+## Reserving space for lazy-loaded blocks
 
 To reserve space for a lazy-loaded block, follow the instructions below:
 
