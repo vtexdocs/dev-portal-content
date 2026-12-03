@@ -144,6 +144,8 @@ The [**Cumulative Layout Shift (CLS)**](https://web.dev/cls/) metric measures th
 
 A layout shift occurs when a visible element changes its initial position from one rendered frame to the next. A website with a low CLS has a steady page display without any elements shifting around. A high CLS may annoy users and affect how they interact with the page, causing them to click an unwanted button or link.
 
+>ℹ️ In [Store Framework](https://developers.vtex.com/docs/guides/store-framework), lazy-loaded blocks below the fold are a common cause of CLS. To avoid shifts, reserve the height of these blocks with CSS. Learn how in [Optimizing Core Web Vitals in Store Framework](https://developers.vtex.com/docs/guides/vtex-io-documentation-optimizing-core-web-vitals).
+
 ![Cumulative Layout Shift](https://vtexhelp.vtexassets.com/assets/docs/src/cls___0bb6a4c7ea83b32047329627b93a786a.png)
 
 | CLS | Color-coding |
@@ -153,8 +155,6 @@ A layout shift occurs when a visible element changes its initial position from o
 | 0 – 0.1 | <span className="text-xl text-green-500">●</span> Good |
 
 This metric is mostly affected by images, ads, embeds, iframes without predefined dimensions, and by content dynamically inserted by JavaScript on the client side (for example, a bar that suddenly appears in the header).
-
-In Store Framework, lazy-loaded blocks below the fold are a common cause of CLS. To avoid shifts, reserve the height of these blocks with CSS. Learn how in [Optimizing Core Web Vitals in Store Framework](https://developers.vtex.com/docs/guides/vtex-io-documentation-optimizing-core-web-vitals).
 
 >ℹ️ For more information about improving CLS, see [Google's guidelines](https://web.dev/cls/#how-to-improve-cls).
 
