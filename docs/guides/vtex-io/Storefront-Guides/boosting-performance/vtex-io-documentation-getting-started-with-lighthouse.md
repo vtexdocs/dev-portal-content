@@ -1,7 +1,7 @@
 ---
 title: "Getting started with Lighthouse performance audit"
 slug: "vtex-io-documentation-getting-started-with-lighthouse"
-hidden: false
+hidden: true
 createdAt: "2021-04-07T18:18:24.258Z"
 updatedAt: "2022-12-13T20:17:44.161Z"
 ---
