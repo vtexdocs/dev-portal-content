@@ -17,7 +17,7 @@ In this guide, you’ll learn how to use the `__fold__` and `__fold__.experiment
 | `__fold__` | Determines the loading priority of interface components, and defines which elements load first and which load dynamically as users scroll down the page. | [Using the `__fold__` block](#using-the-__fold__-block) |
 | `__fold__.experimentalLazyAssets` | (Optional) Keeps specified components statically loaded until the user's first interaction, offering additional flexibility in load management. | [(Optional) Using the `__fold__.experimentalLazyAssets` block](#optional-using-the-__fold__experimentallazyassets-block) |
 
-By implementing these blocks effectively, you can enhance store initial loading time and overall user experience.
+By implementing these blocks effectively, you can enhance the store's initial loading time and overall user experience.
 
 ## Using the `__fold__` block
 
