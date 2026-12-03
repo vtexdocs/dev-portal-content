@@ -203,7 +203,7 @@ To use Delivery Promise, customers must provide a delivery address early in thei
 
 ### Step 4 - Validate the experience in the development workspace
 
-[Link](https://developers.vtex.com/docs/guides/vtex-io-documentation-linking-an-app) your theme in the development workspace created in [Step 2 - Create a development workspace](#step-2---create-a-development-workspace) and open the workspace URL (for example, `https://{workspaceName}--{accountName}.myvtex.com`) to validate the Delivery Promise experience end-to-end, including the postal code modal, shipping method selector, pickup point selector, and sidebar filters.
+[Link your theme](https://developers.vtex.com/docs/guides/vtex-io-documentation-linking-an-app) in the development workspace created in [Step 2 - Create a development workspace](#step-2---create-a-development-workspace) and open the workspace URL (for example, `https://{workspaceName}--{accountName}.myvtex.com`) to validate the Delivery Promise experience end-to-end, including the postal code modal, shipping method selector, pickup point selector, and sidebar filters.
 
 > ⚠️ Replace values between curly braces according to your scenario.
 
