@@ -3,7 +3,7 @@ title: "Getting started with Lighthouse"
 slug: "storefront-getting-started-with-lighthouse"
 hidden: false
 createdAt: "2024-09-20T14:50:12.165Z"
-updatedAt: ""
+updatedAt: "2026-12-02T21:20:00.000Z"
 excerpt: "Explore how to leverage Google Lighthouse to improve your store's overall performance."
 ---
 
@@ -30,7 +30,7 @@ Lighthouse audits are grouped into five categories:
 
 You can conduct a Lighthouse audit in different ways: using [PageSpeed Insights](https://pagespeed.web.dev/), [Chrome DevTools](https://developer.chrome.com/docs/lighthouse/overview/#devtools), the [command line](https://developer.chrome.com/docs/lighthouse/overview/#cli), or a [Chrome extension](https://developer.chrome.com/docs/lighthouse/overview/#extension).
 
->⚠ Although Lighthouse is a powerful tool for inspecting web page quality, it operates only at the URL level. To ensure comprehensive coverage of the web page quality, we strongly recommend testing at least the Home page, a Product Details Page (PDP), and a Collection page of your store.
+>⚠ Although Lighthouse is a powerful tool for inspecting web page quality, it operates only at the URL level. To ensure comprehensive coverage of the web page quality, we strongly recommend testing at least the homepage, a Product Details Page (PDP), and a Collection page of your store.
 
 ### FastStore WebOps - Lighthouse scores
 
@@ -134,11 +134,13 @@ LCP is primarily affected by the following factors:
 - Resource size and load time.
 - Client-side rendering.
 
+In Store Framework, LCP is measured only on the first page load, not on in-app navigations. For more information, see [Optimizing Core Web Vitals in Store Framework](https://developers.vtex.com/docs/guides/store-framework-optimizing-core-web-vitals).
+
 >ℹ️ For more information about how to improve LCP, see [Google's guidelines](https://web.dev/fcp/#how-to-improve-fcp).
 
 #### Cumulative Layout Shift (CLS) | 25%
 
-The [**Cumulative Layout Shift (CLS)**](https://web.dev/cls/) metric measures the impact of undesired content shifts that occur during the entire lifespan of a page.
+The [**Cumulative Layout Shift (CLS)**](https://web.dev/cls/) metric measures the impact of undesired content shifts. The score considers only the worst window of layout shifts, which groups shifts that happen within five seconds of each other.
 
 A layout shift occurs when a visible element changes its initial position from one rendered frame to the next. A website with a low CLS has a steady page display without any elements shifting around. A high CLS may annoy users and affect how they interact with the page, causing them to click an unwanted button or link.
 
@@ -150,7 +152,9 @@ A layout shift occurs when a visible element changes its initial position from o
 |0.1 – 0.25|<span className="text-xl text-orange-500">■</span> Needs improvement|
 |0 – 0.1|<span className="text-xl text-green-500">●</span> Good|
 
-This metric is mostly affected by images, ads, embeds, iframes without predefined dimensions, and by content dynamically inserted by JavaScript on the client side (e.g., a bar that suddenly appears in the header).
+This metric is mostly affected by images, ads, embeds, iframes without predefined dimensions, and by content dynamically inserted by JavaScript on the client side (for example, a bar that suddenly appears in the header).
+
+In Store Framework, lazy-loaded blocks below the fold are a common cause of CLS. To avoid shifts, reserve the height of these blocks with CSS. Learn how in [Optimizing Core Web Vitals in Store Framework](https://developers.vtex.com/docs/guides/store-framework-optimizing-core-web-vitals).
 
 >ℹ️ For more information about improving CLS, see [Google's guidelines](https://web.dev/cls/#how-to-improve-cls).
 
@@ -188,7 +192,7 @@ See below how Lighthouse classifies SI times:
 
 |SI time (seconds)|Color-coding|
 |--|--|
-|0ver 5.8|<span className="text-2xl text-red-500">▲</span>  Poor|
+|Over 5.8|<span className="text-2xl text-red-500">▲</span>  Poor|
 |3.4–5.8|<span className="text-xl text-orange-500">■</span> Needs improvement|
 |0–3.4|<span className="text-xl text-green-500">●</span> Good|
 
