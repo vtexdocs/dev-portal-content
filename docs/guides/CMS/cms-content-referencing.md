@@ -1,5 +1,5 @@
 ---
-title: "Referencing content in the CMS"
+title: "Reusing content with references"
 hidden: false
 slug: "cms-content-referencing"
 createdAt: "2026-12-03T12:00:00.000Z"
@@ -137,7 +137,7 @@ After saving your changes, sync the schema so the CMS Admin can offer the refere
 
 4. Confirm the upload and check that the CLI finishes without validation errors. If the upload fails with an error about `$reference`, a property in your schema is named `$reference`. Rename it, because the key is reserved. For more details, see [Reference field properties](#reference-field-properties).
 
-> ℹ️ For the full sync flow, see [Local setup and development](https://developers.vtex.com/docs/guides/local-development-and-setup).
+> ℹ️ For the full sync flow, see [Local setup and development](https://developers.vtex.com/docs/guides/local-setup-and-development#step-2---syncing-the-schema).
 
 ### Step 3 - Add a reference to an entry
 
