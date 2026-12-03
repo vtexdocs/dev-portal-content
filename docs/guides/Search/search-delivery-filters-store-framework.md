@@ -19,7 +19,8 @@ To learn how each filter group works and how filters are combined, see [Search D
 
 - Set up Delivery Promise in your store as described in [Setting up Delivery Promise components](https://developers.vtex.com/docs/guides/setting-up-delivery-promise-components).
 - To use the Delivery Options filter, create the Delivery Options in the VTEX Admin, at **Shipping > Delivery Options**. For detailed instructions, see [Delivery Options](https://help.vtex.com/en/docs/tutorials/delivery-options).
-
+- Get to know the props of the [Search Result](https://developers.vtex.com/docs/apps/vtex.search-result) app that configure the delivery filters: `showDeliveryPromiseFacets`, `hiddenFacets`, and `availableShippingValues`. You configure them in the [Instructions](#instructions) section.
+ 
 ## Instructions
 
 To display delivery filters in the search sidebar, configure the [Search Result](https://developers.vtex.com/docs/apps/vtex.search-result) app as described below.
