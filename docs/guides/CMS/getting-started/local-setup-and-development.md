@@ -65,7 +65,7 @@ For example, to create a **Hero Banner** component in a FastStore project, creat
           "type": "string",
           "title": "Image",
           "widget": {
-            "ui: widget": "media-gallery",
+            "ui:widget": "media-gallery",
             "restrictMediaTypes": {
               "video": true,
               "image": ["png", "jpg", "jpeg", "webp"]
@@ -89,7 +89,7 @@ Each schema must include:
 * `$componentTitle`: The display name editors will see in the CMS Admin.
 * `properties`: The fields editors can complete, each with a `type` and `title`.
 
-> ℹ️ For the full schema reference, including all field types, available widgets, and how sections differ from components, see [Understanding components and sections](https://developers.vtex.com/docs/guides/understanding-components-and-sections). For details on the `media-gallery` widget used above, see [Media gallery](https://developers.vtex.com/docs/guides/media-gallery).
+> ℹ️ For the full schema reference, including field types and available widgets, see [Fields and widgets](https://developers.vtex.com/docs/guides/fields-and-widgets). To learn how sections differ from components, see [Understanding components and sections](https://developers.vtex.com/docs/guides/understanding-components-and-sections). For details on the `media-gallery` widget used above, see [Media gallery](https://developers.vtex.com/docs/guides/media-gallery).
 
 ## Step 2 - Syncing the schema
 

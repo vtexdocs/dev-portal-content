@@ -240,6 +240,8 @@ For schema file naming and upload workflow, see [Understanding CMS architecture 
 | Group of fields | `{ "type": "object", "properties": {…} }` | Nested form section. |
 | List of items | `{ "type": "array", "items": {…} }` | Repeatable blocks (footer links, nav items). |
 
+For declarations and examples of each field type and widget, see [Fields and widgets](https://developers.vtex.com/docs/guides/fields-and-widgets).
+
 ### Validation rules and constraints
 
 Standard JSON Schema validation runs when you save content. Common constraints:
