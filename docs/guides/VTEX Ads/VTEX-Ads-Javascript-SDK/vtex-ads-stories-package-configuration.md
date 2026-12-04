@@ -3,7 +3,7 @@ title: "VTEX Ads Stories Package Configuration"
 slug: "vtex-ads-stories-package-configuration"
 hidden: false
 createdAt: "2026-11-30T00:00:00.000Z"
-updatedAt: "2026-12-03T20:05:37.000Z"
+updatedAt: "2026-12-04T15:16:00.000Z"
 excerpt: "Configure the vtex-ads-story-carousel element with its attributes, language and label overrides, CSS variables, and session and user ID rules for Story ads."
 ---
 
@@ -23,7 +23,7 @@ The table lists the attributes you can set on `<vtex-ads-story-carousel>`. The h
 | --- | --- | --- | --- |
 | `publisher-id` | Yes | None | The publisher the ads are requested for. |
 | `session-id` | Yes | None | The store's session ID. Use the same one sent with the store's other ad events. See [Session and user IDs](#session-and-user-ids). |
-| `placement` | Yes | None | The Story placement configured for your store, for example `home_stories`. |
+| `placement` | Yes | None | A Story placement name of your choice, for example `home_stories`. A store can have multiple Story placements, but every Story placement currently returns the same Stories. |
 | `user-id` | No | None | The shopper's opaque ID, when known. Never personal data. See [Session and user IDs](#session-and-user-ids). |
 | `account-name` | No | None | The **VTEX** account name. It also turns on [product hydration](https://developers.vtex.com/docs/guides/vtex-ads-stories-package-product-hydration) from [**Intelligent Search**](https://developers.vtex.com/docs/guides/search-overview). Hydration means the element requests the products' current price and availability from the store catalog to show in the product card. |
 | `channel` | No | None | `site` or `app`. Other values are not sent. |

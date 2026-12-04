@@ -3,7 +3,7 @@ title: "VTEX Ads Stories Package Quickstart"
 slug: "vtex-ads-stories-package-quickstart"
 hidden: false
 createdAt: "2026-11-27T00:00:00.000Z"
-updatedAt: "2026-12-03T20:32:28.000Z"
+updatedAt: "2026-12-04T15:16:00.000Z"
 excerpt: "Install the @vtex/ads-stories package to render Story ads with the vtex-ads-story-carousel web component on any HTML5 storefront, through npm or a pinned CDN script."
 ---
 
@@ -28,7 +28,7 @@ After this setup, advertisers can create Story campaigns, which run once the sto
 
 You can install the package and build your integration before the store is enabled. Until the placement has eligible Stories, the element renders nothing.
 
-You also need your **VTEX Ads** publisher ID, the Story placement configured for your store (for example, `home_stories`), and the session ID your storefront already uses for **VTEX Ads** events.
+You also need your **VTEX Ads** publisher ID, a Story placement name of your choice (for example, `home_stories`), and the session ID your storefront already uses for **VTEX Ads** events. Registering the placement on the [**VTEX Ads** platform](https://app.ads.vtex.com/) is optional and lets you track performance by placement.
 
 ## Using VTEX IO
 
@@ -94,7 +94,7 @@ Place `<vtex-ads-story-carousel>` where you want the carousel to appear. These a
 | --- | --- |
 | `publisher-id` | Your **VTEX Ads** publisher ID. |
 | `session-id` | The shopper's session ID, the same opaque value you use for other **VTEX Ads** events. Don't use personal data such as an email address, phone number, or name. |
-| `placement` | The Story placement configured for your store, for example `home_stories`. |
+| `placement` | A Story placement name of your choice, for example `home_stories`. |
 
 ```html
 <vtex-ads-story-carousel
@@ -114,7 +114,7 @@ If the carousel doesn't appear, check the following.
 
 1. In the browser console, run `customElements.get("vtex-ads-story-carousel")`. It returns the element's constructor if registration succeeded. If it returns `undefined`, check that your npm integration calls `defineVtexAdsStoryCarousel()` in the browser or, if you use the CDN, that the script loaded.
 2. Inspect the element and confirm that `publisher-id`, `session-id`, and `placement` each have a value.
-3. In the browser's network panel, inspect the ad request. If it succeeds but returns an empty list for your placement, confirm that your store has enabled Story ads and has an approved, eligible Story campaign for that placement.
+3. In the browser's network panel, inspect the ad request. If it succeeds but returns an empty list for your placement, confirm that your store has enabled Story ads and has an approved, eligible Story campaign.
 4. If the request fails, check the browser console for the error. A timeout also leaves the carousel empty, but the element doesn't log it. Compare the request duration with the configured `timeout` (2 seconds by default).
 
 For details, see [Loading and errors](https://developers.vtex.com/docs/guides/vtex-ads-stories-package-configuration#loading-and-errors).

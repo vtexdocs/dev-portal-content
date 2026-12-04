@@ -3,7 +3,7 @@ title: "Integrating Story ads"
 slug: "integrating-story-ads"
 hidden: false
 createdAt: "2026-12-02T00:00:00.000Z"
-updatedAt: "2026-12-03T20:05:37.000Z"
+updatedAt: "2026-12-04T15:16:00.000Z"
 excerpt: "Call the VTEX Ads API to build your own Story carousel or native app, show the Story videos, and send impression, view, and click events."
 ---
 
@@ -24,7 +24,7 @@ After this setup, advertisers can create Story campaigns, which run once the sto
 
 You can build your integration before the store is enabled. Until the placement has eligible Stories, the API returns an empty list.
 
-You also need your **VTEX Ads** publisher ID, the Story placement configured for your store (for example, `home_stories`), and the session ID your storefront already uses for **VTEX Ads** events.
+You also need your **VTEX Ads** publisher ID, a Story placement name of your choice (for example, `home_stories`), and the session ID your storefront already uses for **VTEX Ads** events. Registering the placement on the [**VTEX Ads** platform](https://app.ads.vtex.com/) is optional and lets you track performance by placement.
 
 ## 1. Request the Stories
 
@@ -53,6 +53,7 @@ For Story ads, keep the following in mind:
 - **`user_id`:** The shopper's opaque ID. It's optional for Story ads.
 - **`context`:** The page type, which is `home`, `search`, `category`, `brand_page`, or `product_page`. The `<vtex-ads-story-carousel>` element sends `home`.
 - **`channel`:** `site` or `app`.
+- **`placements.{placement}`:** Any Story placement name of your choice. A store can have multiple Story placements, but every Story placement currently returns the same Stories.
 - **`placements.{placement}.types`:** `["story"]`.
 - **`placements.{placement}.quantity`:** How many Stories to return, which are the carousel positions. One campaign is one Story, so the API returns fewer Stories when fewer campaigns are eligible.
 
