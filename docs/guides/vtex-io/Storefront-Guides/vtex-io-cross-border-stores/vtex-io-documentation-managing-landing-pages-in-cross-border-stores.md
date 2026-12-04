@@ -113,76 +113,88 @@ Your landing page will now be accessible in both the default and the desired bin
 
 > ℹ️ If you want to link the same landing page to other stores, repeat this process considering their respective binding `id`s.
 
-If you don't want to have this landing page in the _default_ binding, check the section on [Unlinking a landing page from a binding](#unlinking-a-landing-page-from-a-binding).
+If you don't want to have this landing page in the _default_ binding, see the section on [Unlinking a landing page from a binding](#unlinking-a-landing-page-from-a-binding).
 
 ### Linking a landing page to several bindings at once
 
-To link a landing page to several bindings in a single call, use the `internal.saveMany` mutation instead of `internal.save`. In the GraphQL IDE, enter the following mutation in the main text box. `saveMany` returns a Boolean, so you don't need to specify fields in the mutation.
+To link a landing page to several bindings in a single call, use the `internal.saveMany` mutation instead of `internal.save`. `saveMany` returns a Boolean, so you don't need to specify fields in the mutation.
 
-```graphql
-mutation saveManyInternal($routes: [InternalInput!]!) {
-  internal {
-    saveMany(routes: $routes)
-  }
-}
-```
+1. Open the Admin and go to the GraphQL IDE section.
+2. Select the `vtex.rewriter` app from the GraphQL IDE dropdown list.
+3. Enter the following mutation in the main text box:
 
-Then, in the _Query Variables_ section, add one element to the `routes` array for each binding. Each element of the `routes` array uses the same fields as the `args` object in Step 7. For example:
+   ```graphql
+   mutation saveManyInternal($routes: [InternalInput!]!) {
+     internal {
+       saveMany(routes: $routes)
+     }
+   }
+   ```
 
-```json
-{
-  "routes": [
-    {
-      "from": "/US/about-us",
-      "declarer": "vtex.store@2.x",
-      "type": "userRoute",
-      "id": "vtex.store@2.x:store.custom::{URL}",
-      "query": null,
-      "binding": "7cf37a3b-efc0-4e47-8201-d8b58kd4d3fd",
-      "endDate": null,
-      "imagePath": null,
-      "imageTitle": null,
-      "resolveAs": null,
-      "origin": "vtex.pages-graphql@2.99.1",
-      "disableSitemapEntry": null
-    },
-    {
-      "from": "/BR/about-us",
-      "declarer": "vtex.store@2.x",
-      "type": "userRoute",
-      "id": "vtex.store@2.x:store.custom::{URL}",
-      "query": null,
-      "binding": "ab12cd34-ef56-7890-ab12-cd34ef567890",
-      "endDate": null,
-      "imagePath": null,
-      "imageTitle": null,
-      "resolveAs": null,
-      "origin": "vtex.pages-graphql@2.99.1",
-      "disableSitemapEntry": null
-    }
-  ]
-}
-```
+4. Click _Query Variables_ at the bottom of the page and add one element to the `routes` array for each binding. Each element uses the same fields as the `args` object in the [previous procedure](#linking-a-landing-page-to-a-binding). Set `binding` in every element. If you omit it, the route is saved in the store's default binding. For example:
+
+   ```json
+   {
+     "routes": [
+       {
+         "from": "/US/about-us",
+         "declarer": "vtex.store@2.x",
+         "type": "userRoute",
+         "id": "vtex.store@2.x:store.custom::{URL}",
+         "query": null,
+         "binding": "7cf37a3b-efc0-4e47-8201-d8b58kd4d3fd",
+         "endDate": null,
+         "imagePath": null,
+         "imageTitle": null,
+         "resolveAs": null,
+         "origin": "vtex.pages-graphql@2.99.1",
+         "disableSitemapEntry": null
+       },
+       {
+         "from": "/BR/about-us",
+         "declarer": "vtex.store@2.x",
+         "type": "userRoute",
+         "id": "vtex.store@2.x:store.custom::{URL}",
+         "query": null,
+         "binding": "ab12cd34-ef56-7890-ab12-cd34ef567890",
+         "endDate": null,
+         "imagePath": null,
+         "imageTitle": null,
+         "resolveAs": null,
+         "origin": "vtex.pages-graphql@2.99.1",
+         "disableSitemapEntry": null
+       }
+     ]
+   }
+   ```
+
+5. Run the mutation.
 
 ### Listing internal routes
 
-To list the internal routes, use the `internal.listInternals` query in the GraphQL IDE. The `limit` argument defines the page size. Leave the `next` argument empty in the first call. In each following call, use the `next` string returned in the previous response. When `next` returns `null`, there are no more routes to list.
+Use the `internal.listInternals` query to list the internal routes of all bindings. Each route includes its `binding`.
 
-```graphql
-query listInternals($limit: Int, $next: String) {
-  internal {
-    listInternals(limit: $limit, next: $next) {
-      routes {
-        from
-        binding
-      }
-      next
-    }
-  }
-}
-```
+1. Open the Admin and go to the GraphQL IDE section.
+2. Select the `vtex.rewriter` app from the GraphQL IDE dropdown list.
+3. Enter the following query in the main text box. You can add other fields of the [`Internal`](https://developers.vtex.com/docs/guides/rewriter#internal) type to the selection set.
 
-You can add other fields of the [`Internal`](https://developers.vtex.com/docs/guides/rewriter#internal) type to the selection set.
+   ```graphql
+   query listInternals($limit: Int, $next: String) {
+     internal {
+       listInternals(limit: $limit, next: $next) {
+         routes {
+           from
+           binding
+         }
+         next
+       }
+     }
+   }
+   ```
+
+4. Click _Query Variables_ at the bottom of the page and set `limit` to define the page size. Leave `next` empty in the first call.
+5. Run the query.
+6. Repeat the query using the `next` string returned in the previous response. When `next` returns `null`, there are no more routes to list.
 
 For more information, see [`MutateInternal`](https://developers.vtex.com/docs/guides/rewriter#mutateinternal) and [`QueryInternal`](https://developers.vtex.com/docs/guides/rewriter#queryinternal) in the Rewriter reference.
 
