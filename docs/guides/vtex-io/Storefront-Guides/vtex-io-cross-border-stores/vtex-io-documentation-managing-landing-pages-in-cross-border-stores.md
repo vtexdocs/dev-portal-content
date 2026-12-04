@@ -5,7 +5,7 @@ hidden: false
 createdAt: "2020-10-05T13:01:54.912Z"
 updatedAt: "2026-12-04T17:00:00.000Z"
 category: "Storefront Development"
-excerpt: "Learn how to link and unlink landing pages to bindings in cross-border stores."
+excerpt: "Learn how to link landing pages to and unlink them from bindings in cross-border stores."
 seeAlso:
   - "/docs/guides/vtex-io-documentation-indicating-alternate-pages-in-cross-border-stores"
   - "/docs/guides/vtex-io-documentation-creating-a-new-custom-page"
