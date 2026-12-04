@@ -4,7 +4,7 @@ slug: "delivery-promise-for-headless-stores"
 hidden: false
 excerpt: "Learn how to implement the delivery promise feature in headless stores."
 createdAt: "2025-05-14T22:18:24.684Z"
-updatedAt: "2026-07-29T14:00:00.000Z"
+updatedAt: "2026-12-01T00:00:00.000Z"
 ---
 
 > ℹ️ This guide uses [Intelligent Search API v1](https://developers.vtex.com/docs/api-reference/intelligent-search-api-v1). If you are migrating from [Intelligent Search API (Legacy)](https://developers.vtex.com/docs/api-reference/intelligent-search-api), see [Migrating to Intelligent Search API v1](https://developers.vtex.com/docs/guides/migrating-to-intelligent-search-api-v1).
@@ -56,9 +56,9 @@ The delivery promise information parameters are **required** to filter product a
 | :---- | :---- | :---- |
 | `shipping` (facet) | Shipping method. It must always be combined with the delivery promise information parameters. Possible values: `pickup-in-point`, `delivery`, `pickup-all`, `pickup-nearby` | `/shipping/pickup-in-point/?deliveryZonesHash=0ecce2ea9d3b57d4ef994efba4fe3ee9&pickupPointsHash=0b79d8a9979a5f4f5f30a7849da5da16` |
 | `pickupPoint` (query string) | Pickup point ID to filter by a specific pickup point. This is used only with the `shipping/pickup-in-point` facet, besides the required parameters. | `/shipping/pickup-in-point?deliveryZonesHash=0ecce2ea9d3b57d4ef994efba4fe3ee9&pickupPointsHash=0b79d8a9979a5f4f5f30a7849da5da16&pickupPoint=vtex-botafogo` |
-| `delivery-options` (facet) | [Delivery Option](https://help.vtex.com/en/docs/tutorials/delivery-options) ID or IDs to be filtered. The ID can be obtained in the VTEX Admin, at **Shipping > Delivery Options**. It must always be combined with the delivery promise information parameters. Multiple entries of this filter can be used in the request to search for multiple Delivery Options. | **`/delivery-options/express-option-id`**`?deliveryZonesHash=0ecce2ea9d3b57d4ef994efba4fe3ee9&pickupPointsHash=0b79d8a9979a5f4f5f30a7849da5da16` |
-| `dynamic-estimate` (facet) | The Dynamic Estimate filter selects Delivery Options that can meet the requested delivery or pickup timeframe. It must always be used together with the delivery promise information parameters and `shipping`. Possible values: `same-day`, `next-day`. It dynamically identifies which Delivery Options for the given delivery promise information and `shipping` facet can meet the requested timeframe, and then filters the search as if those Delivery Options had been manually passed as filters. | `/shipping/delivery/dynamic-estimate/same-day?deliveryZonesHash=0ecce2ea9d3b57d4ef994efba4fe3ee9&pickupPointsHash=0b79d8a9979a5f4f5f30a7849da5da16` |
-| `hideUnavailableItems` (query string) | Controls whether the search returns only available products or both available and unavailable ones. When set to `true`, only products in stock are returned; when set to `false`, the API includes unavailable products as well. A product is considered unavailable when `availableQuantity = 0`, while `availableQuantity = 10000` indicates that the product is available.<br><br>**When filtering by shipping method (`shipping`), Delivery Options (`delivery-options`), or Dynamic Estimates (`dynamic-estimate`), this parameter must be set to `true`.** Otherwise, products that are unavailable for the selected filter may be displayed.<br><br>When filtering only by ZIP code (`zip-code`) without any of the above filters, retailers may choose to show unavailable items for commercial reasons (for example, to signal that they carry those products even if temporarily out of stock). This facet also allows merchants to expose a shopper-facing filter such as "show only in-stock products."<br><br>If `hideUnavailableItems` is omitted, products with the `ShowIfNotAvailable` property set to `true` in the Catalog may appear even if unavailable. Learn more about the `ShowIfNotAvailable` property in the [Catalog API reference](https://developers.vtex.com/docs/api-reference/catalog-api?endpoint=get-/api/catalog_system/pvt/sku/stockkeepingunitbyid/-skuId-). | `?hideUnavailableItems=true` |
+| `delivery-options` (facet) | [Delivery Option](https://help.vtex.com/en/docs/tutorials/delivery-options) ID or IDs to be filtered. It must always be combined with the delivery promise information parameters. This is a paid feature included in the [VTEX Discovery](https://www.vtex.com/en-us/products/discovery) pack. Learn more in [Filtering by Delivery Options](https://developers.vtex.com/docs/guides/search-delivery-filters-headless#filtering-by-delivery-options). | **`/delivery-options/express-option-id`**`?deliveryZonesHash=0ecce2ea9d3b57d4ef994efba4fe3ee9&pickupPointsHash=0b79d8a9979a5f4f5f30a7849da5da16` |
+| `dynamic-estimate` (facet) | Filters by delivery or pickup timeframe. It must always be combined with the delivery promise information parameters and `shipping`. Possible values: `same-day`, `next-day`. This is a paid feature included in the [VTEX Discovery](https://www.vtex.com/en-us/products/discovery) pack. Learn more in [Filtering by dynamic estimates](https://developers.vtex.com/docs/guides/search-delivery-filters-headless#filtering-by-dynamic-estimates). | `/shipping/delivery/dynamic-estimate/same-day?deliveryZonesHash=0ecce2ea9d3b57d4ef994efba4fe3ee9&pickupPointsHash=0b79d8a9979a5f4f5f30a7849da5da16` |
+| `hideUnavailableItems` (query string) | Controls whether the search returns only available products or both available and unavailable ones. When set to `true`, only products in stock are returned; when set to `false`, the API includes unavailable products as well. A product is considered unavailable when `availableQuantity = 0`, while `availableQuantity = 10000` indicates that the product is available.<br><br>**When filtering by shipping method (`shipping`), [Delivery Options (`delivery-options`), or Dynamic Estimates (`dynamic-estimate`)](https://developers.vtex.com/docs/guides/search-delivery-filters-headless), this parameter must be set to `true`.** Otherwise, products that are unavailable for the selected filter may be displayed.<br><br>When filtering only by ZIP code (`zip-code`) without any of the above filters, retailers may choose to show unavailable items for commercial reasons (for example, to signal that they carry those products even if temporarily out of stock). This facet also allows merchants to expose a shopper-facing filter such as "show only in-stock products."<br><br>If `hideUnavailableItems` is omitted, products with the `ShowIfNotAvailable` property set to `true` in the Catalog may appear even if unavailable. Learn more about the `ShowIfNotAvailable` property in the [Catalog API reference](https://developers.vtex.com/docs/api-reference/catalog-api?endpoint=get-/api/catalog_system/pvt/sku/stockkeepingunitbyid/-skuId-). | `?hideUnavailableItems=true` |
 
 >⚠️ The delivery promise information parameters (`deliveryZonesHash` and `pickupPointsHash`) are **required** to filter product availability according to the shopper's location and are integral to any request using Delivery Promise functionality. This means you must use them when filtering by shipping method and pickup point. To obtain the delivery promise information parameters, check [Gathering delivery promise information](https://developers.vtex.com/docs/guides/gathering-delivery-promise-information).
 
@@ -66,17 +66,7 @@ The delivery promise information parameters are **required** to filter product a
 
 For more information on facet options apart from the ones directly related to Delivery Promise, go to `GET` [Search products (v1)](https://developers.vtex.com/docs/api-reference/intelligent-search-api-v1#get-/product-search/-facets-).
 
-### Filter combinations
-
-When shoppers apply filters, the API combines them according to the following rules:
-
-* **Facets of the same type → OR (union):** when multiple values of the same facet are applied, the API returns the union of all products matching any of those values.  
-* **Facets of different types → AND (intersection):** when different facet types are combined, the API returns only the products that satisfy all selected facet conditions simultaneously.
-
-This results in the following behavior when using Delivery Options and Dynamic Estimates:
-
-* **Multiple Delivery Options → OR (union):** the API returns all products that match any of the delivery options selected by the shopper.  
-* **Dynamic Estimate + Delivery Option → AND (intersection):** the API returns only the products that satisfy both the selected dynamic estimate and the chosen delivery option.
+> ℹ️ To filter by [Delivery Options](https://help.vtex.com/en/docs/tutorials/delivery-options) (`delivery-options`) or delivery timeframe (`dynamic-estimate`), and to build sidebar filters, see [Implementing Search Delivery Filters in headless stores](https://developers.vtex.com/docs/guides/search-delivery-filters-headless).
 
 ### Filtering by location
 
@@ -153,57 +143,6 @@ You can call this endpoint in two ways:
    GET https://api.vtexcommercestable.com.br/api/intelligent-search/v1/pickup-point-availability/productClusterIds/{productClusterIds}?sc={salesChannel}&deliveryZonesHash={deliveryZonesHash}&pickupPointsHash={pickupPointsHash}&an={accountName}
    ```
 
-### Filtering by Delivery Options
-
-Delivery Options  are the set of choices a merchant provides to shoppers, describing how and when an order can be delivered, along with relevant metadata such as estimated delivery time.
-
-Before you can display Delivery Option filters, it is necessary to:
-
-* Review the Delivery Options in the [Delivery Promise activation flow](https://help.vtex.com/en/docs/tutorials/activate-delivery-promise) in the VTEX Admin.
-* Create the Delivery Options for your store in the VTEX Admin following the instructions in the [Delivery Options](https://help.vtex.com/en/docs/tutorials/delivery-options) guide.
-
-To filter by a Delivery Option, use the `delivery-options` parameter. Its value must be the ID for one of the Delivery Options configured on your store.
-
-Example:
-
-```txt
-https://{{accountName}}.vtexcommercestable.com.br/api/intelligent-search/v1/product-search/delivery-options/express-option-id?sc=1&deliveryZonesHash=0ecce2ea9d3b57d4ef994efba4fe3ee9&pickupPointsHash=0b79d8a9979a5f4f5f30a7849da5da16
-```
-
-You can also filter for multiple Delivery Options by including multiple entries for the `delivery-options` parameter on the request.
-
-Example:
-
-```txt
-https://{{accountName}}.vtexcommercestable.com.br/api/intelligent-search/v1/product-search/delivery-options/one-week-option-id/delivery-options/one-day-option-id?sc=1&deliveryZonesHash=0ecce2ea9d3b57d4ef994efba4fe3ee9&pickupPointsHash=0b79d8a9979a5f4f5f30a7849da5da16
-```
-
-### Filtering by Dynamic Estimates
-
-Dynamic Estimates for the delivery or pickup of a product are computed in real-time when searching. They are based on the store’s logistics operations, time of day and any product properties that might affect them. The possible values are *Same-day Delivery* and *Next-day Delivery*.
-
-To filter by a Dynamic Estimate, you must use the `dynamic-estimate` parameter.
-
-#### Same-day Delivery
-
-Filters the search for products that can be delivered or picked up at the location specified in the delivery promise information on the **same day**.
-
-Example:
-
-```txt
-https://{{accountName}}.vtexcommercestable.com.br/api/intelligent-search/v1/product-search/dynamic-estimate/same-day?sc=1&deliveryZonesHash=0ecce2ea9d3b57d4ef994efba4fe3ee9&pickupPointsHash=0b79d8a9979a5f4f5f30a7849da5da16
-```
-
-#### Next-day Delivery
-
-Filters the search for products that can be delivered or picked up at the location specified in the delivery promise information on the **next day**.
-
-Example:
-
-```txt
-https://{{accountName}}.vtexcommercestable.com.br/api/intelligent-search/v1/product-search/dynamic-estimate/next-day?sc=1&deliveryZonesHash=0ecce2ea9d3b57d4ef994efba4fe3ee9&pickupPointsHash=0b79d8a9979a5f4f5f30a7849da5da16
-```
-
 ## Previewing Delivery Promise before going live
 
 You can test Delivery Promise on search requests without affecting production traffic. To do so, add the `dpPreview=true` query parameter together with the delivery promise information (`deliveryZonesHash` and `pickupPointsHash`, or country and ZIP code).
@@ -219,43 +158,6 @@ While previewing, the response returns `deliveryPromiseEnabled: false`.
 >⚠️ The `dpPreview` parameter is only supported in Intelligent Search API v1. It isn't available in [Intelligent Search API (Legacy)](https://developers.vtex.com/docs/api-reference/intelligent-search-api).
 
 Once you finish testing, publish Delivery Promise to production in the VTEX Admin, at **Storefront > Delivery Promise**, following the [activation flow](https://help.vtex.com/en/docs/tutorials/activate-delivery-promise). From that point on, remove the `dpPreview` parameter from your requests. The response will return `deliveryPromiseEnabled: true`.
-
-## Implementing sidebar filters
-
-In headless implementations, you must manually retrieve and render filters using VTEX Intelligent Search APIs. For example, inside a filter sidebar, where you want users to refine results based on shipping method or pickup location.
-
-You can retrieve available filters using the `GET` [List filters for a search (v1)](https://developers.vtex.com/docs/api-reference/intelligent-search-api-v1#get-/facets/-facets-) endpoint and use the response to build a custom filter UI in your headless storefront. For example, mapping `name: "pickup-in-point"` to a checkbox labeled **Pickup in store**.
-
->⚠️ Delivery-related filters (e.g. delivery, pickup-in-point) are included in the `facets` response. These are tied to the user's shipping context. Make sure the delivery promise parameters (`deliveryZonesHash`, `pickupPointsHash`) are passed correctly in your requests.
-
-**Example request:**
-
-```txt
-GET https://{{accountName}}.vtexcommercestable.com.br/api/intelligent-search/v1/facets?sc=1&query=moisturizer
-```
-
-**Example response:**
-
-```json
-{
-  "facets": [
-    {
-      "name": "Shipping Method",
-      "values": [
-        { "id": "delivery", "name": "Delivery", "quantity": 142 },
-        { "id": "pickup-in-point", "name": "Pickup in Store", "quantity": 37 }
-      ]
-    },
-    {
-      "name": "Pickup Location",
-      "values": [
-        { "id": "vtex-botafogo", "name": "VTEX Botafogo", "quantity": 12 },
-        { "id": "vtex-sp", "name": "VTEX Sao Paulo", "quantity": 8 }
-      ]
-    }
-  ]
-}
-```
 
 ## Implementing Product Detail Pages (PDP)
 
