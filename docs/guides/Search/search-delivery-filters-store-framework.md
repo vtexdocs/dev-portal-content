@@ -11,7 +11,7 @@ seeAlso:
  - "/docs/apps/vtex.search-result"
 ---
 
-This guide explains how to display [Search Delivery Filters](https://developers.vtex.com/docs/guides/search-delivery-filters) in the search sidebar of [Store Framework](https://developers.vtex.com/docs/guides/store-framework) stores. Available as a paid feature in the [VTEX Discovery](https://vtex-ucp-gma6zkqm.manus.space/) pack, these filters let shoppers refine search results by shipping method, [Delivery Options](https://help.vtex.com/en/docs/tutorials/delivery-options), and delivery timeframe.
+This guide explains how to display [Search Delivery Filters](https://developers.vtex.com/docs/guides/search-delivery-filters) in the search sidebar of [Store Framework](https://developers.vtex.com/docs/guides/store-framework) stores. Available as a paid feature in the [VTEX Discovery](https://www.vtex.com/en-us/products/discovery) pack, these filters let shoppers refine search results by shipping method, [Delivery Options](https://help.vtex.com/en/docs/tutorials/delivery-options), and delivery timeframe.
 
 To learn how each filter group works and how filters are combined, see [Search Delivery Filters](https://developers.vtex.com/docs/guides/search-delivery-filters).
 
