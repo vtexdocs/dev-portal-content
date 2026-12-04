@@ -6,9 +6,9 @@ hidden: false
 createdAt: "2020-06-30T19:17:19.889Z"
 updatedAt: "2026-11-09T17:34:37.000Z"
 ---
-To integrate an external identity provider in VTEX, you should first understand the basics of how our identity and access management services work. This article provides the main concepts and restrictions to get you started. After reading through it, you should move on to the [Webstore login with an external OAuth 2.0 provider](https://developers.vtex.com/docs/guides/login-integration-guide-webstore-oauth2) or [Admin login with an external SAML 2.0 provider](https://developers.vtex.com/docs/guides/login-integration-guide-admin-saml2) articles for their implementation details.
+To integrate an external identity provider in VTEX, you should first understand the basics of how our identity and access management services work. This article provides the main concepts and restrictions to get you started. For implementation details, see [Webstore login with an external OAuth 2.0 provider](https://developers.vtex.com/docs/guides/login-integration-guide-webstore-oauth2) or [Admin login with an external SAML 2.0 provider](https://developers.vtex.com/docs/guides/login-integration-guide-admin-saml2).
 
->ℹ️ This guide covers how users log in to VTEX. If you want your app or AI agent to access VTEX on behalf of a VTEX user, see [VTEX OAuth provider](https://developers.vtex.com/docs/guides/vtex-oauth-provider).
+> ℹ️ This guide covers how users log in to VTEX. If you want your app or AI agent to access VTEX on behalf of a VTEX user, see [VTEX OAuth provider](https://developers.vtex.com/docs/guides/vtex-oauth-provider).
 
 ## Identity and Access Management (IAM)
 
@@ -19,11 +19,11 @@ An **audience** is the context in which VTEX ID is used. It defines the business
 - **Admin** for access to a VTEX admin panel
 - **Webstore** for access to a VTEX storefront
 
-Upon receiving an authentication token, applications can use it to verify if the user has a specific set of permissions by interacting with the service responsible for access management: **License Manager**.
+Upon receiving an authentication token, applications can use it to verify whether the user has a specific set of permissions by interacting with the service that manages access: **License Manager**.
 
 We won't cover access management in this guide, but you can read more in the [Roles](https://help.vtex.com/en/docs/tutorials/roles) article.
 
->ℹ️ Audiences in VTEX ID are similar to OAuth 2.0 scopes. If you are already familiar with the [OAuth 2.0 specification](https://oauth.net/2/scope/), feel free to make this association if you find it helpful.
+> ℹ️ Audiences in VTEX ID are similar to OAuth 2.0 scopes. If you're already familiar with the [OAuth 2.0 specification](https://oauth.net/2/scope/), you can use this analogy to better understand VTEX ID audiences.
 
 ### Admin
 
@@ -35,11 +35,11 @@ This is the audience used for ecommerce stores to identify customers throughout 
 
 ## Comparison chart
 
-| | Admin | Webstore |
-| - | - | - |
-| Integration protocol | <div style="text-align: center">SAML 2.0</div> | <div style="text-align: center">OAuth 2.0</div> |
-| Cookie name | `VtexIdclientAutCookie` | `VtexIdclientAutCookie_{accountName}` `VtexIdclientAutCookie_{accountId}` |
-| Multi-factor authentication | <img alt="Supported" src="https://images.ctfassets.net/alneenqid6w5/7LUDORO5lzJLTAOnP6pHi9/162b4e9a129442d9d5df7713ee549725/image10.png"  style="margin-left: auto; margin-right: auto; display: block;"/> | <img alt="Not available" src="https://images.ctfassets.net/alneenqid6w5/5CFfntd5BUumDCmdeGxwMo/0c838aa06775580b4e1ed0acf892ff52/image2.png" style="margin-left: auto; margin-right: auto; display: block;" /> |
-| Idle timeout | <img alt="Supported" src="https://images.ctfassets.net/alneenqid6w5/7LUDORO5lzJLTAOnP6pHi9/162b4e9a129442d9d5df7713ee549725/image10.png" style="margin-left: auto; margin-right: auto; display: block;" /> | <img alt="Not available" src="https://images.ctfassets.net/alneenqid6w5/5CFfntd5BUumDCmdeGxwMo/0c838aa06775580b4e1ed0acf892ff52/image2.png" style="margin-left: auto; margin-right: auto; display: block;" /> |
-| Google Login | <img alt="Supported" src="https://images.ctfassets.net/alneenqid6w5/7LUDORO5lzJLTAOnP6pHi9/162b4e9a129442d9d5df7713ee549725/image10.png" style="margin-left: auto; margin-right: auto; display: block;" /> | <img alt="Supported" src="https://images.ctfassets.net/alneenqid6w5/7LUDORO5lzJLTAOnP6pHi9/162b4e9a129442d9d5df7713ee549725/image10.png" style="margin-left: auto; margin-right: auto; display: block;" /> |
-| Facebook Login | <img alt="Not available" src="https://images.ctfassets.net/alneenqid6w5/5CFfntd5BUumDCmdeGxwMo/0c838aa06775580b4e1ed0acf892ff52/image2.png" style="margin-left: auto; margin-right: auto; display: block;" /> | <img alt="Supported" src="https://images.ctfassets.net/alneenqid6w5/7LUDORO5lzJLTAOnP6pHi9/162b4e9a129442d9d5df7713ee549725/image10.png" style="margin-left: auto; margin-right: auto; display: block;" /> |
+|                             | Admin                                                                                                                                                                                                         | Webstore                                                                                                                                                                                                      |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Integration protocol        | <div style="text-align: center">SAML 2.0</div>                                                                                                                                                                | <div style="text-align: center">OAuth 2.0</div>                                                                                                                                                               |
+| Cookie name                 | `VtexIdclientAutCookie`                                                                                                                                                                                       | `VtexIdclientAutCookie_{accountName}` `VtexIdclientAutCookie_{accountId}`                                                                                                                                     |
+| Multi-factor authentication | <img alt="Supported" src="https://images.ctfassets.net/alneenqid6w5/7LUDORO5lzJLTAOnP6pHi9/162b4e9a129442d9d5df7713ee549725/image10.png"  style="margin-left: auto; margin-right: auto; display: block;"/>    | <img alt="Not available" src="https://images.ctfassets.net/alneenqid6w5/5CFfntd5BUumDCmdeGxwMo/0c838aa06775580b4e1ed0acf892ff52/image2.png" style="margin-left: auto; margin-right: auto; display: block;" /> |
+| Idle timeout                | <img alt="Supported" src="https://images.ctfassets.net/alneenqid6w5/7LUDORO5lzJLTAOnP6pHi9/162b4e9a129442d9d5df7713ee549725/image10.png" style="margin-left: auto; margin-right: auto; display: block;" />    | <img alt="Not available" src="https://images.ctfassets.net/alneenqid6w5/5CFfntd5BUumDCmdeGxwMo/0c838aa06775580b4e1ed0acf892ff52/image2.png" style="margin-left: auto; margin-right: auto; display: block;" /> |
+| Google login                | <img alt="Supported" src="https://images.ctfassets.net/alneenqid6w5/7LUDORO5lzJLTAOnP6pHi9/162b4e9a129442d9d5df7713ee549725/image10.png" style="margin-left: auto; margin-right: auto; display: block;" />    | <img alt="Supported" src="https://images.ctfassets.net/alneenqid6w5/7LUDORO5lzJLTAOnP6pHi9/162b4e9a129442d9d5df7713ee549725/image10.png" style="margin-left: auto; margin-right: auto; display: block;" />    |
+| Facebook login              | <img alt="Not available" src="https://images.ctfassets.net/alneenqid6w5/5CFfntd5BUumDCmdeGxwMo/0c838aa06775580b4e1ed0acf892ff52/image2.png" style="margin-left: auto; margin-right: auto; display: block;" /> | <img alt="Supported" src="https://images.ctfassets.net/alneenqid6w5/7LUDORO5lzJLTAOnP6pHi9/162b4e9a129442d9d5df7713ee549725/image10.png" style="margin-left: auto; margin-right: auto; display: block;" />    |
