@@ -66,7 +66,7 @@ After you create a new page, its route becomes available only in the store assoc
    }
    ```
 
-   > ℹ️ If the query returns `null` for a page that exists, pass the `locator` argument with the page path and the binding `id` where the page was created (usually the default binding), as in the following example. As an alternative, find the route with `listInternals`, which returns each route with its `binding`. For more information, see [`QueryInternal`](https://developers.vtex.com/docs/guides/rewriter#queryinternal) and [`RouteLocator`](https://developers.vtex.com/docs/guides/rewriter#routelocator) in the Rewriter reference.
+   > ℹ️ Without the `locator` argument, the query searches for the route only in the store's default binding. If the query returns `null` for a page that exists, pass the `locator` argument with the page path and the binding `id` where the page was created, as in the following example. As an alternative, find the route with `listInternals`, which returns each route with its `binding`. For more information, see [`QueryInternal`](https://developers.vtex.com/docs/guides/rewriter#queryinternal) and [`RouteLocator`](https://developers.vtex.com/docs/guides/rewriter#routelocator) in the Rewriter reference.
 
    ```graphql
    get(path: "/{URL}", locator: { from: "/{URL}", binding: "{bindingId}" })
