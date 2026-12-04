@@ -3,7 +3,7 @@ title: "Managing landing pages in cross-border stores"
 slug: "vtex-io-documentation-managing-landing-pages-in-cross-border-stores"
 hidden: false
 createdAt: "2020-10-05T13:01:54.912Z"
-updatedAt: "2026-11-27T20:15:00.000Z"
+updatedAt: "2026-12-04T17:00:00.000Z"
 category: "Storefront Development"
 excerpt: "Learn how to link and unlink landing pages to bindings in cross-border stores."
 seeAlso:
@@ -112,6 +112,34 @@ After you create a new page, its route becomes available only in the store assoc
 Your landing page will now be accessible in both the default and the desired bindings.
 
 > ℹ️ If you want to link the same landing page to other stores, repeat this process considering their respective binding `id`s.
+
+To link a landing page to several bindings in a single call, use the `internal.saveMany` mutation instead of `internal.save`. Each element of `routes` uses the same fields as the `args` object in Step 7. `saveMany` returns a Boolean, so the selection set stays empty.
+
+```graphql
+mutation saveManyInternal($routes: [InternalInput!]!) {
+  internal {
+    saveMany(routes: $routes)
+  }
+}
+```
+
+To list the internal routes, use the `internal.listInternals` query. The `limit` argument defines the page size. The `next` argument must be empty in the first call. In each following call, use the `next` string returned in the previous response. When `next` returns `null`, the list is finished.
+
+```graphql
+query listInternals($limit: Int, $next: String) {
+  internal {
+    listInternals(limit: $limit, next: $next) {
+      routes {
+        from
+        binding
+      }
+      next
+    }
+  }
+}
+```
+
+For more information, see [`MutateInternal`](https://developers.vtex.com/docs/guides/rewriter#mutateinternal) and [`QueryInternal`](https://developers.vtex.com/docs/guides/rewriter#queryinternal) in the Rewriter reference.
 
 If you don't want to have this landing page in the _default_ binding, check the following section on [Unlinking a landing page from a binding](#unlinking-a-landing-page-from-a-binding).
 
