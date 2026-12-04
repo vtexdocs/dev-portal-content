@@ -34,6 +34,10 @@ You also need your **VTEX Ads** publisher ID, a Story placement name of your cho
 
 If your store runs on **VTEX IO**, you can use the `vtex-ads-stories` block of the **VTEX Ads** app (`vtex.vtex-ads`) instead of installing the package. For the setup and the block props, see the [app documentation](https://developers.vtex.com/docs/apps/vtex.vtex-ads).
 
+## Using FastStore
+
+If your store runs on **FastStore** 4.7 or later with the **CMS**, you can use the **VTEX Ads Stories** section of the `@vtex/faststore-plugin-ads` plugin instead of installing the package. See [Implementing VTEX Ads Stories in FastStore](https://developers.vtex.com/docs/guides/faststore/storefront-features-implementing-vtex-ads-stories-in-faststore).
+
 ## Install the package
 
 Choose npm or the CDN script.
@@ -56,7 +60,7 @@ defineVtexAdsStoryCarousel();
 
 Importing the package doesn't register anything. The element is registered only when you call `defineVtexAdsStoryCarousel()`. The package publishes ESM (`import`) and CommonJS (`require`) builds with type declarations.
 
-**FastStore** storefronts use this npm path. For the server-side rendering considerations, see [Server-side rendering](#server-side-rendering).
+Use this path for **FastStore** storefronts that don't use the plugin, such as stores on **Headless CMS (legacy)**. For the server-side rendering considerations, see [Server-side rendering](#server-side-rendering).
 
 ### CDN
 

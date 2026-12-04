@@ -11,7 +11,7 @@ In this guide, you'll learn how to install and configure the [`@vtex/faststore-p
 
 The plugin provides the **VTEX Ads Stories** **CMS** section, which renders the `@vtex/ads-stories` carousel. It also connects the carousel's commerce events to the **FastStore** cart and analytics. The plugin currently provides only the Stories section.
 
-> ⚠️ **Story ads** are off by default. Before your store can show them, open a ticket with [VTEX Support](https://help.vtex.com/en/tutorial/how-does-vtex-support-work--2eAT5EyOvaLoHdIWDVaxC3) to request **Story enablement** for your store (for a network, it's enabled once for the whole network). Then, on the [**VTEX Ads** platform](https://app.ads.vtex.com/), select **Story** in **Settings > Ad types** and add **Story** to the ad types of each advertiser that can run **Story campaigns** in **Settings > Advertisers**.
+> ⚠️ Story ads are off by default. Before your store can show them, open a ticket with [VTEX Support](https://help.vtex.com/en/tutorial/how-does-vtex-support-work--2eAT5EyOvaLoHdIWDVaxC3) to request Story enablement for your store (for a network, it's enabled once for the whole network). Then, on the [**VTEX Ads** platform](https://app.ads.vtex.com/), select **Story** in **Settings > Ad types** and add **Story** to the ad types of each advertiser that can run Story campaigns in **Settings > Advertisers**.
 
 ## Before you begin
 
@@ -30,7 +30,7 @@ You don't need to register a placement before using its name. Registration on th
 
 ## Instructions
 
-### Step 1: Install the plugin
+### Step 1 - Install the plugin
 
 From the root of your **FastStore** project, install the plugin:
 
@@ -62,7 +62,7 @@ Repeat the copy after upgrading the plugin in case its schema changed.
 
 > ℹ️ On **FastStore** 4.12 or later, the CLI merges schemas supplied by plugins automatically. Skip the copy step on these versions.
 
-### Step 2: Configure the publisher ID
+### Step 2 - Configure the publisher ID
 
 In `discovery.config.js`, set the **VTEX Ads** publisher ID with a literal value or a `NEXT_PUBLIC_` environment variable:
 
@@ -80,7 +80,7 @@ Set `NEXT_PUBLIC_VTEX_ADS_PUBLISHER_ID` in **WebOps > Variables and Secrets**. T
 
 Changing the publisher ID requires a new storefront build.
 
-### Step 3: Synchronize the **CMS** section
+### Step 3 - Synchronize the CMS section
 
 Log in to your VTEX account:
 
@@ -98,9 +98,9 @@ The command detects the store's content source, generates the schema, and prompt
 
 On **FastStore** 4.12 or later, the command includes the plugin schema automatically. On versions 4.7 through 4.11, it includes the schema copied in [Step 1](#faststore-47-through-411).
 
-For details about the prompts and schema synchronization, see [Creating a new section in the **CMS**](https://developers.vtex.com/docs/guides/faststore/building-sections-creating-a-new-section).
+For details about the prompts and schema synchronization, see [Creating a new section](https://developers.vtex.com/docs/guides/faststore/developing-and-customizing-components-creating-a-new-section-cms).
 
-### Step 4: Add the section to a page
+### Step 4 - Add the section to a page
 
 After synchronizing the schema, add the **VTEX Ads Stories** section:
 
@@ -121,26 +121,26 @@ Only **Placement** is required. Blank optional fields keep the underlying `<vtex
 | Field | Key | Type | Required | Default | Description |
 | :---- | :---- | :---- | :---- | :---- | :---- |
 | **Show sponsored Stories** | `enabled` | boolean | No | Off | Enables the section. When off, the section renders nothing. |
-| **Title** | `title` | string | No | Blank | Sets the heading displayed above the carousel. |
+| **Heading** | `title` | string | No | Blank | Sets the heading displayed above the carousel. |
 | **Placement** | `placement` | string | Yes | None | Sets the placement name used in the Story request, such as `home_stories`. Every Story placement currently returns the same Stories. |
 | **Open the minicart after add to cart** | `openCartOnAdd` | boolean | No | Off | Opens the minicart after a shopper adds a Story product to the cart. |
-| **Quantity** | `quantity` | integer | No | `8` | Sets how many Stories to request. Accepted values range from `1` through `20`. |
-| **Slide duration** | `slide-duration` | integer | No | `5000` | Sets how long each Story stays highlighted before advancing, in milliseconds. |
-| **Play inactive Stories** | `inactive-autoplay` | boolean | No | Off | Plays visible Stories without the highlight. These videos remain muted. |
-| **Request timeout** | `timeout` | integer | No | `2000` | Sets the time limit for the Story ad request, in milliseconds. |
-| **Product data** | `hydration` | `Intelligent Search` or `none` | No | `Intelligent Search` | Selects whether the section retrieves current product data through **Intelligent Search** or uses only the ad response. |
-| **Product data timeout** | `hydration-timeout` | integer | No | `5000` | Sets the time limit for the product data request, in milliseconds. |
-| **Add to cart label** | `label-add-to-cart` | string | No | Blank | Overrides the localized add to cart button text. |
-| **View product label** | `label-view-product` | string | No | Blank | Overrides the localized view product link text. |
-| **Product unavailable label** | `label-unavailable` | string | No | Blank | Overrides the localized disabled button text for an unavailable product. |
-| **Sold out label** | `label-sold-out` | string | No | Blank | Overrides the localized sold out text. |
+| **Number of Stories** | `quantity` | integer | No | `8` | Sets how many Stories to request. Accepted values range from `1` through `20`. |
+| **Highlight duration (ms)** | `slide-duration` | integer | No | `5000` | Sets how long each Story stays highlighted before advancing, in milliseconds. |
+| **Play the other Stories' videos, muted** | `inactive-autoplay` | boolean | No | Off | Plays visible Stories without the highlight. These videos remain muted. |
+| **Ad request time limit (ms)** | `timeout` | integer | No | `2000` | Sets the time limit for the Story ad request, in milliseconds. |
+| **Product data** | `hydration` | Option: **Intelligent Search (current price and stock)** or **None (ad data only)** | No | **Intelligent Search (current price and stock)** | Selects whether the section retrieves current product data through **Intelligent Search** or uses only the ad response. |
+| **Product request time limit (ms)** | `hydration-timeout` | integer | No | `5000` | Sets the time limit for the product data request, in milliseconds. |
+| **Add to cart button text** | `label-add-to-cart` | string | No | Blank | Overrides the localized add to cart button text. |
+| **View product button text** | `label-view-product` | string | No | Blank | Overrides the localized view product link text. |
+| **Unavailable product button text** | `label-unavailable` | string | No | Blank | Overrides the localized disabled button text for an unavailable product. |
+| **Sold out text** | `label-sold-out` | string | No | Blank | Overrides the localized sold out text. |
 | **Appearance** | Appearance group | object | No | Blank | Groups the visual settings listed below. |
 | **› Font family** | `fontFamily` | string | No | Blank | Sets the carousel font family. |
 | **› Text color** | `colorText` | string | No | Blank | Sets text color outside the video. |
-| **› Muted text color** | `colorMuted` | string | No | Blank | Sets secondary text and disabled control colors. |
-| **› Surface color** | `colorSurface` | string | No | Blank | Sets the product panel, button, and single-Story background color. |
+| **› Secondary text color** | `colorMuted` | string | No | Blank | Sets secondary text and disabled control colors. |
+| **› Card background color** | `colorSurface` | string | No | Blank | Sets the product panel, button, and single-Story background color. |
 | **› Accent color** | `colorAccent` | string | No | Blank | Sets the product panel button color. |
-| **› Accent contrast color** | `colorAccentContrast` | string | No | Blank | Sets the text color on accent buttons. |
+| **› Text color on the accent** | `colorAccentContrast` | string | No | Blank | Sets the text color on accent buttons. |
 | **› Corner radius** | `radius` | string | No | Blank | Sets the corner radius for cards, pills, panels, and related controls. |
 
 For the behavior and limits of the carousel options, see [VTEX Ads Stories Package Configuration](https://developers.vtex.com/docs/guides/vtex-ads-stories-package-configuration). See [Layout and player](https://developers.vtex.com/docs/guides/vtex-ads-stories-package-layout-and-player) for carousel and sold-out behavior, and [Product hydration](https://developers.vtex.com/docs/guides/vtex-ads-stories-package-product-hydration) for product prices and availability.
@@ -192,9 +192,9 @@ Check the following:
 | The section renders nothing | **Show sponsored Stories** is off or **Placement** is blank. | Enable the section and enter a placement name. |
 | The section renders nothing | The publisher ID is missing or uses an environment variable without the `NEXT_PUBLIC_` prefix. | Set `vtexAds.publisherId` to a literal or a `NEXT_PUBLIC_` variable, then create a new build. |
 | The section renders nothing | The page isn't served through HTTPS or `localhost`. | Use HTTPS in production or `localhost` during development. |
-| The section renders nothing | **Story ads** aren't enabled or no eligible Stories are available. | Complete the **Story enablement** steps and confirm that the store has an approved, eligible **Story campaign**. |
+| The section renders nothing | Story ads aren't enabled or no eligible Stories are available. | Complete the Story enablement steps and confirm that the store has an approved, eligible Story campaign. |
 | The browser reports a CSP violation | The policy blocks an API, event, media, or product data host. | Follow [VTEX Ads Stories Package Content Security Policy](https://developers.vtex.com/docs/guides/vtex-ads-stories-package-content-security-policy). |
-| Prices or availability look stale | Product hydration is disabled, timed out, or uses the **Intelligent Search** stock rule. | Review **Product data** and **Product data timeout**, then see [Product hydration](https://developers.vtex.com/docs/guides/vtex-ads-stories-package-product-hydration). |
+| Prices are outdated or available products show as **Sold out** | Product hydration is disabled, timed out, or uses the **Intelligent Search** stock rule. | Review **Product data** and **Product request time limit (ms)**, then see [Product hydration](https://developers.vtex.com/docs/guides/vtex-ads-stories-package-product-hydration). |
 | A changed publisher ID isn't used | The value was changed without creating a new build. | Rebuild and redeploy the storefront. |
 
 ## Next steps
