@@ -39,7 +39,7 @@ Both the API and the Grafana plugin authenticate with a VTEX [API key and token]
 
 The [account name](https://help.vtex.com/docs/tutorials/what-is-an-account-name) in the API key, which follows the format `vtexappkey-{accountName}-{suffix}`, must match the account you query. Cross-account access is blocked, so you can only access data from the account that generated the key.
 
-> ℹ️ For the authentication headers and permission errors, see [Before you begin](https://developers.vtex.com/docs/guides/vtex-io-observability-api-guide#before-you-begin) and [Error codes](https://developers.vtex.com/docs/guides/vtex-io-observability-api-guide#error-codes) in the API guide.
+> ℹ️ For the authentication headers and permission errors, read [Before you begin](https://developers.vtex.com/docs/guides/vtex-io-observability-api-guide#before-you-begin) and [Error codes](https://developers.vtex.com/docs/guides/vtex-io-observability-api-guide#error-codes) in the API guide.
 
 ## App requirements
 
@@ -47,7 +47,7 @@ Logs and metrics are available only for apps that meet all of the following requ
 
 - The app vendor is your account name. Apps installed in your account but developed by other vendors aren't included. You can observe apps from other accounts where you are the vendor.
 - The app uses version `7.x` of the [`node` builder](https://developers.vtex.com/docs/guides/vtex-io-documentation-node-builder). You can check the builder version in the `builders` field of the app's [`manifest.json`](https://developers.vtex.com/docs/guides/vtex-io-documentation-manifest) file.
-- The app generates logs with the standard `logger` from the `@vtex/api` package, available in the `ctx.vtex` object. For more information, see [Managing application logs](https://developers.vtex.com/docs/guides/vtex-io-documentation-managing-application-logs#implementing-the-vtex-io-logging-service).
+- The app generates logs with the standard `logger` from the `@vtex/api` package, available in the `ctx.vtex` object. For more information, read [Managing application logs](https://developers.vtex.com/docs/guides/vtex-io-documentation-managing-application-logs#implementing-the-vtex-io-logging-service).
 - The app is [deployed](https://developers.vtex.com/docs/guides/vtex-io-documentation-deploying-the-app-stable-version) and installed in a production [workspace](https://developers.vtex.com/docs/guides/vtex-io-documentation-workspace).
 
 ## Available data
@@ -63,7 +63,7 @@ Logs are the entries your app writes with the `logger`, enriched with context ab
 - **Request tracing:** Correlate entries using the `requestId`, `operationId`, and `TraceId` fields.
 - **Message search:** Search the log message body, stored in the `data` field, by substring pattern.
 
-For the full list of log columns, see [Logs columns](https://developers.vtex.com/docs/guides/vtex-io-observability-api-guide#logs-columns).
+For the full list of log columns, read [Logs columns](https://developers.vtex.com/docs/guides/vtex-io-observability-api-guide#logs-columns).
 
 ### Metrics
 
@@ -74,7 +74,7 @@ Metrics are time series that describe your app's behavior, such as request rate,
 - **Custom attributes:** Filter and group metrics by attributes stored in the `Attributes` map, such as `Attributes['status_code']`.
 - **Metric discovery:** List the metric names an app sent within a time range.
 
-For the full list of metric columns, see [Metrics columns](https://developers.vtex.com/docs/guides/vtex-io-observability-api-guide#metrics-columns).
+For the full list of metric columns, read [Metrics columns](https://developers.vtex.com/docs/guides/vtex-io-observability-api-guide#metrics-columns).
 
 ## Choosing how to access your data
 
@@ -106,7 +106,7 @@ The API provides the following endpoints:
 - `GET` [Get apps](https://developers.vtex.com/docs/api-reference/observability-api#get-/api/extensions/observability/-tenant-/apps): Returns the apps that sent logs or metrics within a time range.
 - `GET` [Get capabilities](https://developers.vtex.com/docs/api-reference/observability-api#get-/api/extensions/observability/capabilities): Returns the supported operators, aggregation functions, and limits.
 
->ℹ️ To learn how to build queries with filters, aggregations, ordering, and pagination, with examples for each use case, see the [VTEX IO Observability API guide](https://developers.vtex.com/docs/guides/vtex-io-observability-api-guide). For the full request and response schemas, see the [VTEX IO Observability API reference](https://developers.vtex.com/docs/api-reference/observability-api).
+>ℹ️ To learn how to build queries with filters, aggregations, ordering, and pagination, with examples for each use case, read the [VTEX IO Observability API guide](https://developers.vtex.com/docs/guides/vtex-io-observability-api-guide). For the full request and response schemas, read the [VTEX IO Observability API reference](https://developers.vtex.com/docs/api-reference/observability-api).
 
 ## VTEX IO Observability plugin for Grafana
 
@@ -119,7 +119,7 @@ The **VTEX IO Observability plugin for Grafana** is a data source plugin that le
 - **Predefined metrics:** Visualize request rate, error rate, and latency percentiles (p50, p90, p95, and p99) without building queries.
 - **Dashboards and Explore:** Save and share visualizations in dashboards, or investigate data in **Explore**.
 
->ℹ️ To use the plugin, install it in your Grafana environment, connect it to your VTEX account, and query logs and metrics. For more details, see the [VTEX IO Observability plugin for Grafana](https://developers.vtex.com/docs/guides/vtex-io-observability-plugin) guide.
+>ℹ️ To use the plugin, install it in your Grafana environment, connect it to your VTEX account, and query logs and metrics. For more details, read the [VTEX IO Observability plugin for Grafana](https://developers.vtex.com/docs/guides/vtex-io-observability-plugin) guide.
 
 ## Data retention and limits
 
@@ -129,4 +129,4 @@ Logs and metrics are retained for three days. Queries for time ranges older than
 - **Maximum page size:** 1,000 rows
 - **Default page size:** 50 rows
 
-Requests that exceed the rate limit for your account return the `429 - Too Many Requests` status code. To avoid timeouts and reduce the amount of data scanned, always filter queries by time and request only the columns you need. For more recommendations, see [Best practices](https://developers.vtex.com/docs/guides/vtex-io-observability-api-guide#best-practices).
+Requests that exceed the rate limit for your account return the `429 - Too Many Requests` status code. To avoid timeouts and reduce the amount of data scanned, always filter queries by time and request only the columns you need. For more recommendations, read [Best practices](https://developers.vtex.com/docs/guides/vtex-io-observability-api-guide#best-practices).

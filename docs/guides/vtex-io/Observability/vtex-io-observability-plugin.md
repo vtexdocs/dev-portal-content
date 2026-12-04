@@ -22,7 +22,7 @@ Make sure you have the following:
 - **VTEX IO apps that meet the plugin requirements:** The plugin only displays logs and metrics from apps that meet all of the following requirements:
   - Your account is the app vendor. Apps installed in your account but developed by other vendors aren't displayed.
   - The app uses version `7.x` of the [`node` builder](https://developers.vtex.com/docs/guides/vtex-io-documentation-node-builder). You can check the builder version in the `builders` field of the app's [`manifest.json`](https://developers.vtex.com/docs/guides/vtex-io-documentation-manifest) file.
-  - The app generates logs using the standard `logger` from the `@vtex/api` package, which is available in the `ctx.vtex` object. No additional logging code is required. For more information, see [Managing application logs](https://developers.vtex.com/docs/guides/vtex-io-documentation-managing-application-logs#implementing-the-vtex-io-logging-service).
+  - The app generates logs using the standard `logger` from the `@vtex/api` package, which is available in the `ctx.vtex` object. No additional logging code is required. For more information, read [Managing application logs](https://developers.vtex.com/docs/guides/vtex-io-documentation-managing-application-logs#implementing-the-vtex-io-logging-service).
   - The app is [deployed](https://developers.vtex.com/docs/guides/vtex-io-documentation-deploying-the-app-stable-version) and installed in a production [workspace](https://developers.vtex.com/docs/guides/vtex-io-documentation-workspace).
 
 ## Installing Grafana
@@ -38,7 +38,7 @@ If you don't have a Grafana instance yet, follow these steps to download, instal
     - macOS
     - Docker
 
-3. Follow the installation instructions displayed for your platform. For more details, see [Install Grafana](https://grafana.com/docs/grafana/latest/setup-grafana/installation).
+3. Follow the installation instructions displayed for your platform. For more details, read [Install Grafana](https://grafana.com/docs/grafana/latest/setup-grafana/installation).
 4. Start the Grafana server and open `http://localhost:3000` in your browser. `3000` is the default Grafana port.
 5. Sign in with the default username `admin` and password `admin`.
 
@@ -48,7 +48,7 @@ If you don't have a Grafana instance yet, follow these steps to download, instal
 
 ## Installing the plugin manually
 
-Follow these steps to install the plugin on a Grafana server running on Linux, macOS, or Windows. If you run Grafana in a container, see [Installing the plugin with Docker](#installing-the-plugin-with-docker).
+Follow these steps to install the plugin on a Grafana server running on Linux, macOS, or Windows. If you run Grafana in a container, read [Installing the plugin with Docker](#installing-the-plugin-with-docker).
 
 ### 1. Download and extract the plugin
 
@@ -200,14 +200,14 @@ After installing the plugin, either manually or with Docker, connect it to your 
 1. In the top bar of the VTEX Admin, click your profile avatar and then click **Account Settings** > **API Keys**.
 2. In the **Generated** tab, click `+ Generate Key`.
 3. In the **Key identification** field, enter a name that identifies the integration, such as `grafana-observability`.
-4. Select a role that includes the *Log Access - Read-only** resource (key: `colossus-read-logs`). To create a role, see [Creating roles](https://help.vtex.com/en/docs/tutorials/creating-roles).
+4. Select a role that includes the *Log Access - Read-only** resource (key: `colossus-read-logs`). To create a role, read [Creating roles](https://help.vtex.com/en/docs/tutorials/creating-roles).
 5. Click `Generate`.
 6. Copy the single-access link to the new token, open it, and copy the API token. Also copy the API key, which follows the format `vtexappkey-{accountName}-{suffix}`.
 7. Store the API key and token in a secure location, such as a password manager.
 
 > ❗ The API token is displayed only once. Never share it in public channels, emails, or version control repositories. If a token is exposed, [deactivate the API key](https://help.vtex.com/en/docs/tutorials/generated-keys#deactivating-or-activating-generated-keys) immediately.
 
-For more details about this process, see [Generating keys](https://help.vtex.com/en/docs/tutorials/generated-keys#generating-keys).
+For more details about this process, read [Generating keys](https://help.vtex.com/en/docs/tutorials/generated-keys#generating-keys).
 
 ### 2. Add the VTEX IO data source
 
@@ -224,7 +224,7 @@ For more details about this process, see [Generating keys](https://help.vtex.com
 
 4. Click `Save & test`.
 
-If the connection works, Grafana displays the message "Successfully connected to VTEX Observability Platform." If an error occurs, see [Troubleshooting](#troubleshooting).
+If the connection works, Grafana displays the message "Successfully connected to VTEX Observability Platform." If an error occurs, read [Troubleshooting](#troubleshooting).
 
 ## Querying logs and metrics
 

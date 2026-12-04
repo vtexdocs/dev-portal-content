@@ -24,7 +24,7 @@ This guide describes all API endpoints, with a focus on the query endpoints for 
 
 Before querying logs and metrics, make sure you have:
 
-- A valid [VTEX API key and token](https://help.vtex.com/en/docs/tutorials/generated-keys) pair with a [role](https://help.vtex.com/docs/tutorials/roles) that includes the **Log Access - Read-only** [License Manager resource](https://help.vtex.com/docs/tutorials/license-manager-resources). For detailed instructions, see [Generating keys](https://help.vtex.com/docs/tutorials/generated-keys#generating-keys) and [Creating roles](https://help.vtex.com/docs/tutorials/creating-roles).
+- A valid [VTEX API key and token](https://help.vtex.com/en/docs/tutorials/generated-keys) pair with a [role](https://help.vtex.com/docs/tutorials/roles) that includes the **Log Access - Read-only** [License Manager resource](https://help.vtex.com/docs/tutorials/license-manager-resources). For detailed instructions, read [Generating keys](https://help.vtex.com/docs/tutorials/generated-keys#generating-keys) and [Creating roles](https://help.vtex.com/docs/tutorials/creating-roles).
 - Your [VTEX account name](https://help.vtex.com/en/docs/tutorials/what-is-an-account-name), which endpoints use as the `tenant` path parameter.
 
 All requests must include the following authentication headers:
@@ -150,7 +150,7 @@ Filters let you narrow query results. Each filter is an object with the availabl
 | Field | Type | Required | Description |
 | :---- | :---- | :-: | :---- |
 | `column` | string | ✅ | Column name to filter on. |
-| `operator` | string | ✅ | Comparison operator. See the full set of supported operators in the [Available operators](#available-operators) section. You can also retrieve them from the [Get capabilities](#get-capabilities) endpoint. |
+| `operator` | string | ✅ | Comparison operator. Read the full set of supported operators in the [Available operators](#available-operators) section. You can also retrieve them from the [Get capabilities](#get-capabilities) endpoint. |
 | `type` | string | ✅ | Value type: `string`, `number`, `timestamp`, or `boolean`. `timestamp` values can be provided in [RFC 3339 format](https://www.rfc-editor.org/info/rfc3339) as strings (e.g., `"2024-01-01T00:00:00Z"`) or [Unix timestamps](https://en.wikipedia.org/wiki/Unix_time) as integers (e.g., `1714857600000`). |
 | `value` | any | ✅* | Value to compare.<br/>**Not required for `is_null` and `is_not_null` operators.* |
 
@@ -176,7 +176,7 @@ The following table shows the operators available to use with filters:
 
 ## Aggregations
 
-Aggregations are available only for metrics queries. Use the `aggregations` array to specify how to aggregate each metric using a function (e.g., average, sum). When using aggregations, specify the `group_by` columns to define how to group results. See the following request example:
+Aggregations are available only for metrics queries. Use the `aggregations` array to specify how to aggregate each metric using a function (e.g., average, sum). When using aggregations, specify the `group_by` columns to define how to group results. Read the following request example:
 
 ```json
 {
@@ -232,7 +232,7 @@ Sort results using the `orders` array. Each order object has the following field
 | `column` | string | Any column name | Column to sort by. |
 | `dir` | string | `asc`, `desc` | Sort direction. |
 
-If there is more than one object in the array, the ordering will follow the precedence of the items in the array. See the following request example:
+If there is more than one object in the array, the ordering will follow the precedence of the items in the array. Read the following request example:
 
 ```json
 {
@@ -489,7 +489,7 @@ Examples:
 }
 ```
 
-> ℹ️ For details about beta app versions, see [Understanding app versioning](https://developers.vtex.com/docs/guides/vtex-io-documentation-releasing-a-new-app-version#understanding-app-versioning).
+> ℹ️ For details about beta app versions, read [Understanding app versioning](https://developers.vtex.com/docs/guides/vtex-io-documentation-releasing-a-new-app-version#understanding-app-versioning).
 
 ### Searching logs by pattern with the LIKE operator
 
