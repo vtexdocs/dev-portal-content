@@ -10,7 +10,7 @@ tags:
   - FastStore
 ---
 
-FastStore `v4.12.0` adds an optional `Sign up` button to the header and merges plugin CMS schemas in `cms-sync` for stores using CMS. It also fixes issues in My Account for B2B Buyer Portal, search dropdown labels, cart address coordinates, CMS requests, plugin pages, and analytics page types.
+FastStore `v4.12.0` adds an optional `Sign up` button to the header and merges plugin CMS schemas into `cms-sync` for stores that use CMS. It also fixes issues in My Account for B2B Buyer Portal, search dropdown labels, cart address coordinates, CMS requests, plugin pages, and analytics page types.
 
 > ⚠️ Follow the instructions in [Updating the CLI package version](https://developers.vtex.com/docs/guides/faststore/developer-tools-updating-the-cli-package-version) to upgrade to `v4.12.0` and keep your store up-to-date with the following improvements.
 
@@ -24,9 +24,9 @@ Because the button is off by default, stores that don't enable it see no change.
 
 ### Configure plugin CMS fields without manually copying schemas (PR: [#3597](https://github.com/vtex/faststore/pull/3597))
 
-In CMS mode (`contentSource.type` set to `CP`), `cms-sync` now merges installed plugins' CMS schemas into the schema it publishes. Previously, plugins couldn't deliver CMS schemas to CP stores, so stores had to manually copy a plugin's schema. Legacy CMS mode already merged plugin schemas.
+In CMS mode (`contentSource.type` set to `CP`), `cms-sync` now merges the CMS schemas of installed plugins into the schema it publishes. Previously, plugins couldn't deliver CMS schemas to CP stores, so stores had to manually copy a plugin's schema. Legacy CMS mode already merged plugin schemas.
 
-Stores using CMS and manually copying a plugin's CMS schema no longer need to do so after upgrading `@faststore/cli`.
+Stores that use CMS and manually copy a plugin's CMS schema no longer need to do so after upgrading `@faststore/cli`.
 
 ---
 
@@ -38,7 +38,7 @@ When the session had a postal code but no coordinates, cart validation created t
 
 ### Prevent invalid CMS responses from breaking page generation (PR: [#3590](https://github.com/vtex/faststore/pull/3590))
 
-A single bad CMS response, such as a body that isn't valid JSON or a `Content-Encoding` that doesn't match the body, failed every page that depended on it during static generation, because listings fetch their pages together. The CMS client now retries the request once with a cache-busting `cb` query parameter. Retries for the same URL share one cache-busting value per 60-second window, and a URL whose retry also fails isn't retried again for the same window.
+A single bad CMS response, such as a body that isn't valid JSON or a `Content-Encoding` that doesn't match the body, failed every page that depended on it during static generation because listings fetch their pages together. The CMS client now retries the request once with a cache-busting `cb` query parameter. Retries for the same URL share a single cache-busting value per 60-second window, and a URL whose retry also fails isn't retried in the same window.
 
 ### Keep product listing pages up to date between deployments (PR: [#3595](https://github.com/vtex/faststore/pull/3595))
 
@@ -70,7 +70,7 @@ Product and home page `page_view` events reached Request Capture without a `type
 
 ### View details for orders created without a purchase agent (PR: [#3594](https://github.com/vtex/faststore/pull/3594))
 
-Orders created outside the B2B checkout, such as those from headless order ingestion, have no purchase agent. On My Account, their order details page redirected to a 404 page, even though the orders list showed them. The `userOrder` resolver now skips the shopper lookup when no purchase agent exists, and a failed authorization or shopper lookup no longer causes the entire order to fail. The "Ordered by" card now falls back to the client profile data.
+Orders created outside the B2B checkout, such as those from headless order ingestion, do not have a purchase agent. On My Account, their order details page redirected to a 404 page, even though the orders list showed them. The `userOrder` resolver now skips the shopper lookup when no purchase agent exists, and a failed authorization or shopper lookup no longer causes the entire order to fail. The "Ordered by" card now falls back to the client profile data.
 
 ### Prevent My Account navigation from redirecting to `/500` (PR: [#3609](https://github.com/vtex/faststore/pull/3609))
 
