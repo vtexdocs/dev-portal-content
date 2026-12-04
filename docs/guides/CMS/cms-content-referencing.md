@@ -180,6 +180,8 @@ After you select an entry, the Admin shows the referenced content inside the ent
 
 When you open an entry that other entries reference, the Admin lists the entries that reference it. Check this list before you change or delete the entry, so you know where the change will appear.
 
+![Opening the Referenced by panel for a legal block to identify entries that reference it](https://cdn.jsdelivr.net/gh/vtexdocs/dev-portal-content@main/docs/guides/CMS/cms-content-referencing-referenced-by.gif)
+
 When you delete an entry that other entries reference, the system displays a warning and lists those entries. You can still delete the entry. After deletion, the references show no content, and the rest of the page still loads. To fix this, restore the deleted entry, or replace the reference with a new one.
 
 ## Working with references on branches
