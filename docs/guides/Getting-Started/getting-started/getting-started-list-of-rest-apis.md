@@ -4,7 +4,7 @@ slug: "getting-started-list-of-rest-apis"
 excerpt: "See how to use our APIs to integrate third-party solutions with a single platform for all experiences."
 hidden: false
 createdAt: "2020-01-16T19:09:12.209Z"
-updatedAt: "2022-09-09t17:59:09.868z"
+updatedAt: "2026-12-01T21:34:00.000Z"
 ---
 
 | Name | Description |
@@ -21,7 +21,7 @@ updatedAt: "2022-09-09t17:59:09.868z"
 | [Headless CMS API](https://developers.vtex.com/docs/api-reference/headless-cms-api) | Structures a no-code management system for storefront content. |
 | [Intelligent Search API v1](https://developers.vtex.com/docs/api-reference/intelligent-search-api-v1) | Helps customers in their buying journey through search results. Use for all new headless integrations. |
 | [Intelligent Search API (Legacy)](https://developers.vtex.com/docs/api-reference/intelligent-search-api) | Legacy version of the Intelligent Search API. Use [Intelligent Search API v1](https://developers.vtex.com/docs/api-reference/intelligent-search-api-v1) for new integrations. |
-| [Intelligent Search Events API - Headless](https://developers.vtex.com/docs/api-reference/intelligent-search-events-api-headless) | Collects search events to improve your search results, such as page interactions and conversion, in a headless implementation. |
+| [Intelligent Search Events API - Headless](https://developers.vtex.com/docs/api-reference/intelligent-search-events-api-headless) | Deprecated. Use [Tracking search analytics events in headless web stores](https://developers.vtex.com/docs/guides/tracking-search-analytics-events-in-headless-web-stores) and [Tracking search analytics events in mobile apps](https://developers.vtex.com/docs/guides/tracking-search-analytics-events-in-mobile-apps) instead. |
 | [License Manager API](https://developers.vtex.com/docs/api-reference/license-manager-api#overview) | Manages users, roles, hosts, AppKeys, and AppTokens from a VTEX store. |
 | [Logistics API](https://developers.vtex.com/docs/api-reference/logistics-api) | Manages all store logistics data by allowing access to warehouses, docks, pickup points, carriers, and shipping rates. Gets or updates the inventory of each SKU. |
 | [Marketplace API](https://developers.vtex.com/docs/api-reference/marketplace-apis) | Enables marketplaces and sellers hosted on VTEX to perform operations related to collaboration. |
