@@ -3,11 +3,11 @@ title: "Comparing Headless CMS (legacy) and CMS features"
 hidden: false
 slug: "comparing-headless-cms-legacy-and-cms-features"
 createdAt: "2026-01-26T12:50:00.813Z"
-updatedAt: "2026-03-02T11:20:00.813Z"
+updatedAt: "2026-12-04T17:00:00.000Z"
 excerpt: "Understand the differences between Headless CMS (legacy) and the CMS, including content modeling, editing workflows, localization, media management, and technical infrastructure."
 ---
 
-The CMS is a VTEX content management system for defining, storing, and delivering storefront content. It currently supports FastStore and headless storefronts. It provides a structured approach to content modeling, collaborative editing, and reliable distribution, supporting both editorial teams and developers working on large-scale commerce experiences.
+The CMS is a VTEX content management system for defining, storing, and delivering storefront content. It currently supports [headless stores](https://developers.vtex.com/docs/guides/cms-for-headless-stores) and FastStore v3 and v4. It provides a structured approach to content modeling, collaborative editing, and reliable distribution, supporting both editorial teams and developers working on large-scale commerce experiences.
 
 Before diving into the technical details, it's important to understand the high-level differences between the CMS and [Headless CMS (legacy)](https://developers.vtex.com/docs/guides/faststore/headless-cms-overview):
 
