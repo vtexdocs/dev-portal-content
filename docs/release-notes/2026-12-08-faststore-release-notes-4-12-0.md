@@ -44,7 +44,7 @@ A single bad CMS response, such as a body that isn't valid JSON or a `Content-En
 
 Product listing pages (PLPs) were cached until the next deploy, so the first server-rendered page retained the price, stock, and product order from its initial render. The new opt-in `experimental.revalidatePLP` setting in `discovery.config.js` regenerates PLPs at a fixed interval. Set it to a positive integer number of seconds. Values below 60 are capped at 60, and invalid values fall back to `false` with a warning. The default is `false`, so PLP caching remains unchanged unless you set it.
 
-Each regeneration reruns the CMS, collection, and first-page search queries, so choose an interval that fits your upstream load. For all available settings, see [Configuration options for `discovery.config.js`](https://developers.vtex.com/docs/guides/faststore/developer-tools-config-options).
+Each regeneration reruns the CMS, collection, and first-page search queries, so choose an interval that fits your upstream load. For more information, see this [release notes](https://developers.vtex.com/updates/release-notes/2026-12-03-faststore-revalidate-plp).
 
 ### Localize search dropdown labels through the CMS (PR: [#3600](https://github.com/vtex/faststore/pull/3600))
 
