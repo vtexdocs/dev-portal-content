@@ -2,8 +2,8 @@
 title: "VTEX Ads Stories Package Content Security Policy"
 slug: "vtex-ads-stories-package-content-security-policy"
 hidden: false
-createdAt: "2026-12-01T00:00:00.000Z"
-updatedAt: "2026-12-03T20:05:37.000Z"
+createdAt: "2026-12-04T00:00:00.000Z"
+updatedAt: "2026-12-04T00:00:00.000Z"
 excerpt: "Allow the hosts and directives that the vtex-ads-story-carousel element needs in a store with a Content Security Policy to request ads, send events, and load media."
 ---
 

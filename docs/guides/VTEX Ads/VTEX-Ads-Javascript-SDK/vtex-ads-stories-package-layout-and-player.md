@@ -2,8 +2,8 @@
 title: "VTEX Ads Stories Package Layout and Player"
 slug: "vtex-ads-stories-package-layout-and-player"
 hidden: false
-createdAt: "2026-12-01T00:00:00.000Z"
-updatedAt: "2026-12-03T20:32:28.000Z"
+createdAt: "2026-12-04T00:00:00.000Z"
+updatedAt: "2026-12-04T00:00:00.000Z"
 excerpt: "Understand how the VTEX Ads Stories carousel arranges videos and how its player handles products, links, accessibility, controls, and playback errors."
 ---
 

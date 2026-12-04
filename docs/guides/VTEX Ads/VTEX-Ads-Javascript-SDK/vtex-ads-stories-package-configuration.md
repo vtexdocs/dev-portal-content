@@ -2,8 +2,8 @@
 title: "VTEX Ads Stories Package Configuration"
 slug: "vtex-ads-stories-package-configuration"
 hidden: false
-createdAt: "2026-11-30T00:00:00.000Z"
-updatedAt: "2026-12-04T15:16:00.000Z"
+createdAt: "2026-12-04T00:00:00.000Z"
+updatedAt: "2026-12-04T00:00:00.000Z"
 excerpt: "Configure the vtex-ads-story-carousel element with its attributes, language and label overrides, CSS variables, and session and user ID rules for Story ads."
 ---
 

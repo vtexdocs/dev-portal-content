@@ -2,8 +2,8 @@
 title: "Integrating Story ads"
 slug: "integrating-story-ads"
 hidden: false
-createdAt: "2026-12-02T00:00:00.000Z"
-updatedAt: "2026-12-04T15:16:00.000Z"
+createdAt: "2026-12-04T00:00:00.000Z"
+updatedAt: "2026-12-04T00:00:00.000Z"
 excerpt: "Call the VTEX Ads API to build your own Story carousel or native app, show the Story videos, and send impression, view, and click events."
 ---
 

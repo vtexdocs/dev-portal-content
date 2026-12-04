@@ -2,8 +2,8 @@
 title: "VTEX Ads Stories Package Events"
 slug: "vtex-ads-stories-package-events"
 hidden: false
-createdAt: "2026-12-01T00:00:00.000Z"
-updatedAt: "2026-12-03T20:05:37.000Z"
+createdAt: "2026-12-04T00:00:00.000Z"
+updatedAt: "2026-12-04T00:00:00.000Z"
 excerpt: "Handle the add-to-cart and remove-from-cart events dispatched by the vtex-ads-story-carousel element, and learn when it sends Story ad impression, view, and click events."
 ---
 

@@ -2,8 +2,8 @@
 title: "VTEX Ads Stories Package Product Hydration"
 slug: "vtex-ads-stories-package-product-hydration"
 hidden: false
-createdAt: "2026-12-01T00:00:00.000Z"
-updatedAt: "2026-12-03T20:05:37.000Z"
+createdAt: "2026-12-04T00:00:00.000Z"
+updatedAt: "2026-12-04T00:00:00.000Z"
 excerpt: "Configure product hydration for the vtex-ads-story-carousel element with Intelligent Search or a custom strategy, including price fallbacks, availability rules, and request timeouts."
 ---
 

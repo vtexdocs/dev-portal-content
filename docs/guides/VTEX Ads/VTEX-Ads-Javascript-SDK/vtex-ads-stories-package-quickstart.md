@@ -2,8 +2,8 @@
 title: "VTEX Ads Stories Package Quickstart"
 slug: "vtex-ads-stories-package-quickstart"
 hidden: false
-createdAt: "2026-11-27T00:00:00.000Z"
-updatedAt: "2026-12-04T15:16:00.000Z"
+createdAt: "2026-12-04T00:00:00.000Z"
+updatedAt: "2026-12-04T00:00:00.000Z"
 excerpt: "Install the @vtex/ads-stories package to render Story ads with the vtex-ads-story-carousel web component on any HTML5 storefront, through npm or a pinned CDN script."
 ---
 
