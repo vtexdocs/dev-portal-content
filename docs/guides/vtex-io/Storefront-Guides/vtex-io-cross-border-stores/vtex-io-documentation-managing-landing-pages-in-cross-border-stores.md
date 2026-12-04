@@ -113,7 +113,11 @@ Your landing page will now be accessible in both the default and the desired bin
 
 > ℹ️ If you want to link the same landing page to other stores, repeat this process considering their respective binding `id`s.
 
-To link a landing page to several bindings in a single call, use the `internal.saveMany` mutation instead of `internal.save`. Each element of `routes` uses the same fields as the `args` object in Step 7. `saveMany` returns a Boolean, so the selection set stays empty.
+If you don't want to have this landing page in the _default_ binding, check the section on [Unlinking a landing page from a binding](#unlinking-a-landing-page-from-a-binding).
+
+### Linking a landing page to several bindings at once
+
+To link a landing page to several bindings in a single call, use the `internal.saveMany` mutation instead of `internal.save`. In the GraphQL IDE, enter the following mutation in the main text box. `saveMany` returns a Boolean, so you don't need to specify fields in the mutation.
 
 ```graphql
 mutation saveManyInternal($routes: [InternalInput!]!) {
@@ -123,7 +127,46 @@ mutation saveManyInternal($routes: [InternalInput!]!) {
 }
 ```
 
-To list the internal routes, use the `internal.listInternals` query. The `limit` argument defines the page size. The `next` argument must be empty in the first call. In each following call, use the `next` string returned in the previous response. When `next` returns `null`, the list is finished.
+Then, in the _Query Variables_ section, add one element to the `routes` array for each binding. Each element of the `routes` array uses the same fields as the `args` object in Step 7. For example:
+
+```json
+{
+  "routes": [
+    {
+      "from": "/US/about-us",
+      "declarer": "vtex.store@2.x",
+      "type": "userRoute",
+      "id": "vtex.store@2.x:store.custom::{URL}",
+      "query": null,
+      "binding": "7cf37a3b-efc0-4e47-8201-d8b58kd4d3fd",
+      "endDate": null,
+      "imagePath": null,
+      "imageTitle": null,
+      "resolveAs": null,
+      "origin": "vtex.pages-graphql@2.99.1",
+      "disableSitemapEntry": null
+    },
+    {
+      "from": "/BR/about-us",
+      "declarer": "vtex.store@2.x",
+      "type": "userRoute",
+      "id": "vtex.store@2.x:store.custom::{URL}",
+      "query": null,
+      "binding": "ab12cd34-ef56-7890-ab12-cd34ef567890",
+      "endDate": null,
+      "imagePath": null,
+      "imageTitle": null,
+      "resolveAs": null,
+      "origin": "vtex.pages-graphql@2.99.1",
+      "disableSitemapEntry": null
+    }
+  ]
+}
+```
+
+### Listing internal routes
+
+To list the internal routes, use the `internal.listInternals` query in the GraphQL IDE. The `limit` argument defines the page size. Leave the `next` argument empty in the first call. In each following call, use the `next` string returned in the previous response. When `next` returns `null`, there are no more routes to list.
 
 ```graphql
 query listInternals($limit: Int, $next: String) {
@@ -139,9 +182,9 @@ query listInternals($limit: Int, $next: String) {
 }
 ```
 
-For more information, see [`MutateInternal`](https://developers.vtex.com/docs/guides/rewriter#mutateinternal) and [`QueryInternal`](https://developers.vtex.com/docs/guides/rewriter#queryinternal) in the Rewriter reference.
+You can add other fields of the [`Internal`](https://developers.vtex.com/docs/guides/rewriter#internal) type to the selection set.
 
-If you don't want to have this landing page in the _default_ binding, check the following section on [Unlinking a landing page from a binding](#unlinking-a-landing-page-from-a-binding).
+For more information, see [`MutateInternal`](https://developers.vtex.com/docs/guides/rewriter#mutateinternal) and [`QueryInternal`](https://developers.vtex.com/docs/guides/rewriter#queryinternal) in the Rewriter reference.
 
 ### Unlinking a landing page from a binding
 
