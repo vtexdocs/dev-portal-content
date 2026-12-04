@@ -5,7 +5,7 @@ hidden: false
 createdAt: "2020-09-01T13:47:40.310Z"
 updatedAt: "2026-11-04T12:00:00.000Z"
 ---
-The seller integration flow comprises 12 different API requests. Four of these are calls that the seller should make to the marketplace. Seven are requests that the marketplace will need to make to the seller. Only one endpoint is a request made both from the seller and from the marketplace. So, for these, you will need to implement endpoints that are prepared to receive specific request bodies and respond with specific objects.
+The seller integration flow comprises 12 different API requests. Seven of these are calls that the seller should make to the marketplace. Four are requests that the marketplace will need to make to the seller. Only one endpoint is a request made both from the seller and from the marketplace. So, for these, you will need to implement endpoints that are prepared to receive specific request bodies and respond with specific objects.
 
 In the table below, you will find every API request needed for each step of the integration. Each one of them links to their specific API Reference documentation, where you can find the request URLs, methods, headers, the explanation of every field, and examples of requests and responses.
 
@@ -21,7 +21,7 @@ In the table below, you will find every API request needed for each step of the 
 | [Order Invoicing and Tracking](#order-invoicing) | <span class="api pg-type type-post">post</span><a href="https://developers.vtex.com/docs/api-reference/orders-api#post-/api/oms/pvt/orders/-orderId-/invoice">Order Invoice Notification</a>  | ⮕ Marketplace |
 | [Cancellation by the Marketplace](#cancellation-by-the-marketplace) | <span class="api pg-type type-post">post</span><a href="https://developers.vtex.com/docs/api-reference/marketplace-protocol-external-seller-fulfillment#post-/pvt/orders/-orderId-/cancel">Marketplace Order Cancellation</a> | ⬅ Seller |
 | [Cancellation by the Seller](#cancellation-by-the-seller) | <span class="api pg-type type-post">post</span><a href="https://developers.vtex.com/docs/api-reference/marketplace-protocol#post-/pvt/orders/-marketplaceOrderId-/cancel">Cancel Order</a>  | ⮕ Marketplace |
-| [Order invoicing](#order-invoicing)                   | <span class="api pg-type type-post">post</span><a href="https://developers.vtex.com/docs/api-reference/marketplace-protocol#post-/pvt/orders/-marketplaceOrderId-/invoice">Send invoice</a>                     | ⮕ Marketplace  |
+| [Order invoicing (Marketplace Protocol)](#order-invoicing)                   | <span class="api pg-type type-post">post</span><a href="https://developers.vtex.com/docs/api-reference/marketplace-protocol#post-/pvt/orders/-marketplaceOrderId-/invoice">Send invoice</a>                     | ⮕ Marketplace  |
 | [Send tracking information](#order-tracking)       | <span class="api pg-type type-post">post</span><a href="https://developers.vtex.com/docs/api-reference/marketplace-protocol#post-/pvt/orders/-marketplaceOrderId-/invoice/-invoiceNumber-">Send tracking information</a>     | ⮕ Marketplace  |
 | [Update tracking status](#order-tracking)          | <span class="api pg-type type-post">post</span><a href="https://developers.vtex.com/docs/api-reference/marketplace-protocol#post-/pvt/orders/-marketplaceOrderId-/invoice/-invoiceNumber-/tracking">Update tracking status</a>         | ⮕ Marketplace  |
 | [Send agreement for order modifications](#order-modifications)          | <span class="api pg-type type-post">post</span><a href="https://developers.vtex.com/docs/api-reference/marketplace-protocol#post-/api/order-system/orders/-participantOrderId-/changes/-changeRequestId-/send-agreement">Send agreement for order modifications</a>         | ⬅ Seller  |
@@ -99,7 +99,7 @@ After these notifications, the marketplace will reach out to the seller to retri
 
 ### Delivery Promise notifications
 
-If the marketplace uses [Delivery Promise](https://developers.vtex.com/docs/guides/delivery-promise), the seller must also notify the marketplace about product availability and delivery promises (the delivery zones, times, and methods in which each product is available). To do this, use the following endpoints of the [Delivery Promise Notification API](https://developers.vtex.com/docs/api-reference/delivery-promise-notification-api):
+If the marketplace uses [Delivery Promise](https://developers.vtex.com/docs/guides/delivery-promise), the seller must also notify the marketplace about product availability and delivery promises. To do this, use the following endpoints of the [Delivery Promise Notification API](https://developers.vtex.com/docs/api-reference/delivery-promise-notification-api):
 
 - [Update external product availability](https://developers.vtex.com/docs/api-reference/delivery-promise-notification-api#put-/delivery-promises/external-sellers/-sellerId-/products): Creates or fully updates the delivery promises of one or more items.
 - [Update delivery promises for an external seller's item](https://developers.vtex.com/docs/api-reference/delivery-promise-notification-api#patch-/delivery-promises/external-sellers/-sellerId-/items/-itemId-): Updates one or more delivery promises of a single item.
@@ -166,7 +166,7 @@ The body of this request contains only one information: the `marketplaceOrderId`
 
 ## Order invoicing
 
-Once the fulfillment process is triggered and the invoice is issued by the seller, the invoice data must be sent to the marketplace. The seller sends this information through the <span class="pg-type type-post">post</span><span class="api"><a href="https://developers.vtex.com/docs/api-reference/orders-api#post-/api/oms/pvt/orders/-orderId-/invoice">Order Invoice Notification</a></span> request.
+Once the fulfillment process is triggered and the invoice is issued by the seller, the invoice data must be sent to the marketplace. The seller sends this information through the <span class="pg-type type-post">post</span><span class="api"><a href="https://developers.vtex.com/docs/api-reference/orders-api#post-/api/oms/pvt/orders/-orderId-/invoice">Order Invoice Notification</a></span> request. The Order Invoice Notification and the Marketplace Protocol invoice and tracking endpoints [Send invoice](https://developers.vtex.com/docs/api-reference/marketplace-protocol#post-/pvt/orders/-marketplaceOrderId-/invoice), [Send tracking information](https://developers.vtex.com/docs/api-reference/marketplace-protocol#post-/pvt/orders/-marketplaceOrderId-/invoice/-invoiceNumber-), and [Update tracking status](https://developers.vtex.com/docs/api-reference/marketplace-protocol#post-/pvt/orders/-marketplaceOrderId-/invoice/-invoiceNumber-/tracking) are equivalent, because the `marketplaceServicesEndpoint` value is `{accountName}.{environment}.com.br/api/oms`, so both reach the same route; use the Marketplace Protocol endpoints when your integration reads the endpoint from the `marketplaceServicesEndpoint` variable sent by each marketplace, so one implementation works with many VTEX marketplaces, and use the Order Invoice Notification when you call the OMS URL directly.
 
 ## Order tracking
 
@@ -191,7 +191,7 @@ The body of this request contains only one piece of information: the `agreementT
 - `Acknowledgment`: This indicates the seller recognizes the request for modifications to the order.
 - `Confirmation`: This indicates the seller has applied the modifications to the order and the order flow can proceed.
 
-> ⚠️ To modify an order, the seller must implement the Order modifications integration, which includes calling the endpoints listed below in compliance with their API specifications (request/response schemas, validation rules, and error handling): [Send agreement for order modifications](https://developers.vtex.com/docs/api-reference/marketplace-protocol#post-/api/order-system/orders/-participantOrderId-/changes/-changeRequestId-/send-agreement), [Create order modifications](https://developers.vtex.com/docs/api-reference/orders-api#patch-/api/order-system/orders/-changeOrderId-/changes), [Preview order modifications](https://developers.vtex.com/docs/api-reference/orders-api#post-/api/order-system/orders/-changeOrderId-/changes/preview), and [Cancel order modifications](https://developers.vtex.com/docs/api-reference/orders-api#post-/api/order-system/orders/-changeOrderId-/changes/-changeRequestId-/cancel).
+> ⚠️ To modify an order, the seller must implement the Order modifications integration, which includes calling the endpoints listed below in compliance with their API specifications: [Send agreement for order modifications](https://developers.vtex.com/docs/api-reference/marketplace-protocol#post-/api/order-system/orders/-participantOrderId-/changes/-changeRequestId-/send-agreement), [Create order modifications](https://developers.vtex.com/docs/api-reference/orders-api#patch-/api/order-system/orders/-changeOrderId-/changes), [Preview order modifications](https://developers.vtex.com/docs/api-reference/orders-api#post-/api/order-system/orders/-changeOrderId-/changes/preview), and [Cancel order modifications](https://developers.vtex.com/docs/api-reference/orders-api#post-/api/order-system/orders/-changeOrderId-/changes/-changeRequestId-/cancel).
 
 ## Cancellation by the marketplace
 
@@ -204,7 +204,7 @@ The <span class="pg-type type-post">post</span><span class="api"><a href="https:
 For the seller to:
 
 - **Evaluate a cancellation request:** it is possible to send an empty body as a response to the cancellation request, meaning that the seller is evaluating whether to proceed with the cancellation or not.
-- **Confirm the cancellation request:** it is possible to confirm the order cancellation by the marketplace by responding to the call with a body including only one information: the `marketplaceOrderId`, which identifies the order in the marketplace. The seller should use this ID to trigger the cancellation of the corresponding order. The seller should then respond with the same `marketplaceOrderId` and also with the `orderId`, which identifies the order in the seller, the date and time of the notification receipt, and a protocol code that confirms the receipt of the request (which may have the value `null`).
+- **Confirm the cancellation request:** it is possible to confirm the order cancellation by the marketplace by responding to the call with a body including only one information: the `marketplaceOrderId`, which identifies the order in the marketplace. The seller should use this ID to trigger the cancellation of the corresponding order. The seller should then respond with the same `marketplaceOrderId` and also with the `orderId`, which identifies the order in the seller, the date and time of the notification receipt, and a protocol code that confirms the receipt of the request which may have the value `null`.
 - **Refuse a cancellation request:** it is possible to to [send the Invoice](https://developers.vtex.com/docs/api-reference/marketplace-protocol#post-/pvt/orders/-marketplaceOrderId-/invoice), meaning that the cancellation has been denied, and the flow continues to the [Order Invoicing](https://developers.vtex.com/docs/guides/external-seller-integration-connector#order-invoicing) step, and the ones that follow it.
 
 ## Cancellation by the seller
@@ -214,7 +214,5 @@ On certain occasions, the seller may also need to cancel the order itself. This 
 > ⚠️ If the order status is `Invoiced`, the order can only be canceled if—before using the Cancel Order endpoint—the seller sends a return invoice.\n\nTo do this, you must use the Order Invoice Notification endpoint, explained in the [Order invoicing](https://developers.vtex.com/docs/guides/external-seller-integration-connector#order-invoicing) session. To inform the system that you are sending a return invoice, you must use the value input for the field type of the request body.\n\nAfter doing this, you will be able to send a cancellation request for the invoiced order, by using the endpoint referenced below.
 
 ## Setting payment conditions
-
----
 
 After building the endpoints listed in this guide and preparing your integration to send the requests expected by the marketplace, there is only one final configuration step before the VTEX marketplace can receive SKU offers from the external seller.
