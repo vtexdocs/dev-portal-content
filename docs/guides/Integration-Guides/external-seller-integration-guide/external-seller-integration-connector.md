@@ -14,8 +14,8 @@ In the table below, you will find every API request needed for each step of the 
 | Step | API Request | Request Target |
 |---|---|---|
 | [Catalog Notification](#catalog-notification) | <span class="api pg-type type-post">post</span><a href="https://developers.vtex.com/docs/api-reference/catalog-api#post-/api/catalog_system/pvt/skuseller/changenotification/-skuId-">Change Notification</a>| ⮕ Marketplace |
-| [Catalog Registration](#catalog-registration) | <span class="api pg-type type-put">put</span><a href="https://developers.vtex.com/docs/guides/marketplace-api#manage-suggestions">Send SKU Suggestion</a> | ⮕ Marketplace |
-| [Catalog and Storefront Update](#catalog-update) | <span class="api pg-type type-post">post</span><a href="https://developers.vtex.com/docs/api-reference/marketplace-protocol-external-seller-fulfillment#post-/pvt/orderForms/simulationn">Fulfillment Simulation</a>  | ⬅ Seller |
+| [Catalog Registration](#catalog-registration) | <span class="api pg-type type-put">put</span><a href="https://developers.vtex.com/docs/api-reference/marketplace-apis-suggestions#put-/suggestions/-sellerId-/-sellerSkuId-">Send SKU Suggestion</a> | ⮕ Marketplace |
+| [Catalog and Storefront Update](#catalog-update) | <span class="api pg-type type-post">post</span><a href="https://developers.vtex.com/docs/api-reference/marketplace-protocol-external-seller-fulfillment#post-/pvt/orderForms/simulation">Fulfillment Simulation</a>  | ⬅ Seller |
 | [Order Placement](#order-placement) | <span class="api pg-type type-post">post</span><a href="https://developers.vtex.com/docs/api-reference/marketplace-protocol-external-seller-fulfillment#post-/pvt/orders">Order Placement</a>  | ⬅ Seller |
 | [Order Dispatching](#order-dispatching) | <span class="api pg-type type-post">post</span><a href="https://developers.vtex.com/docs/api-reference/marketplace-protocol-external-seller-fulfillment#post-/pvt/orders/-sellerOrderId-/fulfill">Authorize Fulfillment</a>  | ⬅ Seller |
 | [Order Invoicing and Tracking](#order-invoicing) | <span class="api pg-type type-post">post</span><a href="https://developers.vtex.com/docs/api-reference/orders-api#post-/api/oms/pvt/orders/-orderId-/invoice">Order Invoice Notification</a>  | ⮕ Marketplace |
@@ -24,9 +24,9 @@ In the table below, you will find every API request needed for each step of the 
 | [Order invoicing (Marketplace Protocol)](#order-invoicing)                   | <span class="api pg-type type-post">post</span><a href="https://developers.vtex.com/docs/api-reference/marketplace-protocol#post-/pvt/orders/-marketplaceOrderId-/invoice">Send invoice</a>                     | ⮕ Marketplace  |
 | [Send tracking information](#order-tracking)       | <span class="api pg-type type-post">post</span><a href="https://developers.vtex.com/docs/api-reference/marketplace-protocol#post-/pvt/orders/-marketplaceOrderId-/invoice/-invoiceNumber-">Send tracking information</a>     | ⮕ Marketplace  |
 | [Update tracking status](#order-tracking)          | <span class="api pg-type type-post">post</span><a href="https://developers.vtex.com/docs/api-reference/marketplace-protocol#post-/pvt/orders/-marketplaceOrderId-/invoice/-invoiceNumber-/tracking">Update tracking status</a>         | ⮕ Marketplace  |
-| [Send agreement for order modifications](#order-modifications)          | <span class="api pg-type type-post">post</span><a href="https://developers.vtex.com/docs/api-reference/marketplace-protocol#post-/api/order-system/orders/-participantOrderId-/changes/-changeRequestId-/send-agreement">Send agreement for order modifications</a>         | ⬅ Seller  |
+| [Send agreement for order modifications](#order-modifications)          | <span class="api pg-type type-post">post</span><a href="https://developers.vtex.com/docs/api-reference/marketplace-protocol#post-/pvt/orders/-participantOrderId-/changes/-changeRequestId-/send-agreement">Send agreement for order modifications</a>         | ⮕ Marketplace / ⬅ Seller  |
 
->ℹ️ To help you test the integration requests and see in practice how they behave, we've assembled a Postman API Collection with all eight requests listed in this guide, including the necessary URLs, methods, headers, and example request bodies.[![Run in Postman](https://cdn.jsdelivr.net/gh/vtexdocs/dev-portal-content@main/docs/guides/Integration-Guides/external-seller-integration-guide/button_32.svg)](https://cdn.jsdelivr.net/gh/vtexdocs/dev-portal-content@main/images/external-seller-integration-connector-0.png)
+>ℹ️ To help you test the integration requests and see in practice how they behave, we've assembled a Postman API Collection with the requests listed in this guide, including the necessary URLs, methods, headers, and example request bodies.[![Run in Postman](https://cdn.jsdelivr.net/gh/vtexdocs/dev-portal-content@main/docs/guides/Integration-Guides/external-seller-integration-guide/button_32.svg)](https://cdn.jsdelivr.net/gh/vtexdocs/dev-portal-content@main/images/external-seller-integration-connector-0.png)
 
 Let’s walk through each of the steps in the integration.
 
@@ -71,7 +71,7 @@ When the marketplace responds to the Change Notification request with status 404
 }
 [/block]
 
-The SKU offer is sent through the <span class="pg-type type-put">put</span><span class="api"><a href="https://developers.vtex.com/docs/guides/marketplace-api#manage-suggestions">Send SKU Suggestion</a></span> API request. In this request, the seller informs mandatory information about the SKU, such as the product and SKU name, the seller ID, and the image URL.
+The SKU offer is sent through the <span class="pg-type type-put">put</span><span class="api"><a href="https://developers.vtex.com/docs/api-reference/marketplace-apis-suggestions#put-/suggestions/-sellerId-/-sellerSkuId-">Send SKU Suggestion</a></span> API request. In this request, the seller informs mandatory information about the SKU, such as the product and SKU name, the seller ID, and the image URL.
 
 [block:callout]
 {
@@ -184,14 +184,14 @@ In the event of modifications made to an order, the seller must notify the marke
 
 ### Endpoint implementation
 
-This notification is done through a request to the <span class="pg-type type-post">post</span><span class="api"><a href="https://developers.vtex.com/docs/api-reference/marketplace-protocol#post-/api/order-system/orders/-participantOrderId-/changes/-changeRequestId-/send-agreement">Send agreement for order modifications</a></span> endpoint, which needs to be implemented by the seller or the marketplace.
+This notification is done through a request to the <span class="pg-type type-post">post</span><span class="api"><a href="https://developers.vtex.com/docs/api-reference/marketplace-protocol#post-/pvt/orders/-participantOrderId-/changes/-changeRequestId-/send-agreement">Send agreement for order modifications</a></span> endpoint, which needs to be implemented by the seller or the marketplace.
 
 The body of this request contains only one piece of information: the `agreementType`, which has two possible values:
 
 - `Acknowledgment`: This indicates the seller recognizes the request for modifications to the order.
 - `Confirmation`: This indicates the seller has applied the modifications to the order and the order flow can proceed.
 
-> ⚠️ To modify an order, the seller must implement the Order modifications integration, which includes calling the endpoints listed below in compliance with their API specifications: [Send agreement for order modifications](https://developers.vtex.com/docs/api-reference/marketplace-protocol#post-/api/order-system/orders/-participantOrderId-/changes/-changeRequestId-/send-agreement), [Create order modifications](https://developers.vtex.com/docs/api-reference/orders-api#patch-/api/order-system/orders/-changeOrderId-/changes), [Preview order modifications](https://developers.vtex.com/docs/api-reference/orders-api#post-/api/order-system/orders/-changeOrderId-/changes/preview), and [Cancel order modifications](https://developers.vtex.com/docs/api-reference/orders-api#post-/api/order-system/orders/-changeOrderId-/changes/-changeRequestId-/cancel).
+> ⚠️ To modify an order, the seller must implement the Order modifications integration, which includes calling the endpoints listed below in compliance with their API specifications: [Send agreement for order modifications](https://developers.vtex.com/docs/api-reference/marketplace-protocol#post-/pvt/orders/-participantOrderId-/changes/-changeRequestId-/send-agreement), [Create order modifications](https://developers.vtex.com/docs/api-reference/orders-api#patch-/api/order-system/orders/-changeOrderId-/changes), [Preview order modifications](https://developers.vtex.com/docs/api-reference/orders-api#post-/api/order-system/orders/-changeOrderId-/changes/preview), and [Cancel order modifications](https://developers.vtex.com/docs/api-reference/orders-api#post-/api/order-system/orders/-changeOrderId-/changes/-changeRequestId-/cancel).
 
 ## Cancellation by the marketplace
 
