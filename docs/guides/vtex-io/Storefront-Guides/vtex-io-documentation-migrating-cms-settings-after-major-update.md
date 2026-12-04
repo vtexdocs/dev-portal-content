@@ -3,10 +3,14 @@ title: "Migrating CMS settings after a major theme update"
 slug: "vtex-io-documentation-migrating-cms-settings-after-major-update"
 hidden: false
 createdAt: "2020-09-22T20:44:01.218Z"
-updatedAt: "2024-12-02T21:07:29.844Z"
+updatedAt: "2026-12-04T11:58:00.000Z"
 ---
 
 When making changes to the peer dependencies of your [Store Theme](https://developers.vtex.com/docs/guides/vtex-io-documentation-store-theme) app, you may need to perform a major update. However, transitioning to a new major version of the Store Theme may lead to undesired consequences, such as losing the configured Admin page template settings.
+
+Site Editor content is saved per template name, theme app (vendor and name), theme major version, and block path. A major version change is handled by the `updateThemeIds` steps on this page.
+
+>⚠️ Changing the theme app name, renaming a template, or changing a block's ID or position in the tree also stops the saved content from appearing in the Site Editor and on the store. The content is not deleted: it appears again if you restore the original name, ID, or position. If you changed the theme app name, you can also move the content by running the `updateThemeIds` mutation shown in the steps below with the old and new app names.
 
 To handle this situation, follow the steps below to migrate template settings.
 
