@@ -3,19 +3,21 @@ title: "Lazy loading components"
 slug: "vtex-io-documentation-using-the-fold-blocks"
 hidden: false
 createdAt: "2020-06-03T16:02:44.215Z"
-updatedAt: "2025-04-25T15:58:56.624Z"
+updatedAt: "2026-12-03T13:00:00.000Z"
+excerpt: "Learn how to lazy load components with the `__fold__` block."
 seeAlso:
   - "/docs/guides/vtex-io-documentation-enabling-performance-settings"
+  - "/docs/guides/vtex-io-documentation-optimizing-core-web-vitals"
 ---
 
-In this guide, you’ll learn how to use the `__fold__` and `__fold__.experimentalLazyAssets` blocks to optimize component loading and improve store performance. Below is an overview of these blocks:
+In this guide, you'll learn how to use the `__fold__` and `__fold__.experimentalLazyAssets` blocks to optimize component loading and improve store performance. Below is an overview of these blocks:
 
-| Block                          | Description                                                                                              | Instructions |
-|--------------------------------|----------------------------------------------------------------------------------------------------------|--------------|
-| `__fold__`                     | Determines the loading priority of interface components, and defines which elements load first and which load dynamically as users scroll down the page. | [Using the `__fold__` block](#using-the-fold-block) |
-| `__fold__.experimentalLazyAssets` | (Optional) Keeps specified components statically loaded until the user's first interaction, offering additional flexibility in load management. | [(Optional) Using the `__fold__.experimentalLazyAssets` block](#optional-using-the-fold-experimentalLazyAssets-block) |
+| Block | Description | Instructions |
+| --- | --- | --- |
+| `__fold__` | Determines the loading priority of interface components, and defines which elements load first and which load dynamically as users scroll down the page. | [Using the `__fold__` block](#using-the-__fold__-block) |
+| `__fold__.experimentalLazyAssets` | (Optional) Keeps specified components statically loaded until the user's first interaction, offering additional flexibility in load management. | [(Optional) Using the `__fold__.experimentalLazyAssets` block](#optional-using-the-__fold__experimentallazyassets-block) |
 
-By implementing these blocks effectively, you can enhance store initial loading time and overall user experience.
+By implementing these blocks effectively, you can enhance the store's initial loading time and overall user experience.
 
 ## Using the `__fold__` block
 
@@ -40,7 +42,7 @@ In this configuration:
 - Components above `__fold__` (for example, `carousel#home`) will load immediately.
 - Components below `__fold__` (for example, `shelf#home`, `info-card#home`) will load dynamically as the user scrolls.
 
->ℹ️ Use `__fold__` only on scrollable pages. Non-scrollable pages don’t benefit from this optimization.
+>ℹ️ Use `__fold__` only on scrollable pages. Non-scrollable pages don't benefit from this optimization.
 
 ### Device-specific configuration
 
