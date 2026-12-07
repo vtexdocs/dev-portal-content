@@ -95,11 +95,11 @@ If the result is `vtex.edition-store@5.x`, no upgrade is required. If it shows a
 
 ### Step 3 - Creating your FastStore project
 
+> ℹ️ If you're migrating several stores into a single FastStore monorepo, create the store projects as described in the [Multi-market architecture overview](https://developers.vtex.com/docs/guides/faststore/multi-market-overview#implementation-path) instead of following the Getting started track for each store.
+
 Create the FastStore project that will receive your storefront development. To start one, follow the guides in the FastStore [Getting started](https://developers.vtex.com/docs/guides/faststore/getting-started-overview) track.
 
 Once you complete the track, you'll have a GitHub repository connected to your QA subaccount that you can deploy through FastStore WebOps.
-
-> ℹ️ If you're migrating several stores into a single FastStore monorepo, create the store projects as described in the [Multi-market architecture overview](https://developers.vtex.com/docs/guides/faststore/multi-market-overview#implementation-path) instead of following the Getting started track for each store.
 
 ### Step 4 - Setting up your testing domain
 
