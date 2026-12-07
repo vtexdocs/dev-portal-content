@@ -95,9 +95,9 @@ During the flow, the user leaves your client, interacts with VTEX pages, and ret
    - Identify the user by reading their profile and email.
    - Determine which resources the user can access by reading their roles and assigned resources.
    - Act on the user's behalf using those resources.
-   
+
    The user then selects `Allow` or `Cancel`. If the user has already granted your client permission, they don't need to consent again.
-   
+
    > ℹ️ The screen doesn't show your client's name.
 
    ![VTEX consent screen titled Authorize Access, listing the permissions the application requests, with Cancel and Allow buttons](https://cdn.jsdelivr.net/gh/vtexdocs/dev-portal-content@main/images/vtex-oauth-provider-consent.png)
@@ -114,11 +114,11 @@ Your client must handle both outcomes. For example, when the user denies access,
 
 The following steps describe the flow from the client's perspective:
 
-1. [Register the client](#step-1-register-the-client).
-2. [Send the user to the authorization endpoint](#step-2-request-authorization).
+1. [Register the client](#step-1---register-the-client).
+2. [Send the user to the authorization endpoint](#step-2---request-authorization).
 3. The user signs in, if needed, and grants or denies access to the client.
-4. [Exchange the authorization code for an access token](#step-3-exchange-the-code-for-an-access-token).
-5. [Use the access token](#step-4-use-and-validate-the-access-token) and, when it expires, [refresh it](#refreshing-the-access-token).
+4. [Exchange the authorization code for an access token](#step-3---exchange-the-code-for-an-access-token).
+5. [Use the access token](#step-4---use-and-validate-the-access-token) and, when it expires, [refresh it](#refreshing-the-access-token).
 
 ### Step 1 - Register the client
 
