@@ -26,7 +26,7 @@ Delivery filters depend on the shopper's location and on the Delivery Options co
 1. Implement Delivery Promise in your store.
    - For Store Framework stores, see [Setting up Delivery Promise components](https://developers.vtex.com/docs/guides/setting-up-delivery-promise-components).
    - For headless stores, see [Delivery Promise for headless stores](https://developers.vtex.com/docs/guides/delivery-promise-for-headless-stores).
-2. Review the Delivery Options in the [Delivery Promise activation flow](https://help.vtex.com/en/docs/tutorials/activate-delivery-promise) and create them in the VTEX Admin, at **Shipping > Delivery Options**. For detailed instructions, see [Delivery Options](https://help.vtex.com/en/docs/tutorials/delivery-options).
+2. Review the Delivery Options in the [Delivery Promise activation flow](https://help.vtex.com/en/docs/tutorials/activate-delivery-promise) and create them in the VTEX Admin, at **Storefront > Intelligent Search**. For detailed instructions, see [Delivery Options](https://help.vtex.com/en/docs/tutorials/delivery-options).
 
 ## Available filters
 

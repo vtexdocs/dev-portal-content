@@ -18,7 +18,7 @@ To learn how each filter group works and how filters are combined, see [Search D
 ## Before you begin
 
 - Implement Delivery Promise in your store as described in [Delivery Promise for headless stores](https://developers.vtex.com/docs/guides/delivery-promise-for-headless-stores).
-- To use the Delivery Options filter, create the Delivery Options in the VTEX Admin, at **Shipping > Delivery Options**. For detailed instructions, see [Delivery Options](https://help.vtex.com/en/docs/tutorials/delivery-options).
+- To use the Delivery Options filter, create the Delivery Options in the VTEX Admin, at **Storefront > Intelligent Search**. For detailed instructions, see [Delivery Options](https://help.vtex.com/en/docs/tutorials/delivery-options).
 
 ## Using delivery filter parameters
 
@@ -30,7 +30,7 @@ All requests must include the delivery promise information parameters (`delivery
 
 | Facet | Description | Example |
 | :---- | :---- | :---- |
-| `delivery-options` | [Delivery Option](https://help.vtex.com/en/docs/tutorials/delivery-options) ID or IDs to be filtered. The ID can be obtained in the VTEX Admin, at **Shipping > Delivery Options**. It must always be combined with the delivery promise information parameters. Multiple entries of this filter can be used in the request to search for multiple Delivery Options. | `/delivery-options/express-option-id?deliveryZonesHash=0ecce2ea9d3b57d4ef994efba4fe3ee9&pickupPointsHash=0b79d8a9979a5f4f5f30a7849da5da16` |
+| `delivery-options` | [Delivery Option](https://help.vtex.com/en/docs/tutorials/delivery-options) ID or IDs to be filtered. The ID can be obtained in the VTEX Admin, at **Storefront > Intelligent Search**. It must always be combined with the delivery promise information parameters. Multiple entries of this filter can be used in the request to search for multiple Delivery Options. | `/delivery-options/express-option-id?deliveryZonesHash=0ecce2ea9d3b57d4ef994efba4fe3ee9&pickupPointsHash=0b79d8a9979a5f4f5f30a7849da5da16` |
 | `dynamic-estimate` | Selects Delivery Options that can meet the requested delivery or pickup timeframe. It must always be used together with the delivery promise information parameters and `shipping`. Possible values: `same-day`, `next-day`. It dynamically identifies which Delivery Options for the given delivery promise information and `shipping` facet can meet the requested timeframe, and then filters the search as if those Delivery Options had been manually passed as filters. | `/shipping/delivery/dynamic-estimate/same-day?deliveryZonesHash=0ecce2ea9d3b57d4ef994efba4fe3ee9&pickupPointsHash=0b79d8a9979a5f4f5f30a7849da5da16` |
 
 ## Filtering by Delivery Options
