@@ -1,9 +1,9 @@
 ---
 title: "Logistics API: New endpoints for pickup point search radius and weight range settings"
-slug: "2026-12-07-logistics-api-new-configuration-endpoints"
+slug: "2026-12-10-logistics-api-new-configuration-endpoints"
 hidden: false
 type: "added"
-createdAt: "2026-12-07T14:00:00.000Z"
+createdAt: "2026-12-10T14:00:00.000Z"
 excerpt: "Manage the pickup point search radius and the weight range behavior of freight tables through new Logistics API endpoints."
 ---
 
