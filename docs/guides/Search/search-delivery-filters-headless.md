@@ -11,7 +11,7 @@ seeAlso:
  - "/docs/guides/gathering-delivery-promise-information"
 ---
 
-This guide explains how to implement [Search Delivery Filters](https://developers.vtex.com/docs/guides/search-delivery-filters) in [headless](https://developers.vtex.com/docs/guides/headless-commerce) stores using [Intelligent Search API v1](https://developers.vtex.com/docs/api-reference/intelligent-search-api-v1). Available as a paid feature in the [VTEX Discovery](https://www.vtex.com/en-us/products/discovery) pack, these filters let shoppers refine search results by [Delivery Options](https://help.vtex.com/en/docs/tutorials/delivery-options) and delivery timeframe.
+This guide explains how to implement [Search Delivery Filters](https://developers.vtex.com/docs/guides/search-delivery-filters) in [headless](https://developers.vtex.com/docs/guides/headless-commerce) stores using [Intelligent Search API v1](https://developers.vtex.com/docs/api-reference/intelligent-search-api-v1). Available as a paid feature in the [VTEX Discovery](https://help.vtex.com/en/docs/guides/vtex-discovery) pack, these filters let shoppers refine search results by [Delivery Options](https://help.vtex.com/en/docs/tutorials/delivery-options) and delivery timeframe.
 
 To learn how each filter group works and how filters are combined, see [Search Delivery Filters](https://developers.vtex.com/docs/guides/search-delivery-filters).
 
