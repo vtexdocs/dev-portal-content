@@ -14,7 +14,7 @@ During this process, you'll use an isolated QA subaccount to create a production
 
 For guidance on each migration step and layers involved, see [Migration overview](#migration-overview).
 
-> ℹ️ If you're migrating several stores, for example, one per country or brand, and plan to run them from a single [FastStore monorepo](https://developers.vtex.com/docs/guides/faststore-monorepo-overview), start with the [Multi-market architecture overview](https://developers.vtex.com/docs/guides/faststore/multi-market-overview). Its implementation path covers the account structure, the testing accounts, and the store projects, and directs you back to this guide at the appropriate step.
+> ℹ️ If you're migrating several stores, for example, one per country or brand, and plan to run them from a single [FastStore monorepo](https://developers.vtex.com/docs/guides/faststore-monorepo-overview), start with the [Multi-market architecture overview](https://developers.vtex.com/docs/guides/faststore/multi-market-overview). Its implementation path covers the account structure, the testing accounts, and the store projects, and directs you back to this guide, from [Step 4 - Setting up your testing domain](#step-4-setting-up-your-testing-domain) onward.
 
 ## Migration overview
 
