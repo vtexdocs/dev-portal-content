@@ -124,7 +124,7 @@ The following steps describe the flow from the client's perspective:
 
 Each client registers once, using the [Register client](https://developers.vtex.com/docs/api-reference/vtex-id-api#post-/api/vtexid/v1/oauth/register) endpoint, which implements [dynamic client registration (RFC 7591)](https://datatracker.ietf.org/doc/html/rfc7591).
 
-> **Important:** Self-registration currently accepts only a set of verified software publishers. Clients that aren't on the allow list are rejected when they call this endpoint.
+> ⚠️ Self-registration currently accepts only a set of verified software publishers. Clients that aren't on the allow list are rejected when they call this endpoint.
 
 ```bash
 curl --request POST \
