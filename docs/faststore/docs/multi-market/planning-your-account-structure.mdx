@@ -4,7 +4,7 @@ excerpt: "Choose between one VTEX account with bindings and one account per mark
 createdAt: "2026-11-06T00:00:00.000Z"
 ---
 
-A multistore project built on a [FastStore monorepo](https://developers.vtex.com/docs/guides/faststore-monorepo-overview) can serve its markets in two ways: from one VTEX account, using [bindings](https://help.vtex.com/docs/tutorials/what-is-binding), or from one VTEX account per market. This choice sets how catalog, pricing, and promotions are managed, and it determines how many CMS instances, WebOps integrations, and app-version targets the project operates.
+A multi-market project built on a [FastStore monorepo](https://developers.vtex.com/docs/guides/faststore-monorepo-overview) can serve its markets in two ways: from one VTEX account, using [bindings](https://help.vtex.com/docs/tutorials/what-is-binding), or from one VTEX account per market. This choice sets how catalog, pricing, and promotions are managed, and it determines how many CMS instances, WebOps integrations, and app-version targets the project operates.
 
 > ℹ️ In both models, the repository is organized by VTEX account: each key in [`faststore.json`](https://developers.vtex.com/docs/guides/faststore-monorepo-overview#faststorejson-file) is an account name that points to a project directory in the monorepo. Bindings don't appear in this file. They're configured on the VTEX account itself, so an account with several bindings still has a single entry in `faststore.json`.
 
@@ -37,7 +37,7 @@ The account-level parts of the implementation work as follows:
 - **WebOps:** One WebOps integration deploys the account's single project, and every binding of the account is served by the same deployment. Bindings are configured on the account through [VTEX Support](https://help.vtex.com/docs/tutorials/opening-tickets-to-vtex-support) and enabled in the project's `discovery.config.js`.
 - **App versions:** VTEX IO apps, such as Intelligent Search, backend apps, and Admin apps, are installed once in that account.
 
-> ℹ️ With a single account, the project has one store project and one WebOps integration, so you don't need to create a project per market or share code across stores. To see which steps of the implementation path apply to this model, see [Multistore architecture overview](https://developers.vtex.com/docs/guides/faststore/multistore-overview#implementation-path).
+> ℹ️ With a single account, the project has one store project and one WebOps integration, so you don't need to create a project per market or share code across stores. To see which steps of the implementation path apply to this model, see [Multi-market architecture overview](https://developers.vtex.com/docs/guides/faststore/multi-market-overview#implementation-path).
 
 ### Multiple accounts
 
@@ -45,8 +45,8 @@ In the multiple accounts model, each market or brand is a separate VTEX account 
 
 The account-level parts of the implementation work as follows:
 
-- **CMS:** Each account has its own CMS instance, so an editor in one market works only in that market's content. Pages, components, and media that should match across markets, such as global policies or campaign assets, are maintained in each account. Section schemas stay in the repository, and the CMS doesn't copy them between accounts, so you sync them to each account deliberately. For the commands and steps, see [Keeping CMS schema sync manual](https://developers.vtex.com/docs/guides/faststore/multistore-managing-environments#keeping-cms-schema-sync-manual).
-- **WebOps:** Each account has its own WebOps integration, so the accounts share one repository and deploy independently. See examples of monorepo layouts in [Monorepo use cases](https://developers.vtex.com/docs/guides/monorepo-use-cases). How testing and production environments map to branches is covered in [Managing environments](https://developers.vtex.com/docs/guides/faststore/multistore-managing-environments).
+- **CMS:** Each account has its own CMS instance, so an editor in one market works only in that market's content. Pages, components, and media that should match across markets, such as global policies or campaign assets, are maintained in each account. Section schemas stay in the repository, and the CMS doesn't copy them between accounts, so you sync them to each account deliberately. For the commands and steps, see [Keeping CMS schema sync manual](https://developers.vtex.com/docs/guides/faststore/multi-market-managing-environments#keeping-cms-schema-sync-manual).
+- **WebOps:** Each account has its own WebOps integration, so the accounts share one repository and deploy independently. See examples of monorepo layouts in [Monorepo use cases](https://developers.vtex.com/docs/guides/monorepo-use-cases). How testing and production environments map to branches is covered in [Managing environments](https://developers.vtex.com/docs/guides/faststore/multi-market-managing-environments).
 - **App versions:** Updating each account by hand doesn't scale as the number of accounts grows. We recommend using a Sponsor Account and an Edition App to control app versions centrally, without requiring administrative access to each account. A Sponsor Account requires access to three or more accounts.
 
   | Feature | What it does |
