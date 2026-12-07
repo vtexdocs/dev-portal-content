@@ -101,6 +101,12 @@ Once you complete the track, you'll have a GitHub repository connected to your Q
 
 > ℹ️ If you're migrating several stores into a single FastStore monorepo, create the store projects as described in the [Multi-market architecture overview](https://developers.vtex.com/docs/guides/faststore/multi-market-overview#implementation-path) instead of following the Getting started track for each store.
 
+> ℹ️ If you're migrating several stores into a single FastStore monorepo, create the store projects as described in the [Multi-market architecture overview](https://developers.vtex.com/docs/guides/faststore/multi-market-overview#implementation-path) instead of following the Getting started track for each store.
+
+Create the FastStore project that will receive your storefront development. To start one, follow the guides in the FastStore [Getting started](https://developers.vtex.com/docs/guides/faststore/getting-started-overview) track.
+
+Once you complete the track, you'll have a GitHub repository connected to your QA subaccount that you can deploy through FastStore WebOps.
+
 ### Step 4 - Setting up your testing domain
 
 Set up a production-like domain on your QA subaccount so you can validate flows that require FastStore to run on a production domain. Follow the instructions in [Configuring external DNS](https://developers.vtex.com/docs/guides/faststore/go-live-1-configuring-external-dns) to:
