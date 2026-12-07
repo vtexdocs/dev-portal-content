@@ -1,7 +1,7 @@
 ---
 title: "VTEX OAuth provider"
 slug: "vtex-oauth-provider"
-excerpt: "Learn how to use the VTEX OAuth provider so AI agents, MCP clients, and partner apps can act on behalf of a VTEX user with the standard OAuth authorization code flow."
+excerpt: "Learn how to use the VTEX OAuth provider so AI agents and MCP clients can act on behalf of a VTEX user with the standard OAuth authorization code flow."
 hidden: false
 createdAt: "2026-11-04T12:00:00.000Z"
 updatedAt: "2026-11-09T17:34:37.000Z"
@@ -10,7 +10,7 @@ seeAlso:
  - "/docs/api-reference/vtex-id-api"
 ---
 
-The VTEX OAuth provider allows external clients, such as AI agents, MCP clients, and partner apps, to request a VTEX user's permission and act on their behalf. It follows the [OAuth 2.1](https://oauth.net/2.1/) authorization code flow with Proof Key for Code Exchange ([PKCE](https://oauth.net/2/pkce/)), so you can use the OAuth libraries you already know instead of building a custom integration.
+The VTEX OAuth provider allows external clients, such as AI agents and MCP clients, to request a VTEX user's permission and act on their behalf. It follows the [OAuth 2.1](https://oauth.net/2.1/) authorization code flow with Proof Key for Code Exchange ([PKCE](https://oauth.net/2/pkce/)), so you can use the OAuth libraries you already know instead of building a custom integration.
 
 OAuth is an open standard that allows an app to access a user's data on another service without receiving the user's password. In this guide, the **client** is the app that wants to access a VTEX user's data, and the VTEX OAuth provider verifies the user, asks for their permission, and issues the tokens.
 
@@ -123,6 +123,8 @@ The following steps describe the flow from the client's perspective:
 ### Step 1 - Register the client
 
 Each client registers once, using the [Register client](https://developers.vtex.com/docs/api-reference/vtex-id-api#post-/api/vtexid/v1/oauth/register) endpoint, which implements [dynamic client registration (RFC 7591)](https://datatracker.ietf.org/doc/html/rfc7591).
+
+> **Important:** Self-registration currently accepts only a set of verified software publishers. Clients that aren't on the allow list are rejected when they call this endpoint.
 
 ```bash
 curl --request POST \
