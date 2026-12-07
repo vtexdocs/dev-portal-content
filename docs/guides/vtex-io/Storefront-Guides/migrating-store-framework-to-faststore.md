@@ -3,7 +3,7 @@ title: "Migrating from Store Framework to FastStore"
 slug: "migrating-store-framework-to-faststore"
 excerpt: "Migrate your storefront from Store Framework to FastStore, validate it end-to-end, and gradually move traffic before going live."
 createdAt: "2026-07-22T00:00:00.000Z"
-updatedAt: "2026-10-30T00:00:00.000Z"
+updatedAt: "2026-12-07T00:00:00.000Z"
 ---
 
 In this guide, you'll learn how to migrate your storefront from [Store Framework](https://developers.vtex.com/docs/guides/store-framework) to [FastStore](https://developers.vtex.com/docs/guides/faststore). This includes preparing both storefronts to run in parallel, validating the new storefront with real traffic, and completing the cutover.
@@ -13,6 +13,8 @@ During this process, you'll use an isolated QA subaccount to create a production
 > ⚠️ You'll build in the QA subaccount first, then recreate part of that work in your production account before requesting traffic splitting. More information in [Step 9 - Setting up FastStore in your production account](#step-9-setting-up-faststore-in-your-production-account).
 
 For guidance on each migration step and layers involved, see [Migration overview](#migration-overview).
+
+> ℹ️ If you're migrating several stores, for example, one per country or brand, and plan to run them from a single [FastStore monorepo](https://developers.vtex.com/docs/guides/faststore-monorepo-overview), start with the [Multi-market architecture overview](https://developers.vtex.com/docs/guides/faststore/multi-market-overview). Its implementation path covers the account structure, the testing accounts, and the store projects, and directs you back to this guide at the appropriate step.
 
 ## Migration overview
 
@@ -96,6 +98,8 @@ If the result is `vtex.edition-store@5.x`, no upgrade is required. If it shows a
 Create the FastStore project that will receive your storefront development. To start one, follow the guides in the FastStore [Getting started](https://developers.vtex.com/docs/guides/faststore/getting-started-overview) track.
 
 Once you complete the track, you'll have a GitHub repository connected to your QA subaccount that you can deploy through FastStore WebOps.
+
+> ℹ️ If you're migrating several stores into a single FastStore monorepo, create the store projects as described in the [Multi-market architecture overview](https://developers.vtex.com/docs/guides/faststore/multi-market-overview#implementation-path) instead of following the Getting started track for each store.
 
 ### Step 4 - Setting up your testing domain
 
