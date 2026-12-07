@@ -2,8 +2,8 @@
 title: "Implementing Last Mile without VTEX Pick and Pack"
 slug: "implementing-last-mile-without-vtex-pick-and-pack"
 hidden: false
-createdAt: "2026-11-26T00:00:00.000Z"
-updatedAt: "2026-12-02T00:00:00.000Z"
+createdAt: "2026-12-07T00:00:00.000Z"
+updatedAt: "2026-12-07T00:00:00.000Z"
 excerpt: "Learn how to create and track deliveries and pickups for OMS orders with Last Mile in stores that don't use VTEX Pick and Pack."
 seeAlso:
   - "/docs/guides/vtex-pick-and-pack"
