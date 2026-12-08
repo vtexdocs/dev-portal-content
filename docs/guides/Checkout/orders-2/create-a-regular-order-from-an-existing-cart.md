@@ -7,11 +7,11 @@ updatedAt: ""
 ---
 The shopping cart is where the information of the products chosen by the customer while browsing a store is gathered. This data may include item prices, shipping value, payment, and delivery methods, among others.
 
+> ✅ Try the [interactive version of this article](https://developers.vtex.com/docs/guides/creating-a-regular-order-from-an-existing-cart). Code will be highlighted and focused for your convenience.
+
 This guide will describe how to create an order from an existing shopping cart by the API.
 
 > ℹ️ To place an order from a new cart, access the [Create a regular order using the Checkout API](https://developers.vtex.com/docs/guides/create-a-regular-order-using-the-checkout-api).
-
-> ✅ Try the interactive version of this article by accessing this [link](https://developers.vtex.com/docs/guides/creating-a-regular-order-from-an-existing-cart). Code will be highlighted and focused for your convenience.
 
 ## Getting shopping cart information
 
@@ -46,6 +46,8 @@ See a request body example below:
 ```
 
 After sending the request, the endpoint will return the response body containing all information of a regular order. The example below shows only some of the data returned in this request:
+
+> ℹ️ For more information about the meaning of each of the fields available in the shopping cart, access the [orderForm guide](https://developers.vtex.com/docs/guides/orderform-fields).
 
 ```json
 {
@@ -158,8 +160,6 @@ After sending the request, the endpoint will return the response body containing
                         "deliveryWindow": null,
 ...
 ```
-
-> ℹ️ For more information about the meaning of each of the fields available in the shopping cart, access the [orderForm guide](https://developers.vtex.com/docs/guides/orderform-fields).
 
 > ⚠️ After creating an order using this procedure, you have 5 (five) minutes to [send payment information](https://developers.vtex.com/docs/api-reference/payments-gateway-api#post-/api/payments/transactions/-transactionId-/payments) and then [request order processing](https://developers.vtex.com/docs/api-reference/checkout-api#post-/api/checkout/pub/gatewayCallback/-orderGroup-). Otherwise, the order is automatically canceled and tagged `incomplete`.
 
