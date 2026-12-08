@@ -1,9 +1,10 @@
 ---
 title: 'Import customer data'
 slug: 'import-customer-data'
+excerpt: 'Learn how to import customer profiles and addresses from external systems into VTEX using the Master Data v1 API and the CL and AD data entities.'
 hidden: false
 createdAt: '2022-05-16T23:39:31.746Z'
-updatedAt: '2022-06-01T21:27:30.468Z'
+updatedAt: '2026-12-07T19:47:00.000Z'
 ---
 
 When implementing an ecommerce project, it may be necessary to import customer data from other systems, such as Customer Relationship Management (CRM) applications.
@@ -78,6 +79,8 @@ Response
 ### Create new address
 
 To register a new customer address, use the [Create new document](https://developers.vtex.com/docs/api-reference/masterdata-api#post-/api/dataentities/-acronym-/documents) for the `AD` data entity.
+
+In the `addressType` field, use `residential`, `commercial`, or `invoice`, written exactly as shown. For **B2B Buyer Portal**, use `commercial` for shipping addresses and `invoice` for billing addresses. The other address types used in the **Checkout** `orderForm` (`pickup`, `search`, `giftRegistry`, and `inStore`) aren't saved to the shopper's profile. Learn more in [Disposable addresses](https://developers.vtex.com/docs/guides/orderform-fields#disposable-addresses).
 
 >⚠️ Note that the `userId` in the request body is the customer ID without the `CL-` prefix, obtained when [creating a customer profile](#create-new-customer-profile). Make sure to send it to associate the address with the corresponding customer.
 
