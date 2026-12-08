@@ -9,6 +9,8 @@ excerpt: "Manage the pickup point search radius and the weight range behavior of
 
 The [Logistics API](https://developers.vtex.com/docs/api-reference/logistics-api) now has new endpoints to read and update two account settings through the API: the search radius for [pickup points](https://help.vtex.com/en/tutorial/pickup-points--2fljn6wLjn8M4lJHA6HP3R) and the `alwaysRespectWeightRange` setting, which defines how [freight table](https://help.vtex.com/en/tutorial/shipping-rate-template--tutorials_127) weight ranges are applied in shipping calculation.
 
+Both settings are configured per account. If you have a main account with multiple franchise or seller accounts, each one has its own value for each setting.
+
 ## What has been added?
 
 ### Pickup point search radius
