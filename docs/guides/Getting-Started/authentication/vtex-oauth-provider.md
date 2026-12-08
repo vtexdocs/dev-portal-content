@@ -1,7 +1,7 @@
 ---
 title: "VTEX OAuth provider"
 slug: "vtex-oauth-provider"
-excerpt: "Learn how to use the VTEX OAuth provider so AI agents, MCP clients, and partner apps can act on behalf of a VTEX user with the standard OAuth authorization code flow."
+excerpt: "Learn how to use the VTEX OAuth provider so AI agents and MCP clients can act on behalf of a VTEX user with the standard OAuth authorization code flow."
 hidden: false
 createdAt: "2026-11-04T12:00:00.000Z"
 updatedAt: "2026-11-09T17:34:37.000Z"
@@ -10,7 +10,7 @@ seeAlso:
  - "/docs/api-reference/vtex-id-api"
 ---
 
-The VTEX OAuth provider allows external clients, such as AI agents, MCP clients, and partner apps, to request a VTEX user's permission and act on their behalf. It follows the [OAuth 2.1](https://oauth.net/2.1/) authorization code flow with Proof Key for Code Exchange ([PKCE](https://oauth.net/2/pkce/)), so you can use the OAuth libraries you already know instead of building a custom integration.
+The VTEX OAuth provider allows external clients, such as AI agents and MCP clients, to request a VTEX user's permission and act on their behalf. It follows the [OAuth 2.1](https://oauth.net/2.1/) authorization code flow with Proof Key for Code Exchange ([PKCE](https://oauth.net/2/pkce/)), so you can use the OAuth libraries you already know instead of building a custom integration.
 
 OAuth is an open standard that allows an app to access a user's data on another service without receiving the user's password. In this guide, the **client** is the app that wants to access a VTEX user's data, and the VTEX OAuth provider verifies the user, asks for their permission, and issues the tokens.
 
@@ -95,9 +95,9 @@ During the flow, the user leaves your client, interacts with VTEX pages, and ret
    - Identify the user by reading their profile and email.
    - Determine which resources the user can access by reading their roles and assigned resources.
    - Act on the user's behalf using those resources.
-   
+
    The user then selects `Allow` or `Cancel`. If the user has already granted your client permission, they don't need to consent again.
-   
+
    > ℹ️ The screen doesn't show your client's name.
 
    ![VTEX consent screen titled Authorize Access, listing the permissions the application requests, with Cancel and Allow buttons](https://cdn.jsdelivr.net/gh/vtexdocs/dev-portal-content@main/images/vtex-oauth-provider-consent.png)
@@ -114,15 +114,17 @@ Your client must handle both outcomes. For example, when the user denies access,
 
 The following steps describe the flow from the client's perspective:
 
-1. [Register the client](#step-1-register-the-client).
-2. [Send the user to the authorization endpoint](#step-2-request-authorization).
+1. [Register the client](#step-1---register-the-client).
+2. [Send the user to the authorization endpoint](#step-2---request-authorization).
 3. The user signs in, if needed, and grants or denies access to the client.
-4. [Exchange the authorization code for an access token](#step-3-exchange-the-code-for-an-access-token).
-5. [Use the access token](#step-4-use-and-validate-the-access-token) and, when it expires, [refresh it](#refreshing-the-access-token).
+4. [Exchange the authorization code for an access token](#step-3---exchange-the-code-for-an-access-token).
+5. [Use the access token](#step-4---use-and-validate-the-access-token) and, when it expires, [refresh it](#refreshing-the-access-token).
 
 ### Step 1 - Register the client
 
 Each client registers once, using the [Register client](https://developers.vtex.com/docs/api-reference/vtex-id-api#post-/api/vtexid/v1/oauth/register) endpoint, which implements [dynamic client registration (RFC 7591)](https://datatracker.ietf.org/doc/html/rfc7591).
+
+> ⚠️ Self-registration currently accepts only a set of verified software publishers. Clients that aren't on the allow list are rejected when they call this endpoint.
 
 ```bash
 curl --request POST \

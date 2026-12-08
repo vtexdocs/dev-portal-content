@@ -4,26 +4,29 @@ slug: "retrieving-ads"
 excerpt: "Learn how to fetch relevant ads based on context like search terms, categories, or behavior."
 hidden: false
 createdAt: "2025-05-21T13:27:20.000Z"
-updatedAt: "2025-05-21T22:18:24.684Z"
+updatedAt: "2026-12-03T20:05:37.000Z"
 ---
 
-The VTEX Ads API allows you to retrieve three types of ad formats:
+The VTEX Ads API allows you to retrieve four types of ad formats:
 
 - Sponsored products (Product ads)
 - Sponsored brands
 - Banner / Display ads
+- Story ads
 
-Use the `POST` [Get ads](https://developers.vtex.com/docs/api-reference/vtex-ads-api#post-/v1/rma/-publisher_id-) endpoint to fetch both formats through a unified interface.
+Use the `POST` [Get ads](https://developers.vtex.com/docs/api-reference/vtex-ads-api#post-/v1/rma/-publisher_id-) endpoint to request any of these ad formats.
+
+Story ads need to be enabled for your store through **VTEX Support** first. Once enabled, request them with `"types": ["story"]` and see [Integrating Story ads](https://developers.vtex.com/docs/guides/integrating-story-ads) to show them and send their events.
 
 >ℹ️ Responses are cached for 10 minutes.
 
 All ad requests require:
 
 - A context (search, category, brand, product, or home)
-- User identification (`user_id` and `session_id`)
+- A session ID (`session_id`)
 - Placement configuration
 
-Learn more about each field in the [API Reference](https://developers.vtex.com/docs/api-reference/vtex-ads-api#post-/v1/rma/-publisher_id-).
+Include `user_id` when you have an opaque ID for the shopper. For details about each field, see the [API Reference](https://developers.vtex.com/docs/api-reference/vtex-ads-api#post-/v1/rma/-publisher_id-).
 
 ## Request best practices
 
@@ -94,7 +97,7 @@ Eligible ad types:
 
 ```json
 {
-    "context": "brand",
+    "context": "brand_page",
     "brand_name": "iphone",
     "user_id": "6a746448-cf59-42bc-aa3d-a426844ad115",
     "session_id": "f361661f-5986-4779-9009-a34562f18347",
@@ -183,7 +186,7 @@ The response is a dictionary where:
 
 Sponsored brands campaigns have a different response format that includes brand information and related products.
 
-> 🚧 All events must be triggered for both the ad and its products.
+> ⚠️ All events must be triggered for both the ad and its products.
 
 Request example:
 
