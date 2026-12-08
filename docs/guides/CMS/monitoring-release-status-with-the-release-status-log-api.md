@@ -6,7 +6,7 @@ createdAt: "2026-10-22T20:00:00.000Z"
 updatedAt: "2026-11-16T20:00:00.000Z"
 excerpt: "Learn how to query your account's detailed release history, retrieve more than 1,000 entries, and monitor release status from your own applications."
 seeAlso:
-  - "/docs/api-reference/release-status-log-api"
+ - "/docs/api-reference/release-status-log-api"
 ---
 
 The [Release Status Log API](https://developers.vtex.com/docs/api-reference/release-status-log-api) returns the history of your account's releases, including each stage they went through. Each entry in the log is a single-step event in a release, such as `created`, `publishing`, `published`, or `failed`. You choose a time window and get every event that happened in it.
@@ -66,13 +66,13 @@ Optional fields, such as `outcome`, `reason`, `error`, `actor`, and `related`, a
 
 ### Limits
 
-| **Limit**                                       | **Value**                                |
-| ----------------------------------------------- | ---------------------------------------- |
-| Maximum range between `startDate` and `endDate` | 15 days                                  |
-| Oldest allowed `startDate`                      | 365 days back (history retention window) |
-| Maximum entries per response                    | 1000                                     |
-| Rate limit                                      | 60 requests per minute per account       |
-| Query timeout                                   | 5 seconds                                |
+| **Limit** | **Value** |
+| --------------- | ----------------- |
+| Maximum range between `startDate` and `endDate` | 15 days |
+| Oldest allowed `startDate` | 365 days back (history retention window) |
+| Maximum entries per response | 1000 |
+| Rate limit | 60 requests per minute per account |
+| Query timeout | 5 seconds |
 
 To cover a period longer than 15 days, split it into several windows of up to 15 days each and send one request per window.
 
@@ -140,16 +140,16 @@ To monitor release status from your own application, poll the endpoint at regula
 
 This avoids reading old entries again and keeps your integration within the rate limit.
 
-> ℹ️ A date in the future is accepted as `endDate`.
+>ℹ️ A date in the future is accepted as `endDate`.
 
 ## Handling errors
 
-| **Status code** | **What to do**                                                                                                                                                                                                                                 |
-| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `400`           | Check the request. This status is returned for missing or invalid dates, a `startDate` that isn't before `endDate`, a range over 15 days, a `startDate` older than the retention window, an unknown account, or a missing authorization token. |
-| `401`           | The token is invalid. Generate a new token.                                                                                                                                                                                                    |
-| `403`           | Check if the user or API key has the **Visualize Releases** resource, and if the token was issued for the account informed in `an`.                                                                                                            |
-| `429`           | Wait the number of seconds indicated in the `Retry-After` response header, then retry. Don't retry immediately. Requests refused with `403` don't count toward the rate limit.                                                                 |
-| `503`           | The query took too long. Retry with a narrower time window.                                                                                                                                                                                    |
+| **Status code** | **What to do** |
+| --------------- | ----------------- |
+| `400` | Check the request. This status is returned for missing or invalid dates, a `startDate` that isn't before `endDate`, a range over 15 days, a `startDate` older than the retention window, an unknown account, or a missing authorization token. |
+| `401` | The token is invalid. Generate a new token. |
+| `403` | Check if the user or API key has the **Visualize Releases** resource, and if the token was issued for the account informed in `an`. |
+| `429` | Wait the number of seconds indicated in the `Retry-After` response header, then retry. Don't retry immediately. Requests refused with `403` don't count toward the rate limit. |
+| `503` | The query took too long. Retry with a narrower time window. |
 
-> ⚠️ Narrower time windows return faster. If you receive a `503` status code, shorten the window between `startDate` and `endDate`.
+>⚠️ Narrower time windows return faster. If you receive a `503` status code, shorten the window between `startDate` and `endDate`.
