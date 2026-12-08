@@ -4,7 +4,7 @@ slug: "b2b-addresses-integration"
 hidden: false
 excerpt: "Learn how to manage B2B addresses, recipients, and delivery locations for buyer organizations using the B2B Addresses API."
 createdAt: "2026-05-04T00:00:00.000Z"
-updatedAt: "2026-05-04T00:00:00.000Z"
+updatedAt: "2026-12-08T18:30:00.000Z"
 ---
 
 > ⚠️ This feature is only available for stores using B2B Buyer Portal, which is currently available to selected accounts.
@@ -69,13 +69,13 @@ A B2B address represents a shipping or billing destination owned by a buyer orga
 
 ### Field constraints
 
-Below are constraints that apply to the requests [Create B2B address](https://developers.vtex.com/docs/api-reference/b2b-addresses#post-/api/dataentities/AD/documents) and [Update B2B address](https://developers.vtex.com/docs/api-reference/b2b-addresses#patch-/api/dataentities/AD/documents/-addressId-).
+**Master Data** does not validate address content when saving documents via [Create B2B address](https://developers.vtex.com/docs/api-reference/b2b-addresses#post-/api/dataentities/AD/documents) or [Update B2B address](https://developers.vtex.com/docs/api-reference/b2b-addresses#patch-/api/dataentities/AD/documents/-addressId-). Instead, **Checkout** checks the address against the rules of the address's country when the buyer reaches checkout (both when loading the profile and when placing an order).
 
-> ⚠️ Sending invalid values can break checkout autofill.
+> ⚠️ Because B2B buyers cannot edit the address at checkout, an address that fails **Checkout** validation breaks automatic fill-in (`isComplete: false` in [Get client profile by email](https://developers.vtex.com/docs/api-reference/checkout-api#get-/api/checkout/pub/profiles)) and prevents the buyer from placing the order (returning `ORD006` in [Checkout error codes](https://developers.vtex.com/docs/guides/checkout-error-codes)).
 
-- `country`: Three-letter [ISO 3166-1 alpha-3](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-3) code (for example, `BRA`, `USA`).
-- `state`: Two-letter code (for example, `FL`, `SP`); full names are not accepted.
-- `postalCode`: String in the country's exact format (for example, `02999`, not `2999`); nine-digit formats are not accepted.
+- `country`: Three-letter [ISO 3166-1 alpha-3](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-3) code (for example, `BRA` or `USA`).
+- `state`: State or province of the address. **Checkout** only requires this field to be filled, though sending the two-letter code is recommended for the USA and Brazil (for example, `FL` or `SP`), as it matches the value saved by address forms.
+- `postalCode`: String in the country's exact format (for example, `02999`, not `2999`). Nine-digit formats are rejected for Brazil, which uses eight-digit postal codes, and accepted for the USA.
 - `receiverName`: Required, but slated to be deprecated in favor of [Recipients](#recipients). Fill it with any value (for example, `.`).
 - `geoCoordinates` (optional): Array of two doubles (`[lat, lon]`) or `[]`.
 
