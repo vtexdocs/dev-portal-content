@@ -161,7 +161,7 @@ After sending the request, the endpoint will return the response body containing
 
 > ℹ️ For more information about the meaning of each of the fields available in the shopping cart, access the [orderForm guide](https://developers.vtex.com/docs/guides/orderform-fields).
 
-> ⚠️ After creating an order using this procedure, you have 5 (five) minutes to [send payment information](https://developers.vtex.com/docs/api-reference/payments-gateway-api#post-/api/pub/transactions/-transactionId-/payments) and then [request order processing](https://developers.vtex.com/docs/api-reference/checkout-api#post-/api/checkout/pub/gatewayCallback/-orderGroup-). Otherwise, the order is automatically canceled and tagged `incomplete`.
+> ⚠️ After creating an order using this procedure, you have 5 (five) minutes to [send payment information](https://developers.vtex.com/docs/api-reference/payments-gateway-api#post-/api/payments/transactions/-transactionId-/payments) and then [request order processing](https://developers.vtex.com/docs/api-reference/checkout-api#post-/api/checkout/pub/gatewayCallback/-orderGroup-). Otherwise, the order is automatically canceled and tagged `incomplete`.
 
 ## Error codes
 
