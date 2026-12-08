@@ -1,0 +1,83 @@
+---
+title: "FastStore Release Notes — Version 4.12.0"
+slug: "2026-12-08-faststore-release-notes-4-12-0"
+type: improved
+excerpt: "FastStore 4.12.0 adds an optional header Sign up button and fixes My Account, search, cart address, and CMS loading issues"
+createdAt: "2026-12-08T00:00:00.000Z"
+updatedAt: "2026-12-08T00:00:00.000Z"
+hidden: false
+tags:
+  - FastStore
+---
+
+FastStore `v4.12.0` adds an optional `Sign up` button to the header and merges plugin CMS schemas into `cms-sync` for stores that use CMS. It also fixes issues in My Account for B2B Buyer Portal, search dropdown labels, cart address coordinates, CMS requests, plugin pages, and analytics page types.
+
+> ⚠️ Follow the instructions in [Updating the CLI package version](https://developers.vtex.com/docs/guides/faststore/developer-tools-updating-the-cli-package-version) to upgrade to `v4.12.0` and keep your store up-to-date with the following improvements.
+
+## Features
+
+### Let shoppers sign up from the store header (PR: [#3596](https://github.com/vtex/faststore/pull/3596))
+
+The account area in the header, shared by the desktop and mobile navbar sliders, can now display a `Sign up` button next to `Sign in` for signed-out visitors. The button is configured through a new `signUp` object in the Navbar section's CMS schema, with `enabled` (default `false`), `label` (default `Sign up`), and `url` (default `/register`).
+
+Because the button is off by default, stores that don't enable it see no change. To show it, set `signUp.enabled` to `true` in the Navbar section and set `url` to your organization's registration page.
+
+### Configure plugin CMS fields without manually copying schemas (PR: [#3597](https://github.com/vtex/faststore/pull/3597))
+
+In CMS mode (`contentSource.type` set to `CP`), `cms-sync` now merges the CMS schemas of installed plugins into the schema it publishes. Previously, plugins couldn't deliver CMS schemas to CP stores, so stores had to manually copy a plugin's schema. Legacy CMS mode already merged plugin schemas.
+
+Stores that use CMS and manually copy a plugin's CMS schema no longer need to do so after upgrading `@faststore/cli`.
+
+---
+
+## Bug Fixes
+
+### Show pickup options when the cart has only a postal code (PR: [#3586](https://github.com/vtex/faststore/pull/3586))
+
+When the session had a postal code but no coordinates, cart validation created the checkout address without `geoCoordinates`. With `api.incrementAddress` set to `false`, Checkout kept that address without coordinates, so it listed no pickup points and pickup-only items came back as `cannotBeDelivered`. Cart validation now looks up coordinates for the postal code before creating the address. If the lookup fails, validation continues without coordinates and logs a warning.
+
+### Prevent invalid CMS responses from breaking page generation (PR: [#3590](https://github.com/vtex/faststore/pull/3590))
+
+A single bad CMS response, such as a body that isn't valid JSON or a `Content-Encoding` that doesn't match the body, failed every page that depended on it during static generation because listings fetch their pages together. The CMS client now retries the request once with a cache-busting `cb` query parameter. Retries for the same URL share a single cache-busting value per 60-second window, and a URL whose retry also fails isn't retried in the same window.
+
+### Keep product listing pages up to date between deployments (PR: [#3595](https://github.com/vtex/faststore/pull/3595))
+
+Product listing pages (PLPs) were cached until the next deploy, so the first server-rendered page retained the price, stock, and product order from its initial render. The new opt-in `experimental.revalidatePLP` setting in `discovery.config.js` regenerates PLPs at a fixed interval. Set it to a positive integer number of seconds. Values below 60 are capped at 60, and invalid values fall back to `false` with a warning. The default is `false`, so PLP caching remains unchanged unless you set it.
+
+Each regeneration reruns the CMS, collection, and first-page search queries, so choose an interval that fits your upstream load. For more information, see this [release notes](https://developers.vtex.com/updates/release-notes/2026-12-03-faststore-revalidate-plp).
+
+### Localize search dropdown labels through the CMS (PR: [#3600](https://github.com/vtex/faststore/pull/3600))
+
+The search dropdown previously ignored the titles set in the Navbar's `searchInput` CMS configuration, so "Top Search" and "History" remained in English on stores in other locales. "Suggested Products" and "Clear History" had no corresponding CMS fields. The dropdown now uses the CMS titles again, and `searchInput` now includes two new fields: `searchProductsTitle` for "Suggested Products" and `searchHistoryClearLabel` for "Clear History".
+
+The default top search title is now `Top Search` (previously `Top search`). Stores that keep the default will show the new capitalization. To translate these labels, set the new fields in the Navbar section.
+
+### Show the store header and footer on plugin pages (PR: [#3607](https://github.com/vtex/faststore/pull/3607))
+
+Plugin pages declared with `appLayout: true` in `plugin.config.js` were rendering without the global header and footer. They now include both. If the global sections can't be loaded, the page logs the error and still renders without them.
+
+No other changes are needed for plugin pages that already have `appLayout: true`.
+
+### Classify product and home page views correctly in analytics (PR: [#3608](https://github.com/vtex/faststore/pull/3608))
+
+Product and home page `page_view` events reached Request Capture without a `type`, so the analytics integration sent them as `otherView` instead of `productView` or `homeView`. The product and home pages now include their page type, so these views are reported with the correct type.
+
+### Prevent repeated queries after unrelated component updates (PR: [#3612](https://github.com/vtex/faststore/pull/3612))
+
+`useLazyQuery` returned a new `execute` function on every render. Components that listed `execute` in a `useEffect` dependency array re-ran the effect, and sent the request again, on unrelated re-renders. `execute` now keeps the same identity across renders and always runs the latest operation and options.
+
+## My Account for B2B Buyer Portal (closed beta)
+
+### View details for orders created without a purchase agent (PR: [#3594](https://github.com/vtex/faststore/pull/3594))
+
+Orders created outside the B2B checkout, such as those from headless order ingestion, do not have a purchase agent. On My Account, their order details page redirected to a 404 page, even though the orders list showed them. The `userOrder` resolver now skips the shopper lookup when no purchase agent exists, and a failed authorization or shopper lookup no longer causes the entire order to fail. The "Ordered by" card now falls back to the client profile data.
+
+### Prevent My Account navigation from redirecting to `/500` (PR: [#3609](https://github.com/vtex/faststore/pull/3609))
+
+Fast navigation between My Account links could redirect shoppers to `/500`. A Next.js prefetch response with an empty body was cached and then served to the actual navigation, causing the account pages to render without their props. My Account pages now use full-page navigation for their links and recover from missing page props, rendering account sections safely when they are missing.
+
+### Load personal and shared cards independently in My Account (PR: [#3611](https://github.com/vtex/faststore/pull/3611))
+
+My Account cards (`/pvt/account/cards`) now load the Personal and Shared tabs using separate GraphQL queries. The new `listPersonalCreditCards` query calls `GET /api/saved-cards/credit-card/personal`, and `listCreditCards` fetches the shared list. If one query fails, only its tab shows an error state, while the other tab still displays its cards.
+
+If your store calls `listCreditCards` directly and expects personal cards in the response, also call `listPersonalCreditCards` to retrieve personal cards.
