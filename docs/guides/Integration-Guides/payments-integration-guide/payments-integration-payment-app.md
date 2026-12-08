@@ -198,7 +198,7 @@ A Payment App is the recommended approach for new payment methods because custom
 
 #### 3DS2 flow
 
-To apply 3DS2 at checkout, the acquirer must create a Payment App that handles authentication challenges for each [issuing bank](https://help.vtex.com/en/tutorial/what-is-the-issuing-bank--7aVIVGwgtU4SWuqowSQksg) that requires Strong Authentication.
+To apply 3DS2 at checkout, the acquirer must create a Payment App that handles authentication challenges for each [issuing bank](https://help.vtex.com/docs/tutorials/financial-agents-in-the-payment-flow#issuing-bank) that requires Strong Authentication.
 
 When the customer enters card information and clicks the Checkout button, the acquirer calls the issuing bank through the 3DS2 flow.
 
