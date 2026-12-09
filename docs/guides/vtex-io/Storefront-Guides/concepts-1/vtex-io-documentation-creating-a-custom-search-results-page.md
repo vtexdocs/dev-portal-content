@@ -7,11 +7,11 @@ updatedAt: "2022-12-13T20:17:44.158Z"
 ---
 When [creating a new landing page](https://developers.vtex.com/docs/guides/vtex-io-documentation-creating-a-new-custom-page/) for your store's website, you can configure it as a custom search results page to promote specific products.
 
-Although custom pages do not inherently fetch search data, the `search-result-layout.customQuery` block from the [Search Result app](https://developers.vtex.com/docs/guides/vtex-search-result/) allows you to specify the query to render the desired search results for your users.
+Although custom pages do not inherently fetch search data, the `search-result-layout.customQuery` block from the [Search Result app](https://developers.vtex.com/docs/apps/vtex.search-result) allows you to specify the query to render the desired search results for your users.
 
 ## Before you begin
 
-To build a custom search results page, familiarize yourself with the [Search Result](https://developers.vtex.com/docs/guides/vtex-search-result) app to understand the blocks exported by this app, including the `search-result-layout.customQuery`.
+To build a custom search results page, familiarize yourself with the [Search Result](https://developers.vtex.com/docs/apps/vtex.search-result) app to understand the blocks exported by this app, including the `search-result-layout.customQuery`.
 
 ## Instructions
 

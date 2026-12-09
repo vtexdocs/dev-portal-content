@@ -105,16 +105,6 @@ The content inside the user viewport will be initially loaded for rendering. On 
 
 > ⚠️ If you enable this option, you might notice unexpected behaviors, such as gaps while scrolling. If you experience any side effects on your website pages, please [open a ticket](https://help-tickets.vtex.com/smartlink/sso/login/zendesk) and let us know!
 
-### Partially fetching facets
-
-This option improves the performance of search pages by partially fetching the total number of available facets.
-
-Once this option is enabled, users on the search results page will see a maximum of 10 facets per filter. The remaining facets, if any, will not be automatically fetched by the search query nor displayed to the end user.
-
-Instead, a `Show more` button will be displayed below the rendered facets, allowing users to fetch the remaining ones.
-
-> ℹ️ Remember: A facet is the filer value. For example: `Color` is a filter, and the value `Blue` is a facet of that filter.
-
 ## Manual optimizations
 
 ### Improving scrolling performance
@@ -163,7 +153,7 @@ These props control the SKUs returned for each product in the search query and d
 
 We recommend that you only allow the first available SKU to be returned for each product (using the `FIRST_AVAILABLE` value in the `skusFilter` prop) and use cache to display the search data (using the `skip` value in the `simulationBehavior` prop).
 
-> ℹ️ Learn more about how to properly configure this in the [Search Results app documentation](https://developers.vtex.com/docs/guides/vtex-search-result).
+> ℹ️ Learn more about how to properly configure this in the [Search Results app documentation](https://developers.vtex.com/docs/apps/vtex.search-result).
 
 ### Lazy loading of images and product information in a slider
 

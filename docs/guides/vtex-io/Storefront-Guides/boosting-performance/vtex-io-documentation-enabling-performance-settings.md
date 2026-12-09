@@ -151,14 +151,6 @@ This action helps the store stay responsive by adjusting to the capabilities of 
 
 For example, if a user begins typing in a search bar while other content is still loading, concurrent mode can pause loading to process the input, ensuring the search bar remains responsive. Once the input is handled, rendering can resume without perceived delays.
 
-#### Enable fetching filters partially
-
-When you enable this action, search results pages display a maximum of 10 facets per filter.
-
-The search query won't automatically retrieve or show additional facets to the user. Instead, a `Show more` button allows users to load the remaining facets.
-
->ℹ️ A facet is a filter value. For example, `Color` is a filter, and `Blue` is a facet of that filter.
-
 #### Enable executing all GraphQL queries on the product page
 
 This action allows the product page to fetch additional data necessary to render components positioned above the fold. This helps ensure that product details, images, and any other components in the main view display together without delays or missing information.

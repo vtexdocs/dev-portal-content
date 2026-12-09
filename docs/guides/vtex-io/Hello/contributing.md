@@ -143,7 +143,7 @@ In this section, you first must **add the primary instructions** that will allow
 1. Adding the app as a theme dependency in the `manifest.json` file;
 2. Declaring the app's main block in a given theme template or inside another block from the theme.
 
-Remember to add a table with all blocks exported by the app and their descriptions. You can verify an example of it on the [Search Result documentation](https://developers.vtex.com/docs/guides/vtex-search-result/).
+Remember to add a table with all blocks exported by the app and their descriptions. You can verify an example of it on the [Search Result documentation](https://developers.vtex.com/docs/apps/vtex.search-result).
 
 Next, add the **props table** containing your block's props.
 

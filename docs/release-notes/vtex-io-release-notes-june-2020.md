@@ -37,7 +37,7 @@ Check out the last month's key changes below:
 
 - **Price Range component customization**  - A new CSS Handle called `vtex-slider__base-internal` was also added to the VTEX Styleguide in order to simplify the customization of the Price Range component, rendered on the Search Result page. As previously recommended, you can access the [VTEX Styleguide](https://styleguide.vtex.com/) for more info.
 
-- **Search bar in modals** -  Displaying a search bar in a modal using the [Modal Layout app](https://developers.vtex.com/docs/guides/vtex-modal-layout/) and the  [Search Result](https://developers.vtex.com/docs/guides/vtex-search-result/) block `search-bar` was already possible. Now, however, the modal is immediately closed when a search is performed by users, enhancing their navigation experience.
+- **Search bar in modals** -  Displaying a search bar in a modal using the [Modal Layout app](https://developers.vtex.com/docs/guides/vtex-modal-layout/) and the  [Search Result](https://developers.vtex.com/docs/apps/vtex.search-result) block `search-bar` was already possible. Now, however, the modal is immediately closed when a search is performed by users, enhancing their navigation experience.
 
 - **Product Specifications customization** - It became possible to apply CSS classes for each product specification displayed on the interface, allowing for their independent customization. This marvel of a release is all thanks to the way CSS Handles (used by the [Product Specifications](https://developers.vtex.com/docs/guides/vtex-store-components-productspecifications/) block) currently behave when inspected.
 
@@ -53,7 +53,7 @@ Check out the last month's key changes below:
 
 - **Open Graph meta tags** -  Open Graph meta tags (used by Facebook) are now available in the `store.home`, `store.product`, and `store.search` templates (respectively home, product, and search result pages). These tags are extremely useful when these pages are shared on Facebook, since they're used to display rich previews to users.
 
-- **CSS Handles for Search Result** - A VTEX IO release notes is not a proper one if it does not include new CSS Handles. `filterBreadcrumbsItem` and `filterBreadcrumbsItemName` were added to the [Search Result app](https://developers.vtex.com/docs/guides/vtex-search-result/), allowing for the customization of filter breadcrumbs on mobile devices.
+- **CSS Handles for Search Result** - A VTEX IO release notes is not a proper one if it does not include new CSS Handles. `filterBreadcrumbsItem` and `filterBreadcrumbsItemName` were added to the [Search Result app](https://developers.vtex.com/docs/apps/vtex.search-result), allowing for the customization of filter breadcrumbs on mobile devices.
 
 - **CSS handles for Search Bar** - Another CSS Handles release to make you smile: the [Search Bar block](https://developers.vtex.com/docs/guides/vtex-store-components-searchbar/), exported by the [Store Components app](https://developers.vtex.com/docs/guides/vtex-store-components), gained new handles responsible for customizing the search bar component specifically when it is opened and/or filled out by users.
 
@@ -61,7 +61,7 @@ Check out the last month's key changes below:
 
 - **Minicart icon** - Flexibility is what we aimed for this past month! Thanks to the new `MinicartIcon` prop, you can now change the Minicart icon (v2) by choosing from the icons exported by the [Store Icons app](https://developers.vtex.com/docs/guides/vtex-store-icons/). Check out the [Minicart documentation](https://developers.vtex.com/docs/guides/vtex-minicart/) in order to learn how to use this new prop.
 
-- **Progress bar on the search results page** - The `search-products-progress-bar` block, responsible for displaying a progress bar for product results on the search results page, can now be declared as a child of the `search-result` block from the previous version of the [Search Result app](https://developers.vtex.com/docs/guides/vtex-search-result/). Previously, it only could be declared as a child of the `search-result-layout` block pertaining to current version of the app.
+- **Progress bar on the search results page** - The `search-products-progress-bar` block, responsible for displaying a progress bar for product results on the search results page, can now be declared as a child of the `search-result` block from the previous version of the [Search Result app](https://developers.vtex.com/docs/apps/vtex.search-result). Previously, it only could be declared as a child of the `search-result-layout` block pertaining to current version of the app.
 
 ## Bug fixes 🐛
 
@@ -71,7 +71,7 @@ Check out the last month's key changes below:
 
 - **[Newsletter's email address field](https://github.com/vtex-apps/store-components/pull/790)** - Spaces unintentionally added to the [Newsletter](https://developers.vtex.com/docs/guides/vtex-store-components-newsletter/)'s email address field were invalidating user subscriptions. The component no longer accepts spaces in the field, thus improving user experience.
 
-- **[Search Result's custom query](https://github.com/vtex-apps/search-result/pull/359)**  - The `search-result-layout.customQuery` block, exported by the [Search Result app](https://developers.vtex.com/docs/guides/vtex-search-result/) and responsible for performing custom queries to the Search API, was not properly working when declared in a column built by the [Flex Layout app](https://developers.vtex.com/docs/guides/vtex-flex-layout/). This unwanted behavior is now fixed.
+- **[Search Result's custom query](https://github.com/vtex-apps/search-result/pull/359)**  - The `search-result-layout.customQuery` block, exported by the [Search Result app](https://developers.vtex.com/docs/apps/vtex.search-result) and responsible for performing custom queries to the Search API, was not properly working when declared in a column built by the [Flex Layout app](https://developers.vtex.com/docs/guides/vtex-flex-layout/). This unwanted behavior is now fixed.
 
 ## Praises ✨
 
