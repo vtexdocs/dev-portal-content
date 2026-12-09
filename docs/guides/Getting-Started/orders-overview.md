@@ -179,16 +179,9 @@ You can fetch information about orders in multiple ways and about specific topic
 - [Get order](https://developers.vtex.com/docs/api-reference/orders-api#get-/api/oms/pvt/orders/-orderId-)
 - [List orders](https://developers.vtex.com/docs/api-reference/orders-api#get-/api/oms/pvt/orders)
 
-The List orders endpoint supports both broad and field-specific searches. The `q`
-parameter performs a full-text OR search across multiple indexed fields, including
-order ID, sequence, client data, payment identifiers, item identifiers,
-subscription group ID, and invoice numbers. Because the response does not
-indicate which field matched, use a dedicated parameter when you know the
-identifier type.
+The List orders endpoint supports both broad and field-specific searches. The `q` parameter performs a full-text OR search across multiple indexed fields, including order ID, sequence, client data, payment identifiers, item identifiers, subscription group ID, and invoice numbers. Because the response does not indicate which field matched, use a dedicated parameter when you know the identifier type.
 
-For example, use `sequence` for an exact order sequence, `orderId` for an exact
-order ID, `nsu` for a payment connector NSU, `tid` for a transaction ID, or
-`sku_Ids` for one or more SKU IDs:
+For example, use `sequence` for an exact order sequence, `orderId` for an exact order ID, `nsu` for a payment connector NSU, `tid` for a transaction ID, or `sku_Ids` for one or more SKU IDs:
 
 ```text
 GET /api/oms/pvt/orders?sequence=522217
@@ -196,12 +189,7 @@ GET /api/oms/pvt/orders?nsu=2437281
 GET /api/oms/pvt/orders?sku_Ids=25,26
 ```
 
-See the [List orders API reference](https://developers.vtex.com/docs/api-reference/orders-api#get-/api/oms/pvt/orders)
-for the complete query parameter list. The endpoint searches an eventually
-consistent order index and is intended for user-driven retrieval, not order
-integrations. Use [Orders Feed v3](https://developers.vtex.com/docs/guides/orders-feed)
-or [Hook](https://developers.vtex.com/docs/guides/orders-feed#hook) for
-integrations.
+See the [List orders API reference](https://developers.vtex.com/docs/api-reference/orders-api#get-/api/oms/pvt/orders) for the complete query parameter list. The endpoint searches an eventually consistent order index and is intended for user-driven retrieval, not order integrations. Use [Orders Feed v3](https://developers.vtex.com/docs/guides/orders-feed) or [Hook](https://developers.vtex.com/docs/guides/orders-feed#hook) for integrations.
 
 #### Conversation
 
