@@ -7,7 +7,7 @@ createdAt: "2026-12-10T14:00:00.000Z"
 excerpt: "Manage the pickup point search radius and the weight range behavior of freight tables through new Logistics API endpoints."
 ---
 
-The [Logistics API](https://developers.vtex.com/docs/api-reference/logistics-api) now has new endpoints to read and update two account settings through the API: the search radius for [pickup points](https://help.vtex.com/en/tutorial/pickup-points--2fljn6wLjn8M4lJHA6HP3R) and the `alwaysRespectWeightRange` setting, which defines how [freight table](https://help.vtex.com/en/tutorial/shipping-rate-template--tutorials_127) weight ranges are applied in shipping calculation.
+The [Logistics API](https://developers.vtex.com/docs/api-reference/logistics-api) now has new endpoints to read and update two account settings: the search radius for [pickup points](https://help.vtex.com/en/tutorial/pickup-points--2fljn6wLjn8M4lJHA6HP3R) and the `alwaysRespectWeightRange` setting, which defines how [freight table](https://help.vtex.com/en/tutorial/shipping-rate-template--tutorials_127) weight ranges are applied in shipping calculation.
 
 Both settings are configured per account. If you have a main account with multiple franchise or seller accounts, each one has its own value for each setting.
 
@@ -27,7 +27,7 @@ The search radius is the maximum distance, in kilometers, from the shopper's shi
 The `alwaysRespectWeightRange` setting defines how shipping is calculated when the order weight doesn't fit any weight range of the freight table:
 
 - `false` (default): The maximum volume fallback is applied, and the shipping cost is calculated based on the maximum volume allowed for the shipment (`MaxVolume` column) instead of the weight ranges.
-- `true`: Weight ranges are strictly respected. Orders outside the weight ranges don't receive that shipping option, which may reduce the shipping options available at checkout.
+- `true`: Weight ranges are strictly respected. Orders outside the weight ranges aren't offered the shipping option that uses this freight table, which may reduce the shipping options available at checkout.
 
 Two new endpoints are available under the **Freight values** section:
 
@@ -42,4 +42,3 @@ To use the new endpoints, keep in mind that:
 
 - Each `PUT` request changes only its own setting and keeps the other logistics settings of the account unchanged.
 - Each account has its own values. Updating a setting in a marketplace doesn't change it in its seller or franchise accounts, so you need to send the request to each account you want to configure.
-- `PUT` requests require the **Logistics full access** resource. For the weight range configuration, **Logistics shipping full access** also works. `GET` requests also accept **Logistics viewer**. See the [Logistics API reference](https://developers.vtex.com/docs/api-reference/logistics-api) for the full permissions of each endpoint.
