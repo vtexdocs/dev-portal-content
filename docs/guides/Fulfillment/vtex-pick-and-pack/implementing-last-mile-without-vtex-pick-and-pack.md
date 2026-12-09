@@ -2,8 +2,8 @@
 title: "Implementing Last Mile without VTEX Pick and Pack"
 slug: "implementing-last-mile-without-vtex-pick-and-pack"
 hidden: false
-createdAt: "2026-12-07T00:00:00.000Z"
-updatedAt: "2026-12-07T00:00:00.000Z"
+createdAt: "2026-12-21T00:00:00.000Z"
+updatedAt: "2026-12-21T00:00:00.000Z"
 excerpt: "Learn how to create and track deliveries and pickups for OMS orders with Last Mile in stores that don't use VTEX Pick and Pack."
 seeAlso:
   - "/docs/guides/vtex-pick-and-pack"
@@ -37,7 +37,7 @@ Last Mile builds each shipment from the OMS order data and the store settings, s
 
 Carriers can be direct carriers or brokers. A broker sends the order to one of its sub-carriers, so you must request a quote and choose an option before creating a delivery with it.
 
-The diagram below shows the integration flow for a delivery:
+The following diagram shows the integration flow for a delivery:
 
 ```mermaid
 sequenceDiagram
@@ -73,7 +73,7 @@ Make sure you have the following:
 
 ## Implementation
 
-The examples below use the following servers:
+The following examples use these servers:
 
 | Server | URL |
 | --- | --- |
