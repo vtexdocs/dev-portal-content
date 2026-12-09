@@ -29,7 +29,7 @@ In the following sections, learn how to set up Regionalization in your store.
 
 ### Setting up the `search-result` app
 
-To use the Regionalization feature, you must have the [Search Result](https://developers.vtex.com/docs/apps/vtex.search-result) app installed. After this configuration, you must set the `simulationBehavior` prop as `default` on the `search.jsonc` file to the correct use of the Regionalization, as shown below.
+To use the Regionalization feature, you must have the [Search Result](https://developers.vtex.com/docs/guides/vtex-search-result) app installed. After this configuration, you must set the `simulationBehavior` prop as `default` on the `search.jsonc` file to the correct use of the Regionalization, as shown below.
 
 ```json
 {

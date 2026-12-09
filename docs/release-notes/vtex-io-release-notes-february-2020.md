@@ -59,7 +59,7 @@ Still with us? It gets better...
 
 Breathe in and relax, because we still have more...
 
-- **CSS Handles** - Our constantly acclaimed CSS Handles release is also present this month with new CSS Handles for the [Search Result](https://developers.vtex.com/docs/apps/vtex.search-result) page.
+- **CSS Handles** - Our constantly acclaimed CSS Handles release is also present this month with new CSS Handles for the [Search Result](https://developers.vtex.com/docs/guides/vtex-search-result) page.
 
 - **Shelf IDs** - The [Shelf](https://developers.vtex.com/docs/guides/vtex-shelf) `trackingId` prop now enables you to identify, using a Shelf ID, which Shelf actually had its content accessed and triggered the Google Analytics event.
 

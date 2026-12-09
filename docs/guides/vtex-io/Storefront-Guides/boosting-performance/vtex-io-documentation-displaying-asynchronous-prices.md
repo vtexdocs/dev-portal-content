@@ -18,7 +18,7 @@ Follow the steps below to configure asynchronous prices and improve your store's
 
 ## Instructions
 
-1. Set the `simulationBehavior` prop (from the [Search Result](https://developers.vtex.com/docs/apps/vtex.search-result) app) to `skip` to ensure that your store is not fetching the price data on the server side:
+1. Set the `simulationBehavior` prop (from the [Search Result](https://developers.vtex.com/docs/guides/vtex-search-result/) app) to `skip` to ensure that your store is not fetching the price data on the server side:
     
     ```diff
     "store.search": {

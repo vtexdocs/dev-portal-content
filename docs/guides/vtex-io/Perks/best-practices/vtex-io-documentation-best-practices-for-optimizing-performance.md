@@ -153,7 +153,7 @@ These props control the SKUs returned for each product in the search query and d
 
 We recommend that you only allow the first available SKU to be returned for each product (using the `FIRST_AVAILABLE` value in the `skusFilter` prop) and use cache to display the search data (using the `skip` value in the `simulationBehavior` prop).
 
-> ℹ️ Learn more about how to properly configure this in the [Search Results app documentation](https://developers.vtex.com/docs/apps/vtex.search-result).
+> ℹ️ Learn more about how to properly configure this in the [Search Results app documentation](https://developers.vtex.com/docs/guides/vtex-search-result).
 
 ### Lazy loading of images and product information in a slider
 

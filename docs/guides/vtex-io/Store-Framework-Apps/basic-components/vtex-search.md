@@ -35,7 +35,7 @@ You are now able to use all of the blocks exported by the `search` app. Check th
 | `did-you-mean`                | Helps users with possible misspelling corrections for the current search query.             |
 | `search-suggestions`          | Renders a list of similar search terms for the current search query.          |
 
-> ℹ️ The blocks `search-banner`, `did-you-mean` and `search-suggestions` require you to have [Search Result app](https://developers.vtex.com/docs/apps/vtex.search-result) version `3.x` or higher installed in your theme.
+> ℹ️ The blocks `search-banner`, `did-you-mean` and `search-suggestions` require you to have [Search Result app](https://developers.vtex.com/docs/guides/vtex-search-result) version `3.x` or higher installed in your theme.
 
 ### Add the Search's blocks into the theme
 
