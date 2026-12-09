@@ -851,7 +851,7 @@ Now, we will communicate the necessary payment data to VTEX to finalize the orde
 
 ```shell Shell mark=2[17:29],2[72:86],2[105:113],5[31:38],6[33:42],7[10:407]
 curl --request post \
- --url 'https://{accountName}.vtexpayments.com.br/api/pub/transactions/{transactionId}/payments?orderId={orderId}' \
+ --url 'https://{accountName}.vtexvault.com/api/payments/transactions/{transactionId}/payments?orderId={orderId}' \
  --header 'Accept: application/json' \
  --header 'Content-Type: application/json' \
  --header 'X-VTEX-API-AppKey: {appKey}' \
@@ -862,7 +862,7 @@ curl --request post \
 ```python Python mark=3[37:49],10[25:32],11[27:36],14[45:59],14[78:86]
 import http.client
 
-conn = http.client.HTTPSConnection("{accountName}.vtexpayments.com.br")
+conn = http.client.HTTPSConnection("{accountName}.vtexvault.com")
 
 payload = "[{\"paymentSystem\":4,\"installments\":1,\"currencyCode\":\"BRL\",\"value\":100,\"installmentsInterestRate\":0,\"installmentsValue\":100,\"referenceValue\":100,\"fields\":{\"holderName\":\"UserTest\",\"cardNumber\":\"5378244888889174\",\"validationCode\":\"231\",\"dueDate\":\"10/19\",\"document\":\"8041734561\",\"accountId\":\"\",\"address\":null,\"callbackUrl\":\"\"},\"transaction\":{\"id\":\"{{transactionId}}\",\"merchantName\":\"{{accountName}}\"}}]"
 
@@ -873,7 +873,7 @@ headers = {
   'X-VTEX-API-AppToken': "{appToken}"
 }
 
-conn.request("post", "/api/pub/transactions/{transactionId}/payments?orderId={orderId}", payload, headers)
+conn.request("post", "/api/payments/transactions/{transactionId}/payments?orderId={orderId}", payload, headers)
 
 res = conn.getresponse()
 data = res.read()
@@ -886,9 +886,9 @@ const http = require("https");
 
 const options = {
  "method": "post",
- "hostname": "{accountName}.vtexpayments.com.br",
+ "hostname": "{accountName}.vtexvault.com",
  "port": null,
- "path": "/api/pub/transactions/{transactionId}/payments?orderId={orderId}",
+ "path": "/api/payments/transactions/{transactionId}/payments?orderId={orderId}",
  "headers": {
   "Accept": "application/json",
   "Content-Type": "application/json",
