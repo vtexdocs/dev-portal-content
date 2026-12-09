@@ -206,7 +206,6 @@ This example reuses one legal block across all product pages in a store. It invo
 
 {ADD THE IMAGE}
 
-
 1. Create a `legal-block` content type with a `text` field. For more details, see [Defining content types](https://developers.vtex.com/docs/guides/defining-content-types).
 2. In the `productPage` content type, add an optional `disclaimer` reference field that accepts `legal-block`, as described in [Step 1](#step-1---add-a-reference-field-to-a-content-type).
 3. Upload the schema, as described in [Step 2](#step-2---upload-the-schema).
