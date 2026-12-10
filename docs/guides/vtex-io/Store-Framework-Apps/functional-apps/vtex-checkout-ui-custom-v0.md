@@ -7,6 +7,8 @@ updatedAt: "2022-11-18T19:53:13.110Z"
 ---
 The Checkout UI Custom app is responsible for customizing your store's Checkout UI through the Admin interface.
 
+>⚠️ The Checkout UI Custom app is deprecated. VTEX no longer supports or updates it, so don't add new customizations through it. For more information, see [VTEX IO deprecated apps](https://developers.vtex.com/docs/guides/vtex-io-deprecated-apps).
+
 ![checkout-ui-custom](https://user-images.githubusercontent.com/52087100/91737149-11cc4980-eb85-11ea-9b74-a54721de67bc.png)
 
 ## Configuration
