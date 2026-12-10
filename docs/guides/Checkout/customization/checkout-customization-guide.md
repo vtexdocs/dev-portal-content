@@ -53,7 +53,7 @@ For more information, see [View the contents of the store's CSS files](https://h
 
 In addition to VTEX Admin, you can use two apps to customize your store’s Checkout UI: *Checkout UI Settings* and *Checkout UI Custom*.
 
->⚠️ The Checkout UI Custom app is deprecated. VTEX no longer supports or updates it, so it's not recommended for customization. For more information, see [VTEX IO deprecated apps](https://developers.vtex.com/docs/guides/vtex-io-deprecated-apps).
+>⚠️ The Checkout UI Custom app is deprecated, and VTEX no longer supports or updates it. Don't use it for new Checkout UI customizations. Use the [Checkout UI Settings app](#checkout-ui-settings-app) or the [VTEX Admin](#customizing-checkout-ui-vtex-admin) instead. For more information, see [VTEX IO deprecated apps](https://developers.vtex.com/docs/guides/vtex-io-deprecated-apps).
 
 ### Checkout UI Settings app
 
