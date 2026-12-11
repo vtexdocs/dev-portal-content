@@ -1,10 +1,10 @@
 ---
 title: "Logistics: Batch inventory updates are now available in open beta"
-slug: "2026-09-30-batch-inventory-updates-now-available-in-open-beta"
+slug: "2026-12-11-batch-inventory-updates-now-available-in-open-beta"
 hidden: false
 type: "added"
-createdAt: "2026-09-30T12:00:00.000Z"
-updatedAt: "2026-09-30T12:00:00.000Z"
+createdAt: "2026-12-11T12:00:00.000Z"
+updatedAt: "2026-12-11T12:00:00.000Z"
 excerpt: "All customers can now use the Batch operations endpoints in the Logistics API to update large volumes of inventory data asynchronously."
 ---
 
@@ -19,7 +19,7 @@ As part of this open beta release, we've also made performance and observability
 The following endpoints are part of the **Batch operations** section of the Logistics API:
 
 - `POST` [Create batch inventory job](https://developers.vtex.com/docs/api-reference/logistics-api#post-/availability/v1/inventory/batch)
-- `POST` [Commit batch inventory](https://developers.vtex.com/docs/api-reference/logistics-api#post-/availability/v1/inventory/batch/-batchId-/commit)
+- `POST` [Confirm batch inventory](https://developers.vtex.com/docs/api-reference/logistics-api#post-/availability/v1/inventory/batch/-batchId-/confirm)
 - `GET` [Get batch inventory status](https://developers.vtex.com/docs/api-reference/logistics-api#get-/availability/v1/inventory/batch/-batchId-/status)
 - `GET` [Get batch inventory errors](https://developers.vtex.com/docs/api-reference/logistics-api#get-/availability/v1/inventory/batch/-batchId-/errors)
 
@@ -32,3 +32,5 @@ Merchants with large catalogs, multiple sellers, or many warehouses often need t
 No action is required for existing integrations. The per-SKU [inventory endpoints](https://developers.vtex.com/docs/api-reference/logistics-api#put-/api/logistics/pvt/inventory/skus/-skuId-/warehouses/-warehouseId-) remain fully supported, and you can use both methods in the same account.
 
 To start using batch inventory updates, see the [Batch inventory updates](https://developers.vtex.com/docs/guides/batch-inventory-updates) guide for step-by-step instructions.
+
+>⚠️ We recommend that you start using batch inventory updates outside of peak sales periods, such as Black Friday or the Christmas shopping season, to ensure a smooth transition.
