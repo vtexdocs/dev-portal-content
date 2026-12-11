@@ -1,7 +1,7 @@
 ---
 title: "Understanding Delivery Promise operation"
 excerpt: "Learn how Delivery Promise works in FastStore, including hooks, filter options, badges, and location priority."
-updatedAt: "2026-11-04T12:00:00.000Z"
+updatedAt: "2026-12-10T00:00:00.000Z"
 ---
 
 This guide explains how Delivery Promise operates, covering the following:
@@ -35,7 +35,7 @@ Delivery Promise offers shoppers two product filtering options:
 
 Global filters remain active across all user navigation and are applied to all product searches until they are changed or cleared.
 
-Shoppers can filter available products globally using the **Filter by store** option, which displays only products available for pickup at a specific store. This filter shows all available pickup points within a 50-km radius, as configured in Checkout. The number of pickup points displayed is unlimited.
+Shoppers can filter available products globally using the **Filter by store** option, which displays only products available for pickup at a specific store. This filter shows all available pickup points within the same Checkout pickup radius, which is configurable by the merchant up to a maximum of 1,000 km (default: 100 km). The number of pickup points displayed is unlimited.
 
 ![filter-by-store](https://vtexhelp.vtexassets.com/assets/docs/src/dp-new-filter-by-store___45ee62209fa8bca8a13431615ab2c4e4.gif)
 
@@ -64,7 +64,7 @@ This filter displays available products according to the shopper's location, all
 | **All delivery methods** | Displays products that match all active delivery method filters: **Shipping to**, **Pickup anywhere**, **Pickup at**, and **Pickup nearby**. |
 | **Shipping to**  |  Displays products that can be shipped to the shopper's specified location. |
 | **Pickup anywhere** | Displays products available for pickup at any participating store within the merchant's network, rather than restricting results to a selected pickup location or geographic proximity. This is often used by B2B stores, and this filter is deactivated in Headless CMS by default. |
-| **Pickup at** | Displays the store specified in the global pickup point filter or the one closest to the shopper's location. To change the store set in `Pickup at {storeName}`, the shopper can click on it and select a new store in the slideover that opens. This slideover shows all available pickup points within a 50-km radius, as configured in Checkout. |
+| **Pickup at** | Displays the store specified in the global pickup point filter or the one closest to the shopper's location. To change the store set in `Pickup at {storeName}`, the shopper can click on it and select a new store in the slideover that opens. This slideover shows all available pickup points within the same Checkout pickup radius, which is configurable by the merchant up to a maximum of 1,000 km (default: 100 km). |
 | **Pickup nearby** | Displays products available for pickup at the shopper's nearby stores. This filter considers up to 40 pickup points within 10 km of the shopper's location. |
 
 
