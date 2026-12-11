@@ -190,6 +190,12 @@ Both Content Types list the same `NewsletterSignup` Section by reference (`$ref`
 
 > ℹ️ In the Headless CMS (legacy), each page's content was isolated and had to be duplicated to reuse a block. The CMS lets both the schema and the content entry be referenced instead, so an update to the source content can be reused everywhere it's referenced.
 
+### Keeping Content Type IDs consistent across accounts
+
+When a store uses content referenced from a source store in another account, the consuming account must define the referenced Content Type with exactly the same ID as the source account. Content Type schemas aren't inherited across accounts, so you must define the Content Type separately in each account.
+
+For example, if the source account defines the Content Type ID as `globalFooter`, every account that uses its referenced content must also define it as `globalFooter`. A missing or different ID prevents the reference from resolving correctly. For details about defining IDs, see [Naming Content Type files](https://developers.vtex.com/docs/guides/defining-content-types#naming-content-type-files).
+
 ## Native sections in FastStore
 
 FastStore ships with several native sections you can reuse or override before creating new ones. These examples apply specifically to FastStore projects, but the underlying concepts (page-placeable Sections composed of Components) apply to any storefront.
