@@ -11,7 +11,7 @@ seeAlso:
  - "https://help.vtex.com/en/docs/tutorials/managing-stock-items"
 ---
 
->ℹ️ This feature is in early access, which means that we are working to improve it. If you want to use this feature, please contact our [Support Center](https://support.vtex.com/hc/en-us/requests).
+>ℹ️ This feature is in open beta, which means that we are working to improve it.
 
 The **Batch operations** endpoints of the [Logistics API](https://developers.vtex.com/docs/api-reference/logistics-api) are designed for merchants with large catalogs and multiple sellers or warehouses that need to update inventory across many SKU–seller combinations. By uploading a single CSV file to [Amazon S3](https://aws.amazon.com/s3/), merchants can perform full inventory refreshes and bulk synchronizations, track processing through the API, and avoid a high number of requests to per-SKU endpoints.
 
@@ -21,7 +21,7 @@ The integration involves four API endpoints and one direct upload to the pre-sig
 
 1. **Create batch:** Call the [Create batch inventory job](https://developers.vtex.com/docs/api-reference/logistics-api#post-/availability/v1/inventory/batch) endpoint to register a new batch. The response includes a `batchId` and a pre-signed S3 URL for the CSV upload.
 2. **Upload CSV:** Upload the CSV file directly to S3 using the pre-signed URL. This step does not go through the VTEX API. The CSV file size must not exceed 500 MB.
-3. **Confirm batch:** Call the [Confirm batch inventory](https://developers.vtex.com/docs/api-reference/logistics-api#post-/availability/v1/inventory/batch/-batchId-/commit) endpoint to confirm the upload and queue the batch for processing.
+3. **Confirm batch:** Call the [Confirm batch inventory](https://developers.vtex.com/docs/api-reference/logistics-api#post-/availability/v1/inventory/batch/-batchId-/confirm) endpoint to confirm the upload and queue the batch for processing.
 4. **Monitor processing:** Poll the [Get batch inventory status](https://developers.vtex.com/docs/api-reference/logistics-api#get-/availability/v1/inventory/batch/-batchId-/status) endpoint until the batch reaches a terminal status.
 5. **Download error report (optional):** If the status response indicates `errorCount > 0`, call the [Get batch inventory errors](https://developers.vtex.com/docs/api-reference/logistics-api#get-/availability/v1/inventory/batch/-batchId-/errors) endpoint to retrieve a pre-signed URL for the error CSV.
 
@@ -95,7 +95,7 @@ item_id,account_name,container_id,quantity,unlimited,lead_time
 
 ## Confirm the batch
 
-After uploading the CSV to S3, call the [Confirm batch inventory](https://developers.vtex.com/docs/api-reference/logistics-api#post-/availability/v1/inventory/batch/-batchId-/commit) endpoint, passing the `batchId` as a path parameter. This request confirms that the upload is complete and triggers the asynchronous processing of the batch.
+After uploading the CSV to S3, call the [Confirm batch inventory](https://developers.vtex.com/docs/api-reference/logistics-api#post-/availability/v1/inventory/batch/-batchId-/confirm) endpoint, passing the `batchId` as a path parameter. This request confirms that the upload is complete and triggers the asynchronous processing of the batch.
 
 >⚠️ You have 30 minutes to confirm the batch after uploading the CSV file, otherwise the upload will expire and you will have to start the process again.
 
