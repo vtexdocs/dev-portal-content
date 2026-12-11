@@ -36,7 +36,6 @@ Make sure that:
 
 - You completed the [Setting up your CMS environment](https://developers.vtex.com/docs/guides/setting-up-your-cms-environment) guide. This means you have the VTEX CLI and the Content plugin (`@vtex/cli-plugin-content`) installed, you're logged in to your account, and your project has the `cms/` folder structure.
 - Your [user role](https://help.vtex.com/docs/tutorials/roles-and-permissions) allows you to create branches and edit content. To merge, you also need merge permission.
-- The entry you want to reference exists in the same store as the entry that will reference it. References don't work across stores or accounts yet.
 - The entry you want to reference is merged to `main`. References always resolve to the latest version of the target on `main`, and you can't pin a specific version.
 
 ## How references work
@@ -69,6 +68,10 @@ sequenceDiagram
 | Authoring | The editor stores the pointer, which includes the account, store, content type, and entry ID. |
 | Reading | The API resolves the pointer and returns the target's content, with its identity under `$reference`. |
 | Updating | You change the target and merge to `main`. Every referencing page shows the change without being republished. |
+
+### Referencing content across accounts
+
+When referencing content across accounts, the store using the content must define the referenced content type with the same ID as the source store.
 
 ## Reference field properties
 
@@ -115,7 +118,7 @@ Content types are defined as files in your store's code. If you haven't defined 
     }
     ```
 
-4. Make sure the content types you list in `contentTypes` exist in your schema. The upload fails if they don't.
+4. Make sure the content types you list in `contentTypes` exist in your schema. The upload fails if they don't. For a content type from another account, use the same content type ID as the source store.
 5. Save the file.
 
 > ⚠️ If you add a reference field to an existing content type, keep it optional by leaving it out of the `required` array, as in the example above. A required field would invalidate existing entries that don't have a reference yet, because the system always resolves the latest version of the target and can't pin a version.
@@ -203,8 +206,6 @@ A referenced entry appears in the language of the page that displays it. Each en
 ## Use case: add a legal disclaimer to product pages
 
 This example reuses one legal block across all product pages in a store. It involves a developer, who prepares the schema, and a content operator, who creates and links the content.
-
-{ADD THE IMAGE}
 
 1. Create a `legal-block` content type with a `text` field. For more details, see [Defining content types](https://developers.vtex.com/docs/guides/defining-content-types).
 2. In the `productPage` content type, add an optional `disclaimer` reference field that accepts `legal-block`, as described in [Step 1](#step-1---add-a-reference-field-to-a-content-type).
