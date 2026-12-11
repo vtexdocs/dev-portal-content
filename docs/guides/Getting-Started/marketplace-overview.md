@@ -135,7 +135,7 @@ To integrate a partner's products to your marketplace using the Seller Portal as
 
 The marketplace is responsible for onboarding new sellers. In other words, it is the role of the marketplace to support the seller's experience in the Seller Portal. For information about seller actions, see [Seller Portal: First Steps for the Seller](https://help.vtex.com/en/tutorial/seller-portal-primeiros-passos--6w1vBdRH2uuBGmUqgNQjwK).
 
-To  invite and activate sellers, the marketplace must follow the endpoints listed below in the order represented. For the action of approving offers, see the section [Cataloging offers](#3-marketplace-cataloging-offers).
+To  invite and activate sellers, the marketplace must follow the endpoints listed below in the order represented. For the complete flow, including account configuration and commissions, see the [Seller management API integration guide](https://developers.vtex.com/docs/guides/seller-management-api-integration-guide). For the action of approving offers, see the section [Cataloging offers](#3-marketplace-cataloging-offers).
 
    1. POST - [Invite Seller Lead](https://developers.vtex.com/docs/api-reference/marketplace-apis#post-/seller-register/pvt/seller-leads)  
    2. PUT - [Accept Seller Lead](https://developers.vtex.com/docs/api-reference/marketplace-apis#put-/seller-register/pvt/seller-leads/-sellerLeadId-)  
@@ -156,7 +156,7 @@ Catalog integration must be done manually through the Seller Portal interface or
 
 ### Marketplace: Adding and configuring a seller's account to VTEX Commerce
 
-To add and configure a registered seller account and update accounts that are not hosted on the Seller Portal, the marketplace will use the following endpoints.
+To configure the account of a seller that has already accepted the invitation and to update its settings, the marketplace will use the following endpoints.
 
 - POST - [Configure Seller Account](https://developers.vtex.com/docs/api-reference/marketplace-apis#post-/seller-register/pvt/sellers): Configure a specific seller's account, ultimately adding a seller to a marketplace's environment.
 - PATCH - [Update Seller by Seller ID](https://developers.vtex.com/docs/api-reference/marketplace-apis#patch-/seller-register/pvt/sellers/-sellerId-): for when the marketplace needs to make updates to the settings of a specific seller.
@@ -170,10 +170,9 @@ After configuring the account, the marketplace will be able to verify the settin
 
 ### Configuring seller's commission
 
-The marketplace will configure the seller's commissions after the initial configurations. To perform this action, one of the following endpoints can be used.
+The marketplace will configure the seller's commissions after the initial configurations. To perform this action, use the following endpoint.
 
-- PUT - [Upsert Seller Commissions in Bulk](https://developers.vtex.com/docs/api-reference/marketplace-apis#put-/seller-register/pvt/sellers/-sellerId-/commissions/categories): To apply the same commission rule to all categories of a seller already registered in the marketplace.
-- PUT - [Upsert Seller Commissions by Category ID](https://developers.vtex.com/docs/api-reference/marketplace-apis#put-/seller-register/pvt/sellers/-sellerId-/commissions/-categoryId-): To apply a commission rule to only one category of the respective seller.
+- PUT - [Upsert Seller Commissions in Bulk](https://developers.vtex.com/docs/api-reference/marketplace-apis#put-/seller-register/pvt/sellers/-sellerId-/commissions): To define commissions for one or more categories of a seller already registered in the marketplace. Send an array with one object for each category.
 
 The query and management of applied commission rules will be performed through the following endpoints.
 

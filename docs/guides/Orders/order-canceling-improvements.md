@@ -153,6 +153,8 @@ A common scenario for using this endpoint is when the marketplace works with sel
 
 >⚠️ To deny an order cancellation request, the order status in the marketplace and seller must be the following:<p><ul><li>**Marketplace status:** `waiting-for-seller-decision`.</li><li>**Seller status:** `cancellation-requested`.</li></ul></p>
 
+If the seller takes no action on a cancellation request within 30 days, the platform cancels the order automatically.
+
 ### Diagram
 
 The following image shows the flow of denying an order’s cancel request outside the cancellation window:
