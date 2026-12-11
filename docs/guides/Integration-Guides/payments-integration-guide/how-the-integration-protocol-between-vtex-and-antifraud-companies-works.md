@@ -83,7 +83,7 @@ Before configuring the VTEX environment, implement the backend service required 
 
 > ℹ️ You can use the [anti-fraud provider template on GitHub](https://github.com/vtex-apps/antifraud-provider-example) to quickly develop your connector using the Anti-fraud Provider Protocol and VTEX IO.
 
-### 2. Setting up the Anti-fraud Provider Tests
+### 2. Setting up the anti-fraud provider tests
 
 The Anti-fraud Provider Tester App is no longer available. To validate your integration, use the Postman collections in the [antifraud-provider-tests](https://github.com/vtex-apps/antifraud-provider-tests) repository. The suite covers the same test cases previously available in the app.
 
@@ -116,7 +116,7 @@ To configure the test environment, follow these instructions:
 | `accountName` | VTEX account name that will process payments with this anti-fraud provider. |
 | `mockServerAddress` | Mock server URL copied when you configured the webhook mock. |
 | `requestId` | Transaction ID sent in each test. Leave it empty, because the collection generates it automatically before each request. |
-| `webhookUrl` | URL received in the `hook` field of the provider response. Leave it empty, because the collection fills it in automatically during the webhook tests. |
+| `webhookUrl` | URL received in the `hook` field of the provider response. Leave it empty, because the collection sets it automatically during the webhook tests. |
 
 > ⚠️ All communication must use HTTPS with TLS 1.2 support. Your provider must accept two headers — **X-PROVIDER-API-AppKey** and **X-PROVIDER-API-AppToken** — which identify the merchant. All merchant-specific settings must persist on your side. VTEX only stores the AppKey/AppToken credential pair.
 
@@ -125,7 +125,7 @@ To configure the test environment, follow these instructions:
 For your integration to be approved, **all tests must pass**. Your service must be accessible over HTTPS. To run the suite, follow these instructions:
 
 1. Import the [Anti-fraud Test Suite](https://github.com/vtex-apps/antifraud-provider-tests/blob/main/Anti-fraud%20Test%20Suite.postman_collection.json) collection.
-2. [Run the collection](https://learning.postman.com/docs/collections/running-collections/intro-to-collection-runs/) with a **2000 ms delay** between requests.
+2. [Run the collection](https://learning.postman.com/docs/collections/running-collections/intro-to-collection-runs/) with a **2,000 ms delay** between requests.
 
 The tests validate the following scenarios:
 
@@ -142,7 +142,7 @@ All tests follow the same base pattern:
 
 - VTEX sends a [Send Anti-fraud Data](https://developers.vtex.com/docs/api-reference/antifraud-provider-protocol#post-/transactions) request to `{{serviceUrl}}/transactions`. The expected initial status is `received`.
 - VTEX sends a [Get Anti-fraud Status](https://developers.vtex.com/docs/api-reference/antifraud-provider-protocol#get-/transactions/-transactions.id-) request to `{{serviceUrl}}/transactions/{transactionId}` to check the status.
-- For async and hook tests, the final status is checked after a 10-second wait, or after the provider posts to the hook URL.
+- For asynchronous and webhook tests, the final status is checked after a 10-second wait, or after the provider posts to the hook URL.
 
 To trigger the correct behavior for each test, the suite sends a transaction ID with a specific ending:
 
@@ -166,15 +166,15 @@ After the collection run finishes, review the pass/fail results in Postman. If a
 When all tests pass, [open a ticket with VTEX Support](https://help.vtex.com/en/docs/tutorials/opening-tickets-to-vtex-support) with the following information:
 
 - **Connector name**: The name of the provider. Use a maximum of 16 alphanumeric characters. This name can't be changed after publishing.
-- **Partner contact**: Email address used for protocol updates and change notifications
-- **Production service provider endpoint**: The base path used for API calls to the provider, for example `https://vtex.pagseguro.com`. It must respond to the `{{serviceUrl}}/manifest` route and be publicly available.
+- **Partner contact**: Email address used for protocol updates and change notifications.
+- **Production service provider endpoint**: The base path used for API calls to the provider, for example `https://antifraud.example.com`. It must respond to the `{{serviceUrl}}/manifest` route and be publicly available.
 - **Sandbox service provider endpoint**: The base path used in test mode for API calls to the provider.
 - **Owner account**: The VTEX account name used in requests to the `hook` URL. This account must be available at `{accountName}.myvtex.com`.
 - **Allowed accounts**: Which VTEX accounts can use this provider, either all accounts or specific accounts.
 
-The VTEX payments team Service Level Agreement (SLA) for homologation is 30 days.
+The Service Level Agreement (SLA) for homologation by the VTEX payments team is 30 days.
 
-> ⚠️ The Anti-fraud Provider Protocol supports credit, debit, and gift card transactions. To enable gift card support, set `allowAntifraudOnGiftCard` to `true` in the [manifest](https://developers.vtex.com/docs/api-reference/antifraud-provider-protocol#get-/manifest).
+> ⚠️ The Anti-fraud Provider Protocol supports credit, debit, and gift card transactions. To activate gift card support, set `allowAntifraudOnGiftCard` to `true` in the [manifest](https://developers.vtex.com/docs/api-reference/antifraud-provider-protocol#get-/manifest).
 
 ## VTEX credentials
 
@@ -184,7 +184,7 @@ Open License Manager at `https://{accountName}.myvtex.com/admin/license-manager/
 
 ## Merchant configuration
 
-After the integration is approved, a connector becomes available for VTEX merchants. To configure it, merchants need the contract with your company and two credentials: `X-PROVIDER-API-AppKey` and `X-PROVIDER-API-AppToken`.
+After the integration is approved, a connector becomes available for VTEX merchants. To configure it, merchants need a contract with your company and two credentials: `X-PROVIDER-API-AppKey` and `X-PROVIDER-API-AppToken`.
 
 ![Anti-fraud affiliation settings in the VTEX Admin Gateway affiliations tab](https://raw.githubusercontent.com/vtexdocs/dev-portal-content/main/docs/guides/Integration-Guides/payments-integration-guide/how-the-integration-protocol-between-vtex-and-antifraud-companies-works-6_138.png)
 
@@ -205,7 +205,7 @@ To configure the cardholder document field, follow these instructions:
 5. In **Cardholder document field**, select one of the following:
    - **Display as a required field**: The customer must provide cardholder information to complete the order.
    - **Display as an optional field**: The customer can choose whether to provide the information.
-   - **Hide Field**: The field isn't displayed at checkout.
+   - **Hide field**: The field isn't displayed at checkout.
 6. Click `Save`.
 
-Changes may take up to 10 minutes to appear at the store's checkout.
+Changes may take up to 10 minutes to appear at the store checkout.
