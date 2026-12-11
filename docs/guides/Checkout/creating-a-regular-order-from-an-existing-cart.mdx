@@ -11,7 +11,7 @@ This step-by-step guide will walk you through the process of using the [Checkout
 
 1. **Get cart information:** Begin by retrieving the `orderFormId` of the current shopping cart via the [Get current or create a new cart](https://developers.vtex.com/docs/api-reference/checkout-api#get-/api/checkout/pub/orderForm) endpoint.
 2. **Place the order:** Continue by placing the order on the VTEX platform via the [Place order from an existing cart](https://developers.vtex.com/docs/api-reference/checkout-api#post-/api/checkout/pub/orderForm/-orderFormId-/transaction) endpoint.
-3. **Handling the order payment and processing:** The process ends by [sending the necessary payment data](https://developers.vtex.com/docs/api-reference/payments-gateway-api#post-/api/pub/transactions/-transactionId-/payments) to resolve the order payment and by [processing order details](https://developers.vtex.com/docs/api-reference/checkout-api#post-/api/checkout/pub/gatewayCallback/-orderGroup-).
+3. **Handling the order payment and processing:** The process ends by [sending the necessary payment data](https://developers.vtex.com/docs/api-reference/payments-gateway-api#post-/api/payments/transactions/-transactionId-/payments) to resolve the order payment and by [processing order details](https://developers.vtex.com/docs/api-reference/checkout-api#post-/api/checkout/pub/gatewayCallback/-orderGroup-).
 
 ## Before you begin
 
@@ -505,7 +505,7 @@ Now, we will communicate the necessary payment data to VTEX to finalize the orde
 
 > ⚠️ Note that from now on (once Step 2 has been completed), you have 5 minutes to submit the payment information (Step 3) and process the order (Step 4). If Steps 3 and 4 are not completed within 5 minutes, the order will be automatically canceled.
 
-- Send a request to the [Send payments information](https://developers.vtex.com/docs/api-reference/payments-gateway-api#post-/api/pub/transactions/-transactionId-/payments) endpoint, considering the following:
+- Send a request to the [Send payments information](https://developers.vtex.com/docs/api-reference/payments-gateway-api#post-/api/payments/transactions/-transactionId-/payments) endpoint, considering the following:
 
   - Use the `transactionId` value from the previous step as both the path parameter and the value for the `id` field within the `transaction` object.
   - Set the `merchantName` field within the `transaction` object to your account name.
@@ -521,7 +521,7 @@ Now, we will communicate the necessary payment data to VTEX to finalize the orde
 
 ```shell Shell mark=2[17:29],2[72:86],2[105:113],5[31:38],6[33:42],7[10:407]
 curl --request post \
- --url 'https://{accountName}.vtexpayments.com.br/api/pub/transactions/{transactionId}/payments?orderId={orderId}' \
+ --url 'https://{accountName}.vtexvault.com/api/payments/transactions/{transactionId}/payments?orderId={orderId}' \
  --header 'Accept: application/json' \
  --header 'Content-Type: application/json' \
  --header 'X-VTEX-API-AppKey: {appKey}' \
@@ -532,7 +532,7 @@ curl --request post \
 ```python Python mark=3[37:49],10[25:32],11[27:36],14[45:59],14[78:86]
 import http.client
 
-conn = http.client.HTTPSConnection("{accountName}.vtexpayments.com.br")
+conn = http.client.HTTPSConnection("{accountName}.vtexvault.com")
 
 payload = "[{\"paymentSystem\":2,\"installments\":1,\"currencyCode\":\"BRL\",\"value\":30000,\"installmentsInterestRate\":0,\"installmentsValue\":30000,\"referenceValue\":30000,\"fields\":{\"holderName\":\"UserTest\",\"cardNumber\":\"5378244888889174\",\"validationCode\":\"231\",\"dueDate\":\"10/19\",\"document\":\"8041734561\",\"accountId\":\"\",\"address\":null,\"callbackUrl\":\"\"},\"transaction\":{\"id\":\"E785435CCAAE4C45AAE547AB6D9B57CF\",\"merchantName\":\"accountName\"}}]"
 
@@ -543,7 +543,7 @@ headers = {
   'X-VTEX-API-AppToken': "{appToken}"
 }
 
-conn.request("post", "/api/pub/transactions/{transactionId}/payments?orderId={orderId}", payload, headers)
+conn.request("post", "/api/payments/transactions/{transactionId}/payments?orderId={orderId}", payload, headers)
 
 res = conn.getresponse()
 data = res.read()
@@ -556,9 +556,9 @@ const http = require("https");
 
 const options = {
  "method": "post",
- "hostname": "{accountName}.vtexpayments.com.br",
+ "hostname": "{accountName}.vtexvault.com",
  "port": null,
- "path": "/api/pub/transactions/{transactionId}/payments?orderId={orderId}",
+ "path": "/api/payments/transactions/{transactionId}/payments?orderId={orderId}",
  "headers": {
   "Accept": "application/json",
   "Content-Type": "application/json",

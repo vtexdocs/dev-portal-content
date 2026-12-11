@@ -93,6 +93,8 @@ The `shopper.scopes` value is divided into sub-namespaces, each representing a d
 
 The `public.facets` value embeds the buyer's catalog access as a query string in the `productClusterIds` format, prefixing excluded collections with `not:`. For example, `productClusterIds=138;productClusterIds=not:140` grants access to collection `138` and excludes collection `140`.
 
+>❗ `public.facets` is a single string, so a write to it through [Edit session](https://developers.vtex.com/docs/api-reference/session-manager-api#patch-/api/sessions) replaces the whole value. To add or change a facet, first read the current value with `GET /api/sessions?items=public.facets`, merge the change into it, and send the full string back. Otherwise the existing `productClusterIds` entries, including the `not:` exclusions, are lost and the buyer's catalog restrictions are removed, even though the call succeeds.
+
 ## shopper.defaults, firstName, and lastName
 
 - `shopper.defaults` holds the buyer's default values, such as `shippingAddress` and `paymentMethod`.
