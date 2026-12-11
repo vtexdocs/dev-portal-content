@@ -37,6 +37,8 @@ If your customizations only use selectors based on the payment method item ID (`
 
 ## Before you begin
 
+Before changing your customizations, map which payment methods are affected, where their customizations are defined, and how you'll test the changes.
+
 ### Identify the payment methods you customize
 
 List the payment methods that your store customizes and update the customizations of each of them by [DATE].
@@ -54,6 +56,8 @@ Customizations can be applied in the following places:
 To test your changes before the migration, [open a ticket with VTEX Support](https://help.vtex.com/en/docs/tutorials/opening-tickets-to-vtex-support) and request the activation of the new payment template model in your test account.
 
 ## Migrating CSS customizations
+
+Follow the steps below to find the CSS rules that target the payment method content, update the rules that can be migrated, and remove the ones that no longer take effect in the new model.
 
 ### Step 1 - Find the rules that target the payment method
 
@@ -135,6 +139,8 @@ In a test account with the new payment template model enabled, compare the Check
 - The desktop and mobile layouts.
 
 ## Migrating JavaScript customizations
+
+Follow the steps below to find the scripts that interact with the payment method content and update them to insert elements next to the iframe, so they work in both the previous and the new models.
 
 ### Step 1 - Find the references in your code
 
