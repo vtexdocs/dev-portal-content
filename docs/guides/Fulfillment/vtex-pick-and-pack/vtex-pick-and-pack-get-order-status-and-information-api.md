@@ -14,90 +14,21 @@ hidePaginationNext: false
 
 [VTEX Pick and Pack](https://help.vtex.com/en/tutorial/vtex-pick-and-pack--1OOops3WrUyz7e0bnhkfXU) is a solution to streamline stores’ fulfillment processes by optimizing orders’ picking and packing, and the last-mile delivery. To learn about the pages and apps that compose the solution, see the [VTEX Pick and Pack overview](https://developers.vtex.com/docs/guides/vtex-pick-and-pack).
 
-This documentation explains how to use the [Get order by ID](https://developers.vtex.com/docs/api-reference/pick-and-pack-api#get-/orders/-orderId-) endpoint of the Pick and Pack API to retrieve the status and details of an order in the **VTEX Pick and Pack** context. If you use this API to retrieve orders from other contexts, you will receive 404 error messages.
+This guide explains how to track the status of orders in **VTEX Pick and Pack**. You can query an order's status and details on demand with the Pick and Pack API, or receive status change notifications through webhooks. The guide also describes the possible order statuses.
 
 >⚠️The [order statuses in VTEX Pick and Pack](#order-status-in-pick-and-pack) do not correspond to the [order flow and status](https://help.vtex.com/en/tutorial/order-flow-and-status--tutorials_196) of the Order Management System (OMS).
 
-## Before you begin
+## Querying order status
 
-Before making the request, you will need the following:
+To get the status and details of an order in VTEX Pick and Pack, use the [Get order by ID](https://developers.vtex.com/docs/api-reference/pick-and-pack-api#get-/orders/-orderId-) endpoint of the Pick and Pack API. The `orderId` is the same order ID used in the OMS and other VTEX modules. The endpoint reference describes the request parameters, the response body, and the status codes.
 
-* [Basic authentication](#basic-authentication)
-* [JSON Web Token (JWT)](#json-web-token-jwt)
+The Pick and Pack API uses JWT authentication. To authenticate your requests, follow these steps:
 
-### Basic authentication
+1. In the VTEX Admin, generate an API key in **Shipping > Pick and Pack > Settings > Integration > API key**.
+2. Send the API key in a request to the [Generate JWT token](https://developers.vtex.com/docs/api-reference/pick-and-pack-api#post-/token) endpoint. The `data` field of the response contains the JWT.
+3. Send the JWT in the `Authorization` header of your requests to the Pick and Pack API, using the `Bearer` scheme.
 
-Basic Authentication is a method for an HTTP user agent to provide a username and password when making a request. The system doesn't store API keys, they need  to be generated every time there's a new request.
-
-Below, you will find an Api-Key for the Development environment that you can use. To find the Api-Key of the environment in Production, Admin users can generate an API Key in **Shipping > Pick and Pack > Settings > Integration > API key**.
-
-### Production (Prod)
-
-``` json
-{{alphanumericSequence}}
-```
-
-### JSON Web Token (JWT)
-
-JSON Web Token (JWT) is an open standard ([RFC 7519](https://www.rfc-editor.org/rfc/rfc7519)) that defines a compact and self-contained way for securely transmitting information as a JSON object between parties.
-
-In order to authorize the [API request](#get-order-status-and-information-api), you will have to generate a JWT. For that, you will use the Api-Key from the previous section.
-
-The first step is to create a token of authentication with the endpoint below. No authentication is required:
-
-| Environment | Method | URL                                           |
-|-------------|--------|-----------------------------------------------|
-| Production  | POST   | `https://auth.pickingnpacking.com/prod/token` |
-| Development | POST   | `https://auth.pickingnpacking.com/dev/token`  |
-
-#### Request body example
-
-```json
-{
-    "apiKey": "{{apiKey}}"
-}
-```
-
-#### Response body example
-
-```json
-{
-    "message": "success",
-    "data": 
-"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ2.eyJob4N0bmFtZSI6Im5ld2J1c2luZXNzMDEiLCJpYXQiOjE2MzM3MjE1NzksImV4cCI6MTYzMzcyMjQ3OX0.7QRZpElg1HYgyJpE6QTNgE2IN3vXbzIfulBS0Bvyzds"
-}
-```
-
-#### Status codes
-
-| Status code | Description                |
-| ----------- | -------------------------- |
-| 200         | OK                         |
-| 401         | Requires authentication    |
-| 400         | Bad request                |
-| 404         | Resource not found         |
-| 500         | Internal error             |
-
-#### Headers
-
-After you have created the token of authentication, make the request to the endpoint once again, this time sending in the headers the following object:
-
-```json
-// Headers
-{
-  "Authorization": "{{JWT}}"
-} 
-```
-
-## Get order status and information API
-
-To get the **VTEX Pick and Pack** status and details of a given order, use the [Get order by ID](https://developers.vtex.com/docs/api-reference/pick-and-pack-api#get-/orders/-orderId-) endpoint of the Pick and Pack API, available at `https://api.pick-and-pack.com/prod/v1`. The endpoint reference describes the request parameters, the response body, and the status codes.
-
-> The `orderId` is the order's unique code and is the same used in OMS and all VTEX modules.
-
-### Authorization
-
-Use the authorization retrieved from the steps listed in [Before you begin](#before-you-begin) and insert it in the call's header.
+>ℹ️ The JWT expires after 15 minutes. After that, generate a new one.
 
 ## Webhook
 
