@@ -7,7 +7,7 @@ createdAt: "2026-12-14T16:00:00.000Z"
 excerpt: "Check your credit balance, transfer credit between companies of the same economic group, and monitor the Master Data add-on cost and coverage through the new Billing API."
 ---
 
-The new [Billing API](https://developers.vtex.com/docs/api-reference/billing-api) is now available to all merchants. With it, you can check the [credit wallet](https://help.vtex.com/en/docs/tutorials/credit-wallet) balance of each company, follow how credit was earned and spent, and transfer credit between the companies of the same economic group programmatically.
+The new [Billing API](https://developers.vtex.com/docs/api-reference/billing-api) is now available to all merchants. With it, you can check the [credit wallet](https://help.vtex.com/en/docs/tutorials/credit-wallet) balance of each company, follow how credit was earned and spent, and transfer credit between companies of the same economic group programmatically.
 
 The credit transfer feature was already available in the Admin. Now, if you have two or more companies in the same economic group, you can automate it. The API also returns the usage, estimated cost, and credit coverage of the Master Data add-on.
 
