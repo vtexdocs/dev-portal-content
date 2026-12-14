@@ -29,6 +29,7 @@ Make sure you meet the following requirements:
     - **Companies and accounts:** Credit belongs to the company, not to the account. A company groups one or more VTEX accounts, so a transfer always happens between companies. To learn more, see [Billing structure](https://help.vtex.com/en/docs/tutorials/credit-wallet#billing-structure).
     - **Economic group:** Transfers only work between companies of the same economic group. A company that doesn't belong to a group can still check its balance and monitor the add-on.
     - **Credit validity:** A company whose credit validity has expired can neither send nor receive credit. Received credit follows the validity date of the destination company.
+    - **Terminated companies:** A terminated company can't receive credit, but it can still send its remaining balance.
 
 ## Instructions
 
@@ -45,7 +46,7 @@ Use this flow to move credit between companies at the end of a period, for examp
 
 1. **Check the balance of each company.** Call `GET /api/billing/credits/current` with each company's API key. Don't cache this amount.
 2. **Review the consumption.** Before you decide how much to move, call `GET /api/billing/credits/overview?year=2026` for the year and `GET /api/billing/credits/statements/2026/11` for a specific month.
-3. **Get the destinations.** Call `GET /api/billing/credits/transfer-destinations`. It lists only the companies that can receive credit right now. Use the `CompanyId` from this list instead of typing a company ID manually.
+3. **Get the destinations.** Call `GET /api/billing/credits/transfer-destinations`. It lists only the companies that can receive credit right now, so it excludes the company itself, terminated companies, and companies whose credit validity has expired. Use the `CompanyId` from this list instead of typing a company ID manually.
 4. **Send the transfer.** Call `POST /api/billing/credits/transfers` with the destination, the amount in whole cents, and a unique `IdempotencyKey`. Credit always leaves the company of the API key used in the request.
 
     > ❗ Transfers can't be undone through the API. Confirm the amount and the destination before you send the request.
