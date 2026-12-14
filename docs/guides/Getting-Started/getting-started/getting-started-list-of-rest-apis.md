@@ -4,13 +4,14 @@ slug: "getting-started-list-of-rest-apis"
 excerpt: "See how to use our APIs to integrate third-party solutions with a single platform for all experiences."
 hidden: false
 createdAt: "2020-01-16T19:09:12.209Z"
-updatedAt: "2026-12-01T21:34:00.000Z"
+updatedAt: "2026-12-14T16:00:00.000Z"
 ---
 
 | Name | Description |
 | - | - |
 | [Anti-fraud Provider API](https://developers.vtex.com/docs/api-reference/antifraud-provider-protocol) | Defines the requirements to integrate an anti-fraud service into VTEX. |
 | [Legacy CMS Portal API](https://developers.vtex.com/docs/api-reference/legacy-cms-portal-api) | Manages Legacy CMS Portal via API. |
+| [Billing API](https://developers.vtex.com/docs/api-reference/billing-api) | Checks the credit balance, transfers credit between companies of the same economic group, and monitors add-on cost and coverage. |
 | [Catalog API - Seller Portal](https://developers.vtex.com/docs/api-reference/catalog-api-seller-portal) | Creates, edits, and retrieves products and their variations, brands, and categories in the Seller Portal. |
 | [Catalog API](https://developers.vtex.com/docs/api-reference/catalog-api) | Allows performing operations on your store sales channels, categories, brands, products, SKUs, and specifications. |
 | [Checkout API](https://developers.vtex.com/docs/api-reference/checkout-api) | Allows access and operations on data from items in a shopping cart. |
