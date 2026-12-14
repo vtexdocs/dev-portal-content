@@ -3,7 +3,7 @@ title: "Orders: Subscription notifications via Feed and Hook"
 slug: "2026-12-18-orders-subscription-notifications-via-feed-and-hook"
 hidden: false
 type: "added"
-excerpt: "Feed v3 and Hook now notify changes in subscriptions and subscription cycles. Existing integrations require no action."
+excerpt: "Feed v3 and Hook now notify you of changes in subscriptions and subscription cycles. Existing integrations require no action."
 createdAt: "2026-12-18T00:00:00.000Z"
 updatedAt: "2026-12-18T00:00:00.000Z"
 ---
