@@ -4,9 +4,9 @@ slug: "exporting-ads-reports"
 excerpt: "Access and download platform data automatically through API endpoints with JSON or XLSX export options."
 hidden: false
 createdAt: "2026-06-18T00:00:00.000Z"
-updatedAt: "2026-06-18T00:00:00.000Z"
+updatedAt: "2026-12-14T00:00:00.000Z"
 ---
-Report export allows you to access and download platform information automatically, without the need for manual extraction through the interface. All report routes return data in JSON format by default, but can be exported as XLSX files by including the `download=true` parameter in the query.
+Report export allows you to access and download platform information automatically, without the need for manual extraction through the interface. Report routes return data in JSON format by default. Most of them can also be exported as XLSX files by including the `download=true` parameter in the query. The [New to Brand reports](#new-to-brand-reports) return JSON only.
 
 > ℹ️ API Authentication
 > To access the endpoints, users must be authenticated. See the [VTEX Ads API overview](https://developers.vtex.com/docs/api-reference/vtex-ads-api) for more details.
@@ -104,3 +104,34 @@ x-api-key: <API_KEY>
 ```
 
 For the query parameters and response schema, see [Get ads performance report](https://developers.vtex.com/docs/api-reference/vtex-ads-api#get-/ad/results/v2) in the API Reference.
+
+### New to Brand reports
+
+These endpoints return New to Brand (NTB) metrics for the authenticated advertiser: how many buyers, and how much revenue, came from buyers who had not bought the brand in the previous `lookback_months` months. Data is returned in JSON format only. These endpoints do not accept the `download` parameter. To learn what each metric means, see [New to Brand (NTB) metrics in VTEX Ads](https://help.vtex.com/en/docs/tutorials/vtex-ads-new-to-brand-metrics).
+
+> ⚠️ New to Brand metrics are in open beta, and these endpoints may change. They are available only to advertiser accounts with New to Brand metrics enabled. To enable them, contact the VTEX Ads team. No data is available for periods before the enablement date or before products and brands are mapped, as described in [Mapping products and brands in the VTEX Ads catalog](https://help.vtex.com/en/docs/tutorials/map-products-and-brands-in-vtex-ads-catalog).
+
+#### Request
+
+```http
+GET https://api-retail-media.newtail.com.br/report/ntb/advertiser?lookback_months=12 HTTP/1.1
+accept: application/json
+content-type: application/json
+x-app-id: <PUBLISHER_APP_ID>
+x-api-key: <API_KEY>
+```
+
+When using these endpoints, keep in mind that:
+
+- `lookback_months` is required and accepts `3`, `6`, or `12`.
+- Each value refers to the 30-day window ending on the returned `checkpoint_date`, not to a date range of the request. To read an earlier snapshot, send `reference_date`. For a daily series, use `/report/ntb/history` with `start_date` and `end_date`, in an interval of up to 366 days.
+- Campaign, publisher, and ad values count only directly attributed purchases, so they do not add up to the advertiser values.
+- A `null` field means there is no measure. `0` means no buyer was new to the brand.
+
+For the query parameters and response schema of each endpoint, see the API Reference:
+
+- [Get advertiser New to Brand report](https://developers.vtex.com/docs/api-reference/vtex-ads-api#get-/report/ntb/advertiser)
+- [Get campaigns New to Brand report](https://developers.vtex.com/docs/api-reference/vtex-ads-api#get-/report/ntb/campaigns)
+- [Get publishers New to Brand report](https://developers.vtex.com/docs/api-reference/vtex-ads-api#get-/report/ntb/publishers)
+- [Get ads New to Brand report](https://developers.vtex.com/docs/api-reference/vtex-ads-api#get-/report/ntb/ads)
+- [Get New to Brand daily history](https://developers.vtex.com/docs/api-reference/vtex-ads-api#get-/report/ntb/history)
