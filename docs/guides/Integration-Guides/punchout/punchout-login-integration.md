@@ -11,9 +11,9 @@ The Punchout login integration enables external procurement systems to authentic
 
 The flow supports two integration types:
 
-* **[VTEX user flow](#vtex-user-flow):** For procurement users who exist on the VTEX platform. In this flow, the username and password are sent as part of the request body, and VTEX authorizes them.
+* **[VTEX user flow](#start-vtex-user-flow):** For procurement users who exist on the VTEX platform. In this flow, the username and password are sent as part of the request body, and VTEX authorizes them.
 
-* **[Pre-authenticated user flow](#pre-authenticated-user-flow):** For procurement users who don't exist on VTEX. In these cases, VTEX trusts the integrator to authorize these users and receive their username for login.
+* **[Pre-authenticated user flow](#start-pre-authenticated-user-flow):** For procurement users who don't exist on VTEX. In these cases, VTEX trusts the integrator to authorize these users and receive their username for login.
 
 ## How it works
 
@@ -70,7 +70,7 @@ sequenceDiagram
     %% Pre-Authenticated User Flow
     alt Pre-Authenticated Flow (Delegated Login)
         PU->>Proxy: Initiate Delegated Punchout Login (target username, optional returnURL)
-        Proxy->>VTEX: POST /api/authenticator/v1/punchout/authenticated/start {username} + valid auth cookie + returnURL
+        Proxy->>VTEX: POST /api/authenticator/v1/punchout/authenticated/start {username} + API key/token (CanPunchout) + returnURL
         VTEX->>VTEX: Validate API key/token and permissions
         VTEX->>VTEX: Generate one-time token (OTT) with delegated subject claim
         VTEX-->>Proxy: 200 OK with URL (including OTT)
@@ -85,9 +85,11 @@ sequenceDiagram
     end
 ```
 
+>⚠️ Punchout login doesn't sync customer data in Master Data. Learn more in the [Customer data after login](#customer-data-after-login) section.
+
 ## Start VTEX user flow
 
-This flow validates the credentials of an existing VTEX user. It requires the user’s email and password. If the validation is positive, the response provides a URL that can be accessed directly via web browsers, initiating a session in the selected host.
+This flow validates the credentials of an existing VTEX user. It requires the user's email and password. If the validation is positive, the response provides a URL that can be accessed directly via web browsers, initiating a session in the selected host.
 
 >ℹ️ Find more details about this endpoint in `POST` [Start VTEX user punchout flow](https://developers.vtex.com/docs/api-reference/punchout-api#post-/api/authenticator/v1/punchout/start).
 
@@ -112,7 +114,7 @@ curl -X POST "https://store.myvtex.com/api/authenticator/v1/punchout/start?retur
 
 ## Start pre-authenticated user flow
 
-This flow is used when the procurement user doesn’t exist on VTEX. In this case, a password isn't required. An authenticated integration, using a valid API key/API token pair associated with a role that has the `CanPunchout` permission, generates an OTT on behalf of the user.  Other authentication methods (such as `VtexIdClientAutCookie`) don't work for this endpoint.
+This flow is used when the procurement user doesn't exist on VTEX. In this case, a password isn't required. An authenticated integration, using a valid API key/API token pair associated with a role that has the `CanPunchout` permission, generates an OTT on behalf of the user. Other authentication methods (such as `VtexIdClientAutCookie`) don't work for this endpoint.
 
 If the validation is positive, the response provides a URL that can be accessed directly via web browsers, initiating a session created with the username provided in the request body.
 
@@ -149,20 +151,21 @@ For headless operations where no browser is involved, integrators must explicitl
 The finish endpoint:
 
 * **Validates the OTT**  
-    
+
   * Checks if the token exists and hasn't expired.  
   * Ensures the token hasn't been used before.
 
 * **Creates a VTEX session**  
-    
+
   * For VTEX user flow: Creates session based on the validated VTEX user.  
   * For pre-authenticated flow: Creates session using the username from the token's sub claim.  
   * Adds `authMethod: "Punchout"` to the session token for tracking login source.
 
 * **Sets authentication cookies**  
-    
+
   * Returns VTEX session cookies in response headers.  
   * These cookies are required for subsequent authenticated requests.
+
 
 >ℹ️ Find more details about this endpoint in `GET` [Finish punchout login flow](https://developers.vtex.com/docs/api-reference/punchout-api#get-/api/authenticator/v1/punchout/finish).
 
@@ -172,6 +175,15 @@ The finish endpoint:
 curl -X GET "https://store.myvtex.com/api/authenticator/v1/punchout/finish?ott={one_time_token}" \
   -H "Content-Type: application/json" \
 ```
+
+## Customer data after login
+
+Punchout login creates a VTEX ID session. In the pre-authenticated flow, it also creates the user in VTEX ID if the user doesn't exist yet. However, Punchout login doesn't create or update the following data:
+
+* The customer profile (`CL` data entity) and addresses (`AD` data entity) in [Master Data](https://developers.vtex.com/docs/guides/master-data).
+* The `shopper` entity in B2B stores.
+
+As a result, first-time users reach checkout without profile and address data. Your integration must sync this data separately. In B2B stores, sync it to the `shopper` entity. For more information, see [B2B Buyer Portal Master Data architecture](https://developers.vtex.com/docs/guides/b2b-buyer-portal-master-data-architecture).
 
 ## Security mechanisms
 

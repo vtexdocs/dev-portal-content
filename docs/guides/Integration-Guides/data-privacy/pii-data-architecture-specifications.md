@@ -135,8 +135,8 @@ Masked profile:
     "meta": {
         "version": "abc",
         "author": "e40e0b6d-0605-4fa6-8176-1d69fbaf0818",
-        "creationDate": "13/12/2021T00:00:00Z",
-        "lastUpdate": "13/12/2021T00:00:00Z"
+        "creationDate": "2021-12-13T00:00:00Z",
+        "lastUpdate": "2021-12-13T00:00:00Z"
     },
     "document": {
         "firstName": "J***",
@@ -165,8 +165,8 @@ Unmasked profile:
     "meta": {
         "version": "abc",
         "author": "e40e0b6d-0605-4fa6-8176-1d69fbaf0818",
-        "creationDate": "13/12/2021T00:00:00Z",
-        "lastUpdate": "13/12/2021T00:00:00Z"
+        "creationDate": "2021-12-13T00:00:00Z",
+        "lastUpdate": "2021-12-13T00:00:00Z"
     }
 }
 ```
