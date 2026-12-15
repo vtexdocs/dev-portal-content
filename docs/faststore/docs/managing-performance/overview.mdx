@@ -1,16 +1,17 @@
 ---
 title: "Managing performance"
+updatedAt: "2026-12-10T20:37:36.537Z"
 ---
 
 In the ecommerce business, the performance of your website directly impacts the shoppers' experience. It may affect **sales conversion rate**, **user session time**, and other relevant metrics. Every millisecond counts and influences not only the shopper's decision-making process but also your store's website **rank in search engine results**. Therefore, it is crucial to ensure that your website is as fast and performant as possible, achieving **high scores in [Lighthouse](https://developer.chrome.com/docs/lighthouse/overview) audits**.
 
 ## Performance slowdowns
 
-As the complexity of your project increases, many factors may slow down your website's performance. For this reason, maintaining optimal website performance is a **continuous effort**, which requires some commitments. 
+As the complexity of your project increases, many factors may slow down your website's performance. For this reason, maintaining optimal website performance is a **continuous effort**, which requires some commitments.
 
 Some points of attention are:
 
-- **Third-party scripts:** Third-party scripts are one of the leading causes of performance slowdowns. These scripts fire additional network requests to multiple servers and are likely to block DOM construction, keeping the main thread busy and delaying how quickly pages can render. 
+- **Third-party scripts:** Third-party scripts are one of the leading causes of performance slowdowns. These scripts fire additional network requests to multiple servers and are likely to block DOM construction, keeping the main thread busy and delaying how quickly pages can render.
 
 - **Page weight:** Page weight comprises the total size of a web page, including all the resources needed for a page to load (i.e., images, stylesheets, and other static files). The heavier the files and data your website sends to the client, the longer the browser takes to render your page. Hence, reducing page weight is a great opportunity for improving your website performance.
   
@@ -32,3 +33,41 @@ There are several tools available for identifying performance issues and helping
 - [SpeedCurve](https://speedcurve.com/): Live dashboards that monitor web applications' experience across different browsers and platforms and provide visibility over performance.
 - [PartyTown](https://partytown.builder.io/): A lazy-loaded library to help relocate resource-intensive scripts into a [web worker](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API), keeping them off the [main thread](https://developer.mozilla.org/en-US/docs/Glossary/Main_thread).
 - [Google DevTools](https://developer.chrome.com/docs/devtools/): A set of web developer tools built directly into the Google Chrome browser.
+
+## Performance criteria
+
+Performance is a critical priority for FastStore and remains an ongoing focus in its development process. While the team has set certain criteria, it is still in the process of fully achieving them. The team works toward establishing clear acceptance criteria, with ongoing collaboration from clients, to meet the minimum standards for reliability and performance. This is a continuous effort, including on the team's side, since mobile performance is still an area that lacks improvement.
+
+When introducing a new feature to the application, the following criteria should be considered:
+
+| Criterion | Motivation |
+| --- | --- |
+| Core Web Vitals are all green | Green Core Web Vitals are important for the SEO of the store. |
+| Average Lighthouse score of 95±5 | Starters always aim for great performance, because it leads to a better conversion rate. |
+| No messages requiring attention in the DevTools console, local server logs, and build logs | Warnings often signal potential issues that, if unresolved, could lead to performance problems, security risks, or unexpected behavior. Eliminating them helps reduce risks in production and enhances the developer experience. |
+| Tests must pass in local and production environments | It increases the reliability of the base Storefront. |
+
+These are goals the FastStore team is still working to fully achieve, not a guarantee of the current state of every feature.
+
+### Targets for key pages
+
+For the homepage, PLP (Product Listing Page), and PDP (Product Details Page), measured with [PageSpeed Insights](https://pagespeed.web.dev), the store should aim to achieve:
+
+- Green Core Web Vitals.
+- Lighthouse Performance score of 95±5.
+- Lighthouse Accessibility score of 100.
+- Lighthouse Best Practices score of 100.
+- Lighthouse SEO score of 100.
+
+> ⚠️ **Lacuna de conteúdo:** captura de tela do PageSpeed Insights ilustrando essas metas para uma página de referência. Fonte esperada: o arquivo de imagem anexado ao documento de origem do time FastStore. Indisponível porque: a issue de origem informa que a imagem não está anexada à issue e o harness não teve acesso a ela.
+
+## Verifying performance with Lighthouse
+
+After introducing a new feature, run a Lighthouse audit to make sure the scores have not dropped. You can test the feature in the starter store. To do so:
+
+1. Open the page where the new feature was implemented.
+2. Open the Chrome DevTools.
+3. Click the **Lighthouse** tab.
+4. Click **Analyze page load** to generate the report.
+
+Compare the scores before and after the change, review the improvement suggestions, and fix what is necessary.
