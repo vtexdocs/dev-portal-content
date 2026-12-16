@@ -2,8 +2,8 @@
 title: "Managing credit with the Billing API"
 slug: "managing-credit-with-the-billing-api"
 hidden: false
-createdAt: "2026-12-14T00:00:00.000Z"
-updatedAt: "2026-12-14T00:00:00.000Z"
+createdAt: "2026-12-16T16:46:00.000Z"
+updatedAt: "2026-12-16T16:46:00.000Z"
 excerpt: "Learn how to build the credit transfer and add-on monitoring flows with the Billing API."
 ---
 
@@ -29,11 +29,11 @@ Make sure you meet the following requirements:
   Grant both resources when the same user or API key needs to view and transfer credit.
 - **Authentication:** Use an [API key](https://developers.vtex.com/docs/guides/api-authentication-using-api-keys) in the `X-VTEX-API-AppKey` and `X-VTEX-API-AppToken` headers. Each API key accesses a single company, so create one per company to check the balance of several. Never use API keys in client-side code.
 - **Key concepts:** Be familiar with the following concepts:
-    - **Amounts:** Fields ending in `UsdCents` are integers in USD cents. For example, `49950` means 499.50 USD.
-    - **Companies and accounts:** Credit belongs to the company, not to the account. A company groups one or more VTEX accounts, so a transfer always happens between companies. To learn more, see [Billing structure](https://help.vtex.com/en/docs/tutorials/credit-wallet#billing-structure).
-    - **Economic group:** Transfers only work between companies of the same economic group. A company that doesn't belong to a group can still check its balance and monitor the add-on.
-    - **Credit validity:** A company whose credit validity has expired can neither send nor receive credit. Received credit follows the validity date of the destination company.
-    - **Terminated companies:** A terminated company can't receive credit, but it can still send its remaining balance.
+  - **Amounts:** Fields ending in `UsdCents` are integers in USD cents. For example, `49950` means 499.50 USD.
+  - **Companies and accounts:** Credit belongs to the company, not to the account. A company groups one or more VTEX accounts, so a transfer always happens between companies. To learn more, see [Billing structure](https://help.vtex.com/en/docs/tutorials/credit-wallet#billing-structure).
+  - **Economic group:** Transfers only work between companies of the same economic group. A company that doesn't belong to a group can still check its balance and monitor the add-on.
+  - **Credit validity:** A company whose credit validity has expired can neither send nor receive credit. Received credit follows the validity date of the destination company.
+  - **Terminated companies:** A terminated company can't receive credit, but it can still send its remaining balance.
 
 ## Instructions
 
@@ -56,7 +56,7 @@ Use this flow to move credit between companies at the end of a period, for examp
     > ❗ Transfers can't be undone through the API. Confirm the amount and the destination before you send the request.
 
 5. **Retry safely.** If a request times out or the connection drops, send the identical request again with the same `IdempotencyKey`. The API returns the original transfer and moves no credit a second time. Don't generate a new key to retry, since that could move the credit twice. Reusing a key with a different amount or destination returns a `409` error.
-6. **Confirm the result.** Call **Get credit balance** and **List monthly credit movements** for the current month, for both companies if you display both.
+6. **Confirm the result.** Call [Get credit balance](https://developers.vtex.com/docs/api-reference/billing-api#get-/api/billing/credits/current) and [List monthly credit movements](https://developers.vtex.com/docs/api-reference/billing-api#get-/api/billing/credits/statements/-year-/-month-) for the current month, for both companies if you display both.
 
 ### Monitoring the Master Data add-on
 
