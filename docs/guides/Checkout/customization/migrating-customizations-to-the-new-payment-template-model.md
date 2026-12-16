@@ -11,7 +11,7 @@ Checkout payment method templates are moving to a new model, in which the conten
 
 This guide describes how to identify the affected customizations and migrate them. The examples use Pix (`instantPayment`).
 
-> ⚠️ The new model will be enabled on [DATE]. To keep your customizations working, follow the steps in this guide by this date. For more information, see the [Checkout: Change in payment templates may impact CSS and JavaScript customizations](https://developers.vtex.com/updates/release-notes/2026-12-22-checkout-change-in-payment-templates-may-impact-css-and-javascript-customizations) release note.
+> ⚠️ The new model will be activated on [DATE]. To keep your customizations working, follow the steps in this guide by this date. For more information, see the [Checkout: Change in payment templates may impact CSS and JavaScript customizations](https://developers.vtex.com/updates/release-notes/2026-12-22-checkout-change-in-payment-templates-may-impact-css-and-javascript-customizations) release note.
 
 ## How the new model works
 
@@ -22,16 +22,16 @@ In the new model, each payment method has the following structure in the Checkou
 
 In both selectors, `{groupName}` is the name of the payment group without the `PaymentGroup` suffix. For example, for Pix, the item ID is `#payment-group-instantPaymentPaymentGroup`, and the iframe ID is `#dynamic-payment-iframe-instantPayment`.
 
-Because the content is rendered inside an isolated iframe, the CSS and JavaScript of the store's Checkout page can't read, style, or change the elements inside it. The following table summarizes the impact on each type of customization:
+Because the content is rendered inside an isolated iframe, the CSS and JavaScript of the store Checkout page can't read, style, or change the elements inside it. The following table summarizes the impact on each type of customization:
 
-| Customization | Result in the new model |
-| --- | --- |
-| Rules that target the payment method item, such as reordering with `order`, adding text with `content`, or replacing the icon with `background-image` | Keep working with no changes. |
-| Rules that target the content container as a whole, such as hiding it with `display: none` | Must be updated to target the iframe. |
-| Rules that target elements inside the content, such as titles, texts, colors, and backgrounds | Stop working and have no equivalent, except for the font family and the border radius in some cases. |
-| JavaScript that inserts elements into the content | Must be updated to insert elements next to the iframe. |
-| JavaScript that reads, fills in, or validates fields and buttons of the payment method | Stops working and has no equivalent. |
-| JavaScript that replaces or rewrites the static template of the payment method, such as the content of the `{groupName}PaymentGroup-template` script | Stops working and has no equivalent. |
+| Customization                                                                                                                                         | Result in the new model                                                                              |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Rules that target the payment method item, such as reordering with `order`, adding text with `content`, or replacing the icon with `background-image` | Keep working with no changes.                                                                        |
+| Rules that target the content container as a whole, such as hiding it with `display: none`                                                            | Must be updated to target the iframe.                                                                |
+| Rules that target elements inside the content, such as titles, texts, colors, and backgrounds                                                         | Stop working and have no equivalent, except for the font family and the border radius in some cases. |
+| JavaScript that inserts elements into the content                                                                                                     | Must be updated to insert elements next to the iframe.                                               |
+| JavaScript that reads, populates, or validates fields and buttons of the payment method                                                               | Stops working and has no equivalent.                                                                 |
+| JavaScript that replaces or rewrites the static template of the payment method, such as the content of the `{groupName}PaymentGroup-template` script  | Stops working and has no equivalent.                                                                 |
 
 If your customizations only use selectors based on the payment method item ID (`#payment-group-{groupName}PaymentGroup`), no action is required.
 
@@ -67,7 +67,7 @@ In your customization files, search for:
 - The classes of the previous content container and its inner elements. For Pix, these are `box-payment-pix`, `box-payment-group2`, and classes starting with `payment-pix-`.
 - Generic rules that don't include the payment method class, such as `.box-payment-option` or `.box-payment-group2` alone. These rules stop applying to the payment method content in the new model.
 
-> ℹ️ If you don't know the classes used by a payment method, open Checkout, select the payment method, and inspect its content with your browser's developer tools.
+> ℹ️ If you don't know the classes used by a payment method, open Checkout, select the payment method, and inspect its content with your browser developer tools.
 
 ### Step 2 - Classify each rule
 
@@ -131,7 +131,7 @@ The following rule stops working in the new model and has no equivalent, because
 
 ### Step 6 - Test your changes
 
-In a test account with the new payment template model enabled, compare the Checkout appearance before and after the change, checking:
+In a test account with the new payment template model activated, compare the Checkout appearance before and after the change, checking:
 
 - The payment method icon, order, and item texts.
 - Whether the content is visible or hidden as expected.
@@ -160,7 +160,7 @@ Classify each reference you found:
 - **Payment method item selector** (`#payment-group-{groupName}PaymentGroup`): Doesn't change.
 - **Content selector** (previous container and its children): Must be updated. For CSS selectors applied by JavaScript, follow the instructions in [Migrating CSS customizations](#migrating-css-customizations).
 - **Code that inserts elements into the content**: Must be updated and tested. See Steps 3 to 5.
-- **Code that reads, fills in, or validates fields and buttons of the payment method**: Stops working and has no equivalent.
+- **Code that reads, populates, or validates fields and buttons of the payment method**: Stops working and has no equivalent.
 - **Code that replaces or rewrites the static template of the payment method**, for example, by changing the content of the `{groupName}PaymentGroup-template` script of type `text/html`: Stops working and has no equivalent, because the payment method content is no longer built from this template.
 
 ### Step 3 - Change the insertion point
@@ -186,11 +186,11 @@ The iframe is placed inside the `div.payment-method` block, which Checkout shows
 
 ### Step 6 - Support both models until the migration
 
-To publish your customization before the migration, with no period in which your content disappears, make your code look for both the new and the previous selectors. After the previous template is removed, the code for the previous selector no longer runs and can be deleted. Don't make your customization depend on it.
+To publish your customization before the migration, with no period in which your content disappears, make your code look for both the new and the previous selectors. After the previous template is removed, the code for the previous selector no longer runs and can be deleted. Don't make your customization depend on the previous selector.
 
 ### Step 7 - Test your changes
 
-In a test account with the new payment template model enabled, check:
+In a test account with the new payment template model activated, check:
 
 - The payment method icon, order, and item texts.
 - The inserted content and its position.
