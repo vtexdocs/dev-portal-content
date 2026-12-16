@@ -206,6 +206,8 @@ Then, to approve SKUs to make them available on your marketplace:
 
 > ℹ️ You can set up automatic approval for trusted sellers to streamline cataloging. This can only be done through Rest API. For more information, see [Save seller's approval settings](https://developers.vtex.com/docs/api-reference/marketplace-apis-suggestions#put-/suggestions/configuration/seller/-sellerId-).
 
+> ℹ️ After an SKU is approved, price and inventory updates are synchronized automatically via indexing. If the seller later updates catalog content (such as product name, description, or specifications), the marketplace cannot re-approve the SKU via `Match Received SKUs` and must review the changes via API and update its catalog directly. See [Handling catalog updates after an offer is matched](https://developers.vtex.com/docs/guides/marketplace-overview#handling-catalog-updates-after-an-offer-is-matched).
+
 ### Check product availability
 
 After approval, check that products display correctly on your marketplace:
