@@ -30,7 +30,7 @@ Lighthouse audits are grouped into five categories:
 
 You can conduct a Lighthouse audit in different ways: using [PageSpeed Insights](https://pagespeed.web.dev/), [Chrome DevTools](https://developer.chrome.com/docs/lighthouse/overview/#devtools), the [command line](https://developer.chrome.com/docs/lighthouse/overview/#cli), or a [Chrome extension](https://developer.chrome.com/docs/lighthouse/overview/#extension).
 
->⚠ Although Lighthouse is a powerful tool for inspecting web page quality, it operates only at the URL level. To ensure comprehensive coverage of the web page quality, we strongly recommend testing at least the homepage, a Product Details Page (PDP), and a Collection page of your store.
+> ⚠️ Although Lighthouse is a powerful tool for inspecting web page quality, it operates only at the URL level. To ensure comprehensive coverage of the web page quality, we strongly recommend testing at least the homepage, a Product Details Page (PDP), and a Collection page of your store.
 
 ### FastStore WebOps - Lighthouse scores
 
