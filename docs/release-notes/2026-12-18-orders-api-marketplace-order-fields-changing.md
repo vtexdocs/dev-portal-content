@@ -4,7 +4,7 @@ slug: "2026-12-18-orders-api-marketplace-order-fields-changing"
 hidden: false
 type: "info"
 createdAt: "2026-12-18T14:00:00.000Z"
-excerpt: "Some fields with seller-specific information will gradually stop being returned in marketplace orders. Review your integrations that read these fields."
+excerpt: "On February 15, some fields with seller-specific information will stop being returned in marketplace orders. Review your integrations that read these fields before the due date."
 ---
 
 On February 15, marketplace orders will stop returning seller-specific information in some fields, and the content of others will change. If your integration reads marketplace orders through the [Orders API](https://developers.vtex.com/docs/api-reference/orders-api), review it to make sure it doesn't depend on these fields.
