@@ -1,9 +1,10 @@
 ---
 title: "Billing API: New endpoints to manage credit and monitor add-on costs"
-slug: "2026-12-14-billing-api-credit-wallet-endpoints"
+slug: "2026-12-16-billing-api-new-endpoints-manage-credit-and-monitor-add-on-costs"
 hidden: false
 type: "added"
-createdAt: "2026-12-14T16:00:00.000Z"
+createdAt: "2026-12-16T16:46:00.000Z"
+updatedAt: "2026-12-16T16:46:00.000Z"
 excerpt: "Check your credit balance, transfer credit between companies of the same economic group, and monitor the Master Data add-on cost and coverage through the new Billing API."
 ---
 
@@ -29,7 +30,7 @@ The Billing API includes the following endpoints, organized into two sections in
 
 ## Why did we make this change?
 
-The Billing API lets you automate credit management and gives you visibility into the cost of the Master Data add-on, without relying on manual tasks in the Admin.
+The Billing API lets you automate credit management and gives you visibility into the cost of the Master Data add-on, without relying on manual tasks in the VTEX Admin.
 
 ## What needs to be done?
 
@@ -37,7 +38,11 @@ No action is required. Existing integrations aren't affected.
 
 Before using the new endpoints, keep in mind that:
 
-- The endpoints require the **View Credits** and **Transfer Credits** [License Manager resources](https://help.vtex.com/en/docs/tutorials/license-manager-resources), in the **Billing** product and **Credit** category. The resources are independent, so grant both if a user or API key needs to view and transfer credit.
+- The endpoints require the following [License Manager resources](https://help.vtex.com/en/docs/tutorials/license-manager-resources), in the **Billing** product and **Credit** category:
+  - **View Credits:** Covers the balance, overview, statement, and add-on endpoints.
+  - **Transfer Credits:** Covers the destinations and transfer endpoints.
+
+  The resources are independent, so grant both if a user or API key needs to view and transfer credit.
 - Each API key accesses a single company. To check the balance of several companies, create one API key per company.
 
 To learn how to use the new endpoints, see [Managing credit with the Billing API](https://developers.vtex.com/docs/guides/managing-credit-with-the-billing-api).
