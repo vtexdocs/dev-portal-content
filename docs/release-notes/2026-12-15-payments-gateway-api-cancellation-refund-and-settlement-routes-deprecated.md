@@ -11,7 +11,7 @@ The cancellation, refund, and settlement routes of the [Payments Gateway API](ht
 
 ## What has changed?
 
-Post-purchase operations are being centralized in the Order Management System (OMS). As part of this change, integrations no longer cancel, refund, or settle payments by acting on the transaction and on amounts in the Payments Gateway. Instead, they act on the order through the Orders API, and the payment operation follows as a result of the action on the order.
+Post-purchase operations are being centralized in the Order Management System (OMS). As part of this change, integrations no longer cancel, refund, or settle payments by acting on the transaction and on amounts in the Payments Gateway. Instead, they act on the order through the Orders API, and the payment operation follows as a result of the action taken on the order.
 
 The following endpoints are deprecated and were removed from the [Payments Gateway API](https://developers.vtex.com/docs/api-reference/payments-gateway-api) reference:
 
@@ -47,11 +47,11 @@ If your integration, payment connector, or VTEX IO app calls any of the routes m
 | Refund | `refunding-request` | [Order invoice notification](https://developers.vtex.com/docs/api-reference/orders-api#post-/api/oms/pvt/orders/-orderId-/invoice) (`POST /api/oms/pvt/orders/{orderId}/invoice`), sending an input invoice for the returned items |
 | Settlement | `settlement-request` | [Order invoice notification](https://developers.vtex.com/docs/api-reference/orders-api#post-/api/oms/pvt/orders/-orderId-/invoice) (`POST /api/oms/pvt/orders/{orderId}/invoice`), sending an output invoice for the order |
 
-This migration isn't limited to replacing endpoints. Since operations are now based on order events instead of payment amounts, review the logic of your integration considering the following behaviors:
+This migration isn't limited to replacing endpoints. Since operations are now based on order events instead of payment amounts, review your integration's logic considering the following behaviors:
 
 - Order cancellation applies to the whole order and doesn't accept an amount. Orders that are already invoiced can't be canceled this way.
 - Partial refunds are no longer sent as an amount. Send an input invoice (return invoice) with the returned items instead.
-- Settlement is no longer a direct call. It happens as a result of the output invoice of the order.
+- Settlement is no longer a direct call. It happens as a result of the order's output invoice.
 
 Integrations that already cancel, refund, and invoice orders through the Orders API aren't affected and don't need any action.
 
