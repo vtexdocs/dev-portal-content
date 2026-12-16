@@ -2,7 +2,7 @@
 title: "Orders API: Changes to seller-specific fields in marketplace order responses"
 slug: "2026-12-18-orders-api-marketplace-order-fields-changing"
 hidden: false
-type: "info"
+type: "removed"
 createdAt: "2026-12-18T14:00:00.000Z"
 excerpt: "On February 15, 2027, some fields with seller-specific information will stop being returned in marketplace orders. Review your integrations that read these fields before the due date."
 ---
