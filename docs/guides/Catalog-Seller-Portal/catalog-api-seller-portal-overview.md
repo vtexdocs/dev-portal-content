@@ -8,6 +8,8 @@ updatedAt: "2022-11-10T17:09:42.326Z"
 
 The Catalog API for Seller Portal allows you to create, edit, and view products, including their variations, brands, and categories.
 
+> ℹ️ Updates to products, descriptions, or attributes made in Seller Portal are automatically sent to the marketplace through catalog indexing. However, if the SKU has already been matched and approved in the marketplace, catalog content changes are not applied automatically—the marketplace must inspect the updated suggestion via API and update its own catalog. For details, see [Handling catalog updates after an offer is matched](https://developers.vtex.com/docs/guides/marketplace-overview#handling-catalog-updates-after-an-offer-is-matched).
+
 > This API is part of the [Seller Portal Catalog](https://help.vtex.com/en/tutorial/how-the-seller-portal-catalog-works--7pMB6YOt6YQDQQbzFB4Pxp), which is currently in beta and may be discontinued by VTEX at any time. VTEX will not be responsible for any instabilities caused by its use or interruptions. If you have any questions, please contact [our Support Center.](https://help.vtex.com/support)
 
 ## Index
