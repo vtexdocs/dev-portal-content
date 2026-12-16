@@ -104,7 +104,7 @@ After receiving the VTEX notification of new product or SKU added `(HasStockKeep
 4. Collect information about the SKU (weight, dimensions, etc).
 5. Use the Orderform simulation to get price and inventory level, if needed.
 6. Make the necessary data transformations.
-7. Perform category mapping routines through VTEX Mapper. In case the mapping does not exist, log an error, and direct the message to the contingency queue, while logging and alerting the user about the error.
+7. Perform category and attribute mapping routines through VTEX Mapper. In case the mapping does not exist, log an error, and direct the message to the contingency queue, while logging and alerting the user about the error.
 8. Make the necessary data transformations.
 9. Send data to the marketplace. In case there’s a communication error, direct the message to the contingency queue.
 10. If the call returns a success, they should create a correspondence table between the VTEX SkuId and Marketplace SkuId, to guarantee SKU [update](https://developers.vtex.com/vtex-rest-api/docs/external-marketplace-integration-product-updates) operations.

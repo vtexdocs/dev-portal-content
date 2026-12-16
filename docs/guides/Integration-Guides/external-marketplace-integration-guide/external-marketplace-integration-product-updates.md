@@ -98,7 +98,7 @@ After receiving the VTEX Catalog notification of product or SKU updates, connect
 4. Use [Get product details](https://developers.vtex.com/docs/api-reference/catalog-api#get-/api/catalog_system/pvt/products/productget/-productId-) API.
 5. Use [Get details of an SKU](https://developers.vtex.com/docs/api-reference/catalog-api#get-/api/catalog_system/pvt/sku/stockkeepingunitbyid/-skuId-)API.  
 6. Use [Fulfillment Simulation](https://developers.vtex.com/docs/api-reference/marketplace-protocol#post-/-fulfillmentEndpoint-/pvt/orderForms/simulation) (without postalCode) to check if price and inventory are configured in the selected sales channel.
-7. Perform category mapping routines through VTEX Mapper. In case the mapping does not exist, log an error, and direct the message to the contingency queue, while logging and alerting the user about the error.
+7. Perform category and attribute mapping routines through VTEX Mapper. In case the mapping does not exist, log an error, and direct the message to the contingency queue, while logging and alerting the user about the error.
 8. Make the necessary data transformations and [Log](https://developers.vtex.com/docs/guides/external-marketplace-integration-logs#log-messages) errors if needed.
 9. Send data to the marketplace.
 10. Register operation’s logs. Check out [Content of the messages](https://developers.vtex.com/docs/guides/external-marketplace-integration-logs#content-of-the-messages) for this step.  
