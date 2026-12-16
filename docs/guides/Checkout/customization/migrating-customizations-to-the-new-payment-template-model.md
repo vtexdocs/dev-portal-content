@@ -11,7 +11,7 @@ Checkout payment method templates are moving to a new model, in which the conten
 
 This guide describes how to identify the affected customizations and migrate them. The examples use Pix (`instantPayment`).
 
-> ⚠️ The new model will be activated on [DATE]. To keep your customizations working, follow the steps in this guide by this date. For more information, see the [Checkout: Change in payment templates may impact CSS and JavaScript customizations](https://developers.vtex.com/updates/release-notes/2026-12-22-checkout-change-in-payment-templates-may-impact-css-and-javascript-customizations) release note.
+> ⚠️ The new model will be activated on February 15, 2027. To keep your customizations working, follow the steps in this guide by this date. For more information, see the [Checkout: Change in payment templates may impact CSS and JavaScript customizations](https://developers.vtex.com/updates/release-notes/2026-12-22-checkout-change-in-payment-templates-may-impact-css-and-javascript-customizations) release note.
 
 ## How the new model works
 
@@ -41,7 +41,7 @@ Before changing your customizations, map which payment methods are affected, whe
 
 ### Identify the payment methods you customize
 
-List the payment methods that your store customizes and update the customizations of each of them by [DATE].
+List the payment methods that your store customizes and update the customizations of each of them by February 15, 2027.
 
 ### Find your customization files
 
