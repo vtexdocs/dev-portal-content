@@ -25,7 +25,7 @@ Make sure you meet the following requirements:
 | -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Authentication credentials | All GiftCard API requests require an `X-VTEX-API-AppKey` and an `X-VTEX-API-AppToken` header. For more information, see [Authentication](https://developers.vtex.com/docs/guides/api-authentication-using-application-keys).                                                   |
 | Permissions                | The application key must be associated with a role that includes the **Gift card full access** [License Manager resource](https://help.vtex.com/en/tutorial/license-manager-resources--3q6ztrC8YynQf6rdc6euk3). Without it, requests return a `403` status code.               |
-| Customer profile ID        | Every gift card is issued to a customer. To create one, you need the customer's `profileId`. You can use the customer's registered email or the `userId` value stored in [Master Data](https://help.vtex.com/en/tutorial/master-data--4otjBnR27u4WUIciQsmkAw). |
+| Customer profile ID        | Every gift card is issued to a customer. To create one, you need the customer's `profileId`. Use the customer's `userId` value stored in [Master Data](https://help.vtex.com/en/tutorial/master-data--4otjBnR27u4WUIciQsmkAw), in lowercase. |
 | API client                 | You can use any HTTP client, such as cURL or Postman, to send the requests in this guide.                                                                                                                                                                                                      |
 
 > ℹ️ The examples in this guide use the account name `cosmetics2` in response payloads. Replace `accountName` and `environment` in request URLs with your own store values.
@@ -45,9 +45,9 @@ The request body accepts the following fields:
 | `relationName`        | Yes      | Identifies the relationship between the customer and the store. This value must be different for each gift card.                                                                                                                                                                      |
 | `expiringDate`        | Yes      | Sets the gift card expiration date in [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format (`YYYY-MM-DDThh:mm:ss.fff`).                                                                                                                                       |
 | `caption`             | Yes      | Describes the gift card and identifies the loyalty program associated with it.                                                                                                                                                                                                                        |
-| `profileId`           | Yes      | Identifies the customer, as registered in Master Data.                                                                                                                                                                                                                                                |
+| `profileId`           | Yes      | Identifies the customer. Use the customer's `userId` from the Master Data `CL` data entity, in lowercase. A gift card created with the customer's email in `profileId` is not shown to the customer at checkout and can only be used by entering its redemption code. |
 | `currencyCode`        | No       | Sets the gift card currency in [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html) format. If you omit this field, the gift card behaves as it would in a single-currency store.                                                                                             |
-| `restrictedToOwner`   | No       | Defines whether the gift card can be used only by the customer identified in `profileId` (`true`) or not (`false`).                                                                                                                                             |
+| `restrictedToOwner`   | No       | Defines whether the gift card can be used only by the customer identified in `profileId` (`true`) or not (`false`). When `true`, using the gift card also requires the customer's document (CPF or CNPJ) to match the card owner's. |
 | `multipleCredits`     | No       | Defines whether the gift card balance can be changed (`true`) or not (`false`). Set this field to `true` to allow the credit and debit transactions described in [Creating VTEX gift card transactions](#creating-vtex-gift-card-transactions). |
 | `multipleRedemptions` | No       | Defines whether the gift card can be used in multiple purchases until its balance is completely used (`true`) or not (`false`).                                                                                                                                 |
 
@@ -216,6 +216,8 @@ To remove balance from a gift card, you must also use the [Create GiftCard Trans
 `https://{accountName}.{environment}.com.br/api/giftcards/92de2449-0e02-4ca9-a4aa-a09cc9d8f7ff_74/transactions`
 
 To remove 120 USD from the balance, send `Debit` in the `operation` field and `120` in the `value` field.
+
+> ⚠️ A `Debit` with a `value` above the current balance is rejected in full and no amount is debited. The request returns the status code `400` indicating that the balance is insufficient for this transaction. Cap the `value` to the current balance before sending the request.
 
 Request body
 

@@ -1,9 +1,10 @@
 ---
 title: 'Import customer data'
 slug: 'import-customer-data'
+excerpt: 'Learn how to import customer profiles and addresses from external systems into VTEX using the Master Data v1 API and the CL and AD data entities.'
 hidden: false
 createdAt: '2022-05-16T23:39:31.746Z'
-updatedAt: '2022-06-01T21:27:30.468Z'
+updatedAt: '2026-12-08T18:30:00.000Z'
 ---
 
 When implementing an ecommerce project, it may be necessary to import customer data from other systems, such as Customer Relationship Management (CRM) applications.
@@ -39,7 +40,7 @@ Depending on your project’s architecture, it may also be important to:
 
 To register a new customer profile, use the [Create new document](https://developers.vtex.com/docs/api-reference/masterdata-api#post-/api/dataentities/-acronym-/documents) for the `CL` data entity.
 
->❗ When creating a new document, you will receive an `Id` in the response. This identifies the customer in Master Data and will be used later to register addresses associated with that customer. Make sure you save this ID and associate it with the customer’s ID in your source database.
+>❗ When creating a new document, the response returns the customer ID in two forms: `Id`, with the `CL-` prefix, and `DocumentId`, without it. Save the `DocumentId` value, which is also the last segment of `Href`, and associate it with the customer’s ID in your source database. In the following example, it is `b345cbda-e489-11e6-94f4-0ac138d2d42e`. You will use it as `userId` when [registering addresses](#create-new-address).
 
 #### Creating customer profile request example
 
@@ -70,15 +71,24 @@ Response
 ```json
 {
   "Id": "CL-b345cbda-e489-11e6-94f4-0ac138d2d42e",
-  "Href": "http://api.vtex.com/my-store-name/dataentities/CL/documents/b345cbda-e489-11e6-94f4-0ac138d2d42e"
+  "Href": "http://api.vtex.com/my-store-name/dataentities/CL/documents/b345cbda-e489-11e6-94f4-0ac138d2d42e",
+  "DocumentId": "b345cbda-e489-11e6-94f4-0ac138d2d42e"
 }
 ```
 
 ### Create new address
 
-To register a new customer address, use the [Create new document](https://developers.vtex.com/docs/api-reference/masterdata-api#post-/api/dataentities/-acronym-/documents) for the `AD` data entity.
+To register a new customer address, use the [Create new document](https://developers.vtex.com/docs/api-reference/masterdata-api#post-/api/dataentities/-acronym-/documents) endpoint for the `AD` data entity.
 
->⚠️ Note that the `userId` in the request body is the `Id` returned by the API when [creating a customer profile](#create-new-customer-profile). Make sure to send it to associate the address with the corresponding customer.
+When sending address fields, follow these format rules:
+
+- `addressType`: Use `residential`, `commercial`, or `invoice`, written exactly as shown. For **B2B Buyer Portal**, use `commercial` for shipping addresses and `invoice` for billing addresses. The other address types used in the **Checkout** `orderForm` (`pickup`, `search`, `giftRegistry`, and `inStore`) aren't saved to the shopper's profile. Learn more in [Disposable addresses](https://developers.vtex.com/docs/guides/orderform-fields#disposable-addresses).
+- `country`: Three-letter [ISO 3166-1 alpha-3](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-3) country code (for example, `USA` or `BRA`).
+- `postalCode`: Postal code matching the format of the address's country (for example, `00000` for addresses in the USA).
+
+>ℹ️ **Master Data** saves the `AD` document as sent and does not validate its content. Instead, **Checkout** checks the address against the rules of the address's country when loading the shopper's profile for automatic fill-in and again when the order is placed. For automatic fill-in, the profile and address must be complete for that country, including `addressName`, `addressType`, `country`, `state`, `street`, `receiverName`, and `postalCode` or `geoCoordinates` (some countries require additional fields). If the address is incomplete or invalid, **Checkout** does not fill in the imported data automatically (see `isComplete` in [Get client profile by email](https://developers.vtex.com/docs/api-reference/checkout-api#get-/api/checkout/pub/profiles) and [SmartCheckout - Customer information automatic fill-in](https://help.vtex.com/en/docs/tutorials/smartcheckout-customer-information-automatic-fill-in)). The shopper must enter the data again at checkout, and placing an order with an invalid address returns the `ORD006` error in [Checkout error codes](https://developers.vtex.com/docs/guides/checkout-error-codes).
+
+>⚠️ Note that the `userId` in the request body is the customer ID without the `CL-` prefix, obtained when [creating a customer profile](#create-new-customer-profile). Make sure to send it to associate the address with the corresponding customer.
 
 #### Creating new address request example
 
@@ -104,7 +114,7 @@ Request body
   "street": "Baker Street",
   "neighborhood": "Upper east side",
   "number": "21",
-  "userId": "7e03m794-a33a-11e9-84rt6-0adfa64s5a8e"
+  "userId": "b345cbda-e489-11e6-94f4-0ac138d2d42e"
 }
 ```
 
