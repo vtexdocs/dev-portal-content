@@ -3,7 +3,7 @@ title: "VTEX Ads Stories Package Layout and Player"
 slug: "vtex-ads-stories-package-layout-and-player"
 hidden: false
 createdAt: "2026-12-04T00:00:00.000Z"
-updatedAt: "2026-12-04T00:00:00.000Z"
+updatedAt: "2026-12-17T00:00:00.000Z"
 excerpt: "Understand how the VTEX Ads Stories carousel arranges videos and how its player handles products, links, accessibility, controls, and playback errors."
 ---
 
@@ -126,6 +126,8 @@ When there is more than one Story, previous and next buttons above the mini play
 ### Expanded player
 
 When there are three or more Stories, the expanded player shows up to two Story covers on each side of the video. Shoppers can click a cover or use the previous and next buttons to change Stories. When a video ends, the next Story starts playing.
+
+![Example of the expanded player over a dimmed store page. The Story video is centered with a sound button and a Shop now call-to-action button, previous and next buttons beside it, two Story covers on each side, and collapse and close buttons at the top right of the screen.](https://cdn.jsdelivr.net/gh/vtexdocs/dev-portal-content@main/images/story-ads-expanded-player-en.png)
 
 With two Stories on screens wider than 576 px, the video moves off center and the other Story's cover appears beside it. The expanded player hides the previous and next buttons. Shoppers can select the cover to switch Stories.
 
