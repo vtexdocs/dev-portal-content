@@ -2,11 +2,10 @@
 title: "Migrating from FastStore v1 to v4 with CMS"
 excerpt: "Learn how to gradually migrate a FastStore v1 store to v4 adopting the CMS for FastStore storefronts."
 hidden: true
-createdAt: "2026-10-14T00:00:00.000Z"
+createdAt: "2026-12-17T00:00:00.000Z"
 ---
 
-This guide explains how to gradually replace a FastStore v1 store with FastStore v4 in the same account, adopting the [CMS for FastStore storefronts](https://developers.vtex.com/docs/guides/cms-for-faststore-storefronts) on v4. Traffic is split between both versions by percentage until v4 takes over completely. This guide also applies to migrations from v1 to v3, since both versions run on WebOps and follow the same process.
-
+This guide explains how to gradually replace a FastStore v1 store with FastStore v4 in the same account, adopting the [CMS for FastStore storefronts](https://developers.vtex.com/docs/guides/cms-for-faststore-storefronts) on v4. Traffic is split between both versions by percentage until v4 takes over completely.
 > ⚠️ Traffic split is only available between FastStore v1 and v4 in the **same account and the same domain**. You can't split traffic between different accounts or subaccounts, or between two versions that already run on WebOps.
 
 If you need to keep using [Headless CMS (Legacy)](https://developers.vtex.com/docs/guides/faststore/headless-cms-overview) on v4, follow [Migrating from FastStore v1 to v4 keeping Headless CMS (Legacy)](https://developers.vtex.com/docs/guides/faststore/getting-started-faststore-v1-to-v4-with-hcms-legacy) instead.
@@ -97,10 +96,10 @@ Wait for VTEX to activate traffic split and confirm in the ticket.
 
 After VTEX confirms the traffic split, complete the WebOps onboarding:
 
-1. In the VTEX Admin, go to **Storefront > FastStore WebOps** and click `Start Project`.
-2. In **Setup & Create Project**, fill in the project, SEO, Google Tag Manager, and catalog information.
-3. In **CMS Integration**, choose the CMS store that v4 will use.
-4. In **Git provider**, click `Connect with GitHub`, choose the organization that hosts the v4 repository, and install the app.
+1. Go to **Storefront > FastStore WebOps** in the VTEX Admin and click `Start Project`.
+2. Fill in the project, SEO, Google Tag Manager, and catalog information in **Setup & Create Project**.
+3. Choose the CMS store that v4 will use in **CMS Integration**.
+4. Click `Connect with GitHub` in **Git provider**, choose the organization that hosts the v4 repository, and install the app.
 
     > ⚠️ After you define the GitHub organization, you can't change it.
 
@@ -172,12 +171,12 @@ After VTEX ends the traffic split, retire v1:
 
 1. Remove the build URL from Headless CMS (Legacy) so publications no longer trigger v1 builds:
 
-    a. In the VTEX Admin, go to **Storefront > Headless CMS**.
+    a. Go to **Storefront > Headless CMS** in the VTEX Admin.
 
-    b. In the FastStore project, click `Settings` (⚙️).
+    b. Click `Settings` (⚙️) in the FastStore project.
 
-    c. In **Settings**, click the `Build` tab.
-    
+    c. Click the `Build` tab in **Settings**.
+
     d. Remove the value in **Build Webhook URL** and click `Save`.
 
 2. Prevent new commits to the v1 repository by doing one of the following:
@@ -203,4 +202,3 @@ If you find issues in v4 after increasing its traffic, you can return the traffi
 ### Rollback after the split ends
 
 After [step 10](#step-10---ask-vtex-to-end-the-traffic-split), v1 no longer receives traffic, and you may have already retired it in [step 11](#step-11---retire-v1). Don't take any action on your own. Contact VTEX through a ticket before taking any action.
-

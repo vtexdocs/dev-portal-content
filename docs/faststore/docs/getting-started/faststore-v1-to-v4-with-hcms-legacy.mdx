@@ -2,11 +2,10 @@
 title: "Migrating from FastStore v1 to v4 with Headless CMS (Legacy)"
 excerpt: "Learn how to gradually migrate a FastStore v1 store to v4 keeping your Headless CMS (Legacy) content."
 hidden: true
-createdAt: "2026-11-04T00:00:00.000Z"
+createdAt: "2026-12-17T00:00:00.000Z"
 ---
 
-This guide explains how to gradually replace a FastStore v1 store with FastStore v4 in the same account, keeping the [Headless CMS (Legacy)](https://developers.vtex.com/docs/guides/faststore/headless-cms-overview) that already holds your production content. Traffic is split between both versions by percentage until v4 takes over completely. This guide also applies to migrations from v1 to v3, since both versions run on WebOps and follow the same process.
-
+This guide explains how to gradually replace a FastStore v1 store with FastStore v4 in the same account, keeping the [Headless CMS (Legacy)](https://developers.vtex.com/docs/guides/faststore/headless-cms-overview) that already holds your production content. Traffic is split between both versions by percentage until v4 takes over completely.
 > ⚠️ Traffic split is only available between FastStore v1 and v4 in the **same account and the same domain**. You can't split traffic between different accounts or subaccounts, or between two versions that already run on WebOps.
 
 If you want to use the [CMS for FastStore storefronts](https://developers.vtex.com/docs/guides/cms-for-faststore-storefronts) on v4 instead of keeping Headless CMS (Legacy), follow [Migrating from FastStore v1 to v4 with CMS](https://developers.vtex.com/docs/guides/faststore/getting-started-faststore-v1-to-v4-with-cms) instead.
@@ -45,7 +44,7 @@ Create the v4 repository in your GitHub organization and make sure its main bran
 
 While traffic is split, both versions serve visitors using the same Headless CMS (Legacy) project, so the content must render correctly on both. The content you already published stays in the Headless CMS (Legacy), and v4 reads it once WebOps points to that project in [step 5](#step-5---install-the-webops-github-app-and-open-a-ticket). Follow the steps below to confirm the content works on v1 and v4:
 
-1. In the v4 project, run `yarn dev` and open the main pages locally (home, category, product, and search) to confirm the content published in the Headless CMS (Legacy) renders as it does in v1.
+1. Run `yarn dev` in the v4 project and open the main pages locally (home, category, product, and search) to confirm the content published in the Headless CMS (Legacy) renders as it does in v1.
 2. Fix any differences, such as sections or props that no longer exist in v4, before moving on.
 3. If your fixes require changes to the content types or sections in the `cms` folder, test them in a development workspace before touching production:
 
@@ -60,9 +59,19 @@ While traffic is split, both versions serve visitors using the same Headless CMS
 
 During the split, the Headless CMS (Legacy) keeps building only v1 through the current build URL. For more details, see [Integrating your storefront with Headless CMS (legacy)](https://developers.vtex.com/docs/guides/faststore/integration-overview).
 
-Before you start the migration, implement your own mechanism to keep v4 updated with the Headless CMS (Legacy) content. For example, trigger a new build in WebOps every time content is published.
+The v4 project doesn't receive content updates automatically, so you need to trigger a new v4 build every time content is published. Follow these steps to set up an automation that rebuilds v4 whenever content is published:
 
-> ℹ️ You deactivate this mechanism in [step 8](#step-8---switch-the-build-url-to-v4), after the build URL points to v4.
+1. Choose how to detect a publication. For example, receive a notification from your own service or run a scheduled job that checks for new content.
+2. Trigger a new build of the v4 project when a publication is detected. For example, push an empty commit to the main branch, which creates a new WebOps deploy:
+
+    ```bash
+    git commit --allow-empty -m "chore: rebuild v4 with updated CMS content"
+    git push origin main
+    ```
+
+3. Automate this step in your CI or in a script, and test it by publishing a change in the Headless CMS (Legacy) and confirming it appears in v4.
+
+> ℹ️ You deactivate this automation in [step 8](#step-8---switch-the-build-url-to-v4), after the build URL points to v4.
 
 ### Step 4 - Configure the correct domains in `discovery.config.js`
 
@@ -184,12 +193,12 @@ Traffic split works as follows:
 
 The **Build Webhook URL** is the URL the Headless CMS (Legacy) calls whenever an editor publishes content. Until this step, it points to v1, so publications build only v1. With 100% of the traffic on v4, point it to v4, so publications build v4, and deactivate the rebuild automation you created in [step 3](#step-3---rebuild-v4-when-content-is-published).
 
-1. In the VTEX Admin, go to **Storefront > Headless CMS**.
-2. In the FastStore project, click `Settings` (⚙️).
-3. In **Settings**, click the `Build` tab.
-4. In **Build Webhook URL**, replace the current value with the v4 build URL.
+1. Go to **Storefront > Headless CMS** in the VTEX Admin.
+2. Click `Settings` (⚙️) in the FastStore project.
+3. Click the `Build` tab in **Settings**.
+4. Replace the current value in **Build Webhook URL** with the v4 build URL.
 5. Click `Save`.
-6. Deactivate the mechanism you created in [step 3](#step-3---rebuild-v4-when-content-is-published), such as the scheduled job or the script that pushes empty commits to the main branch of the v4 repository.
+6. Deactivate the automation you created in [step 3](#step-3---rebuild-v4-when-content-is-published), such as the scheduled job or the script that pushes empty commits to the main branch of the v4 repository.
 
 > ⚠️ Don't ask VTEX to switch the internal Headless CMS (Legacy) configuration in [step 9](#step-9---switch-the-headless-cms-legacy-configuration) before the build URL points to v4.
 
@@ -205,7 +214,7 @@ Changing the **Build Webhook URL** in [step 8](#step-8---switch-the-build-url-to
 
 2. Publish a small change in the Headless CMS (Legacy) and confirm that it was applied to v4:
 
-    a. In the WebOps dashboard, open the [Deploys](https://developers.vtex.com/docs/guides/faststore/1-onboarding-dashboard#deploys) tab and check that a new deploy for the v4 repository was created and its status is **Success**.
+    a. Open the [Deploys](https://developers.vtex.com/docs/guides/faststore/1-onboarding-dashboard#deploys) tab in the WebOps dashboard and check that a new deploy for the v4 repository was created and its status is **Success**.
     b. Open the page that contains the change on your production domain and confirm the new content appears.
 
 If a publication doesn't generate a v4 build, reply to the same ticket or follow the [Rollback](#rollback) instructions.
@@ -263,4 +272,3 @@ Fix the issues in the v4 repository and validate again using `?ab_test=v2`, as d
 ### Rollback after the split ends
 
 After VTEX ends the traffic split in [step 10](#step-10---ask-vtex-to-end-the-traffic-split), v1 no longer receives traffic and you may have already retired its repository in [step 11](#step-11---retire-v1). Don't take any action on your own. Contact VTEX in the same ticket, or in a new one if it was closed, and describe the issue so VTEX can guide you on the next steps.
-
