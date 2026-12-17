@@ -105,16 +105,6 @@ The content inside the user viewport will be initially loaded for rendering. On 
 
 > ⚠️ If you enable this option, you might notice unexpected behaviors, such as gaps while scrolling. If you experience any side effects on your website pages, please [open a ticket](https://help-tickets.vtex.com/smartlink/sso/login/zendesk) and let us know!
 
-### Partially fetching facets
-
-This option improves the performance of search pages by partially fetching the total number of available facets.
-
-Once this option is enabled, users on the search results page will see a maximum of 10 facets per filter. The remaining facets, if any, will not be automatically fetched by the search query nor displayed to the end user.
-
-Instead, a `Show more` button will be displayed below the rendered facets, allowing users to fetch the remaining ones.
-
-> ℹ️ Remember: A facet is the filer value. For example: `Color` is a filter, and the value `Blue` is a facet of that filter.
-
 ## Manual optimizations
 
 ### Improving scrolling performance
