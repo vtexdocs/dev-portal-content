@@ -3,7 +3,7 @@ title: "Setting up Google Tag Manager"
 slug: "vtex-io-documentation-setting-up-google-tag-manager"
 hidden: false
 createdAt: "2020-06-03T16:02:44.272Z"
-updatedAt: "2026-11-23T18:44:00.000Z"
+updatedAt: "2026-12-17T16:14:00.000Z"
 category: "Storefront development"
 excerpt: "Explore how to track and analyze store data using Google Analytics 4."
 ---
