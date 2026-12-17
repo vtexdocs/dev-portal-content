@@ -3,7 +3,7 @@ title: "VTEX Ads Stories Package Quickstart"
 slug: "vtex-ads-stories-package-quickstart"
 hidden: false
 createdAt: "2026-12-04T00:00:00.000Z"
-updatedAt: "2026-12-04T00:00:00.000Z"
+updatedAt: "2026-12-17T00:00:00.000Z"
 excerpt: "Install the @vtex/ads-stories package to render Story ads with the vtex-ads-story-carousel web component on any HTML5 storefront, through npm or a pinned CDN script."
 ---
 
@@ -113,6 +113,8 @@ When you use the CDN, add this element after the `<script>` tag shown in the pre
 ## Check the result
 
 Open the storefront page with the carousel. While the element requests Stories, it shows a loading skeleton. If the placement returns eligible Stories, the skeleton gives way to the carousel. Select the highlighted card to open its video in the player.
+
+![Story ads carousel with three vertical Story cards. The larger, highlighted card in the center shows a face cream jar, a sound button, and a call-to-action button labeled Check this. A dimmed card with its own button appears on each side, and previous and next arrows sit at the edges of the carousel.](https://cdn.jsdelivr.net/gh/vtexdocs/dev-portal-content@main/images/story-ads-carousel-component-en.png)
 
 If the carousel doesn't appear, check the following.
 
