@@ -11,14 +11,6 @@ Use the Control Plane API to manage [VTEX CMS](https://developers.vtex.com/docs/
 
 This guide covers the main content management flows. For all operations and fields, see the [Control Plane API reference](https://developers.vtex.com/docs/api-reference/control-plane-api).
 
-## How content management works
-
-The CMS content architecture has three main surfaces:
-
-- **Schema Registry:** Stores the JSON Schema that defines the store's Content Types. See [Understanding CMS architecture and schema declarations](https://developers.vtex.com/docs/guides/understanding-cms-architecture-and-schema-declarations).
-- **Control Plane:** Writes and manages content through stores, branches, entries, commits, and merges.
-- **Data Plane:** Serves published content through the [GraphQL API for reading CMS content](https://developers.vtex.com/docs/guides/using-graphql-api-for-querying-cms-content).
-
 The main Control Plane concepts are:
 
 | Concept | Description |
