@@ -4,7 +4,7 @@ slug: "delivery-promise-for-headless-stores"
 hidden: false
 excerpt: "Learn how to implement the delivery promise feature in headless stores."
 createdAt: "2025-05-14T22:18:24.684Z"
-updatedAt: "2026-12-01T00:00:00.000Z"
+updatedAt: "2026-12-10T00:00:00.000Z"
 ---
 
 > ℹ️ This guide uses [Intelligent Search API v1](https://developers.vtex.com/docs/api-reference/intelligent-search-api-v1). If you are migrating from [Intelligent Search API (Legacy)](https://developers.vtex.com/docs/api-reference/intelligent-search-api), see [Migrating to Intelligent Search API v1](https://developers.vtex.com/docs/guides/migrating-to-intelligent-search-api-v1).
@@ -13,7 +13,7 @@ This guide details how to use the [Delivery Promise](https://help.vtex.com/en/do
 
 Only products that can be delivered to the provided address or picked up at pickup points are displayed, following these rules:
 
-* The system displays all available pickup points within the same Checkout pickup radius, which is configurable by the merchant up to a maximum of 50 km (default: 50 km). This applies when the customer selects pickup in the header or a specific pickup point. There’s no limit to the number of pickup points displayed. To enable this functionality, you must fetch the complete list of pickup points using the `GET` [Get pickup point availability for Delivery Promise (v1)](https://developers.vtex.com/docs/api-reference/intelligent-search-api-v1#get-/pickup-point-availability/-facets-) endpoint from Intelligent Search API v1. Retrieving this list is a mandatory dependency for the Delivery Promise feature in headless stores.
+* The system displays all available pickup points within the same Checkout pickup radius, which is configurable by the merchant up to a maximum of 1,000 km (default: 100 km). This applies when the customer selects pickup in the header or a specific pickup point. There’s no limit to the number of pickup points displayed. To enable this functionality, you must fetch the complete list of pickup points using the `GET` [Get pickup point availability for Delivery Promise (v1)](https://developers.vtex.com/docs/api-reference/intelligent-search-api-v1#get-/pickup-point-availability/-facets-) endpoint from Intelligent Search API v1. Retrieving this list is a mandatory dependency for the Delivery Promise feature in headless stores.
 * For the nearby pickup filter (`pickup-nearby`), pickup points within a fixed 10 km radius of the buyer's location are shown. This filter does not use the Checkout pickup radius.
 
 ## Before you begin

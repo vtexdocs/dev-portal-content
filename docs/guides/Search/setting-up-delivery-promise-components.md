@@ -4,7 +4,7 @@ slug: "setting-up-delivery-promise-components"
 excerpt: ""
 hidden: false
 createdAt: "2025-05-23T22:18:24.684Z"
-updatedAt: "2026-12-01T00:00:00.000Z"
+updatedAt: "2026-12-10T00:00:00.000Z"
 seeAlso:
  - "/docs/apps/vtex.delivery-promise-components"
  - "/docs/guides/gathering-delivery-promise-information"
@@ -15,7 +15,7 @@ The [Delivery Promise](https://help.vtex.com/en/docs/tutorials/delivery-promise)
 
 Availability is determined by the following rules:
 
-- When a pickup point is selected — whether in the header or on its own page — the system displays all available pickup points within a 50 km radius configured in Checkout. There's no limit to the number of pickup points displayed.
+- When a pickup point is selected — whether in the header or on its own page — the system displays all available pickup points within the same Checkout pickup radius, which is configurable by the merchant up to a maximum of 1,000 km (default: 100 km) in **Store Settings > Shipping > Settings** or with the [Update pickup point search radius](https://developers.vtex.com/docs/api-reference/logistics-api#put-/api/logistics/pvt/configuration/pickup-points/radius) endpoint. There's no limit to the number of pickup points displayed.
 - For the nearby pickup filter, pickup points within a 10 km radius of the shopper's location are displayed, with a maximum of 40 pickup points.
 
 > ℹ️ Delivery Promise supports any seller architecture (franchise accounts, VTEX sellers, [Seller Portal](https://help.vtex.com/en/docs/tracks/accounts-and-architecture#vtex-account-types), and external sellers).

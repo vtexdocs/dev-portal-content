@@ -204,13 +204,26 @@ For a complete integration guide, see:
 
 When the seller is integrated into a marketplace, it will begin to suggest products from its catalog to the marketplace. The APIs mentioned in this section refer to the [Received SKUs](https://help.vtex.com/en/tutorial/manual-sku-cataloging--tutorials_396) page of VTEX Admin.
 
+### Sending and syncing offers by integration scenario
+
+How products, price, inventory, and catalog updates are sent and synchronized depends on the integration model between seller and marketplace:
+
+| Scenario | Seller actions | Marketplace actions |
+| --- | --- | --- |
+| **VTEX <> VTEX** | Manage products, prices, and inventory in VTEX Catalog. Indexing automatically sends new SKUs and updates to the marketplace; no manual notification API calls are required. | Map catalog, configure matcher/autoApprove, and match offers in **Received SKUs** (or via API). For post-match catalog content updates, retrieve changes via Suggestions API and update the marketplace catalog. |
+| **Seller Portal** | Create and update products via Admin or [Catalog API - Seller Portal](https://developers.vtex.com/docs/api-reference/catalog-api-seller-portal). Indexing automatically sends updates to the marketplace. | Same cataloging and post-match catalog update flow as VTEX <> VTEX. |
+| **External Seller** | Send catalog notifications (`Change Notification`), submit new offers (`Send SKU Suggestion`), and notify price/inventory changes (`Notificator` APIs). See [External Seller Integration Guide](https://developers.vtex.com/docs/guides/external-seller-integration-guide). | Map catalog, configure matcher/autoApprove, match offers, and query the seller's `Fulfillment Simulation` endpoint when notified. |
+| **External Marketplace** | Manage catalog, price, and inventory in VTEX. Configure an affiliate endpoint so VTEX sends catalog, price, and inventory notifications to the connector. | Build a connector to receive VTEX affiliate notifications, fetch SKU/product details via Catalog API, simulate price/inventory, and publish updates on the external marketplace. See [External Marketplace Integration Guide](https://developers.vtex.com/docs/guides/external-marketplace-integration-guide). |
+
 ### Sellers: Sending Suggestions
 
-When the seller wants to suggest that one of their SKUs be sold on the marketplace, we say that the seller is sending a suggestion.  
+When an external seller wants to suggest that one of their SKUs be sold on a VTEX marketplace, we say that the seller is sending a suggestion.  
 Before sending suggestions, the seller can check if the SKU already exists in the marketplace. If it does not exist, the **Get SKU bindings by SKU ID** call should be made after sending the suggestion to notify the marketplace that the SKU in question is a new suggestion.
 
 - GET - [Get SKU Bindings by SKU ID](https://developers.vtex.com/docs/api-reference/sku-bindings-api#get-/catalog/pvt/skusellers/-skuId-)
 - PUT - [Send SKU Suggestion](https://developers.vtex.com/docs/api-reference/marketplace-apis-suggestions#put-/suggestions/-sellerId-/-sellerSkuId-)
+
+> ℹ️ In **VTEX <> VTEX** and **Seller Portal** integrations, sellers do not need to call `Send SKU Suggestion` manually; catalog indexing sends suggestions automatically.
 
 ### Marketplace: Deleting Suggestions
 
@@ -222,7 +235,7 @@ If the marketplace wants to remove a submitted suggestion, they should use this 
 
 When the seller sends a product suggestion to the marketplace with configured price and inventory information, after approval by the marketplace, this suggestion becomes an offer. However, before approving a seller's suggestion, it is important to ensure that the product information sent corresponds to the business strategy of the marketplace. When cataloging offers, consider the quality of information sent by the seller, such as price, product description and image.
 
-Cataloging can be performed [manually](https://help.vtex.com/en/tutorial/manual-sku-cataloging--tutorials_396) or automatically by [VTEX Matcher](https://help.vtex.com/en/tutorial/understanding-vtex-matcher-scoring--tutorials_424) and/or by external matchers. VTEX Matcher is a default tool used by marketplaces to analyze offers submitted by sellers and accelerate their cataloging process.
+Cataloging can be performed [manually](https://help.vtex.com/en/tutorial/manual-sku-cataloging--tutorials_396) or automatically by [VTEX Matcher](https://help.vtex.com/en/tutorial/understanding-vtex-matcher-scoring--tutorials_424) and/or by external matchers. VTEX Matcher is a default tool used by marketplaces to analyze offers submitted by sellers and accelerate their cataloging process. To implement custom matching rules, see [Creating an external matcher](https://developers.vtex.com/docs/guides/creating-an-external-matcher).
 
 ### Matching
 
@@ -245,34 +258,53 @@ Received SKUs will be approved automatically, regardless of their [Matcher score
 
 ## 4. Managing Catalog
 
-There are several actions that a marketplace or a VTEX seller can perform in catalog management. In the following sections, you will find the main actions for a marketplace and a seller.
+There are several actions that a marketplace or a seller can perform in catalog management. In the following sections, you will find the main actions and the role of each API group.
 
 ### For Marketplaces
 
-The following endpoints will be used by the marketplace to query information about sellers in a store.
+The following endpoints are used by the marketplace to inspect suggestions, versions, and matched offers from sellers:
 
-**Suggestions**
+**Suggestions** (inspect pending suggestions and post-match updates)
 
-- GET - [Get all SKU Suggestions](https://developers.vtex.com/docs/api-reference/marketplace-apis-suggestions#get-/suggestions): Retrieves information about all suggestions sent by a seller.
-- GET - [Get SKU Suggestion by ID](https://developers.vtex.com/docs/api-reference/marketplace-apis-suggestions/#get-/suggestions/-sellerId-/-sellerSkuId-): Retrieves the matcher status and score information of a specific suggestion.
+- GET - [Get all SKU Suggestions](https://developers.vtex.com/docs/api-reference/marketplace-apis-suggestions#get-/suggestions): Retrieves information about all suggestions sent by sellers. Can be filtered by `status` (for example, `accepted`) and `type` (for example, `update`) to identify already matched SKUs that received catalog updates.
+- GET - [Get SKU Suggestion by ID](https://developers.vtex.com/docs/api-reference/marketplace-apis-suggestions/#get-/suggestions/-sellerId-/-sellerSkuId-): Retrieves the matcher status, score, and latest `Content` payload of a specific suggestion.
 
-**Versions**
+**Versions** (inspect historical versions of a suggestion)
 
-- GET - [Get all Versions](https://developers.vtex.com/docs/api-reference/marketplace-apis-suggestions/#get-/suggestions/-sellerId-/-sellerskuid-/versions): Retrieves information about the versions of a suggestion sent by the seller.
-- GET - [Get Version by ID](https://developers.vtex.com/docs/api-reference/marketplace-apis-suggestions/#get-/suggestions/-sellerId-/-sellerskuid-/versions/-version-): Retrieves information about a specific version of the suggestion.
+- GET - [Get all Versions](https://developers.vtex.com/docs/api-reference/marketplace-apis-suggestions/#get-/suggestions/-sellerId-/-sellerskuid-/versions): Lists the `versionId` values of a suggestion sent by the seller (does not return the full changed content).
+- GET - [Get Version by ID](https://developers.vtex.com/docs/api-reference/marketplace-apis-suggestions/#get-/suggestions/-sellerId-/-sellerskuid-/versions/-version-): Retrieves the full `Content` payload of a specific suggestion version.
+
+**Matched Offers** (view offers already approved in the marketplace)
+
 - GET - [Get Matched Offers List](https://developers.vtex.com/docs/api-reference/marketplace-apis/#get-/offer-manager/pvt/offers): Retrieves the available offers in the marketplace.
 - GET - [Get Matched Offer's Data by SKU ID](https://developers.vtex.com/docs/api-reference/marketplace-apis/#get-/offer-manager/pvt/product/-productId-/sku/-skuId-): Retrieves the list of offers available for a specific SKU ID in the marketplace catalog.
 - GET - [Get Matched Offer's Data by Product ID](https://developers.vtex.com/docs/api-reference/marketplace-apis/#get-/offer-manager/pvt/product/-productId-): Retrieves a list of all offers available for a specific product ID in the marketplace catalog.
 
+#### Handling catalog updates after an offer is matched
+
+Once a seller's SKU is matched and approved in the marketplace:
+
+- **Price and inventory updates** are synchronized automatically in **VTEX <> VTEX** and **Seller Portal** integrations (and via Notificator + Fulfillment Simulation for **External Sellers**).
+- **Catalog content updates** (such as product name, description, images, or specifications) **cannot** be re-approved using the [Match Received SKUs](https://developers.vtex.com/docs/api-reference/marketplace-apis-suggestions#put-/suggestions/-sellerId-/-sellerskuid-/versions/-version-/matches/-matchid-) endpoint. Additionally, when an already matched SKU receives a non-price/inventory update, it is removed from the **Approved** tab in the Received SKUs UI.
+
+To review and apply catalog content updates from sellers after the initial match, the marketplace must:
+
+1. Query [Get all SKU Suggestions](https://developers.vtex.com/docs/api-reference/marketplace-apis-suggestions#get-/suggestions) filtering by `status=accepted` and `type=update` (or call [Get SKU Suggestion by ID](https://developers.vtex.com/docs/api-reference/marketplace-apis-suggestions/#get-/suggestions/-sellerId-/-sellerSkuId-) / [Get Version by ID](https://developers.vtex.com/docs/api-reference/marketplace-apis-suggestions/#get-/suggestions/-sellerId-/-sellerskuid-/versions/-version-)).
+2. Inspect the `Content` object in the response to identify which catalog fields changed.
+3. Update the product or SKU directly in the marketplace catalog via VTEX Admin, spreadsheet, or the [Catalog API](https://developers.vtex.com/docs/api-reference/catalog-api).
+
 ### For Sellers
 
-The endpoints presented will be used by sellers already connected to a marketplace to notify external marketplaces or VTEX whenever there is a price or inventory update to their SKUs.
+External sellers connected to a VTEX marketplace must use the following endpoints to notify the marketplace whenever there is a price, inventory, or catalog update to their SKUs:
 
 - POST - [Notify Marketplace of Price Update](https://developers.vtex.com/docs/api-reference/marketplace-apis/#post-/notificator/-sellerId-/changenotification/-skuId-/price)
 - POST - [Notify Marketplace of Inventory Update](https://developers.vtex.com/docs/api-reference/marketplace-apis/#post-/notificator/-sellerId-/changenotification/-skuId-/inventory)
+- POST - [Change Notification](https://developers.vtex.com/docs/api-reference/catalog-api#post-/api/catalog_system/pvt/skuseller/changenotification/-skuId-) (for catalog information updates)
+
+> ℹ️ In **VTEX <> VTEX** and **Seller Portal** integrations, sellers do not need to call these notification endpoints manually—catalog indexing automatically sends updates to the marketplace.
 
 ## 5. Sellers: Offer Management
 
-[Offer Management](https://help.vtex.com/en/tutorial/offer-management--7MRb9S78aBdZjFGpbuffpE) is the VTEX feature that provides sellers with more visibility into the process of sending a product to external channels, such as marketplaces. Offer Management helps sellers identify updates and resolve errors in their offers during the sending process, ensuring that they can be sent to the marketplace and synchronized correctly.
+[Offer Management](https://help.vtex.com/en/tutorial/offer-management--7MRb9S78aBdZjFGpbuffpE) (Sent Offers) is the VTEX feature that provides sellers with visibility into the process of sending a product to external channels, such as marketplaces. Offer Management helps sellers monitor synchronization status and identify errors during the sending process, rather than triggering catalog updates directly.
 
 Check our [Offer Management Integration Guide](https://developers.vtex.com/docs/guides/sent-offers-integration-guide-connectors) for more details.
