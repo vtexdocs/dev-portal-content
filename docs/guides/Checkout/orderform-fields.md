@@ -1085,7 +1085,7 @@ It supports two structures:
 | `customFields[].fields[].value` | String | Custom field value. | `"DK1"` |
 | `customFields[].fields[].refId` | String | Custom field reference ID. | `"DK1"` |
 
->ℹ️ In [VTEX Sales App](https://help.vtex.com/en/docs/tracks/what-is-vtex-sales-app) orders, the `customApps` item with the `id` `sales-app` contains the store (`salesOperationPointId`), the sales associate ID (`salesAgentId`), and the sales associate code (`salesAgentCode`). Use these fields to identify the sales associate in integrations.
+>ℹ️ In [VTEX Sales App](https://help.vtex.com/en/docs/tracks/what-is-vtex-sales-app) orders, the `customApps` item with the `id` `sales-app` contains the store (`salesOperationPointId`), the sales associate ID (`salesAgentId`), and the sales associate code (`salesAgentCode`). For more information, see [Retrieve the sales associate data from orders](https://developers.vtex.com/docs/guides/sales-associate-code#retrieve-the-sales-associate-data-from-orders).
 
 ### openTextField
 
