@@ -23,7 +23,7 @@ Before customizing the **sales associate code** field, you must enable the **Obs
 
 ## Edit the `checkout-instore-custom.js` file
 
-After enabling the **Observation** field, you should [configure the sales associate code](https://help.vtex.com/en/tracks/vtex-sales-app-customizations--1z9kBm12oBPyVNDo1ivVc2/5kNtS80hbBGg58jMeF8CRv) by editing the `checkout-instore-custom.js` file.
+After enabling the **Observation** field, you should [configure the sales associate code](https://help.vtex.com/en/docs/tutorials/sales-associate-code-field-at-checkout) by editing the `checkout-instore-custom.js` file.
 
 You can configure the JavaScript file according to your needs, using different value combinations for the three properties: `type`, `skipValidation`, and `mask`.
 
