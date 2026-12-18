@@ -7,7 +7,7 @@ excerpt: "Learn how to configure rich text fields and render CMS images in a Fas
 
 The CMS provides rich text widgets for formatted storefront content. To allow editors to add images, set the field widget to `draftjs-rich-text-v2`. Render that field with `RichText` from `@faststore/core`.
 
-> ℹ️ To see all widgets available in the CMS, see [Supported fields and widgets in the CMS](https://developers.vtex.com/docs/guides/fields-and-widgets).
+> ℹ️ To see all widgets available in the CMS, see [Supported fields and widgets in the CMS](https://developers.vtex.com/docs/guides/supported-fields-and-widgets-in-the-cms).
 
 ## Before you begin
 
