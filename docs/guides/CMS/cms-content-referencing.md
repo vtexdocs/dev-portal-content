@@ -1,5 +1,5 @@
 ---
-title: "Managing content with references"
+title: "Managing content reuse with references"
 hidden: false
 slug: "cms-content-referencing"
 createdAt: "2026-12-03T12:00:00.000Z"
