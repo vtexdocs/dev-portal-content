@@ -3,7 +3,7 @@ title: "Managing credit with the Billing API"
 slug: "managing-credit-with-the-billing-api"
 hidden: false
 createdAt: "2026-12-16T16:46:00.000Z"
-updatedAt: "2026-12-16T16:46:00.000Z"
+updatedAt: "2026-12-17T16:46:00.000Z"
 excerpt: "Learn how to build the credit transfer and add-on monitoring flows with the Billing API."
 ---
 
