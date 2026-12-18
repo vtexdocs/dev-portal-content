@@ -1,0 +1,397 @@
+---
+title: "Supported fields and widgets in the CMS"
+hidden: false
+slug: "fields-and-widgets"
+createdAt: "2026-12-17T12:00:00.000Z"
+updatedAt: "2026-12-17T12:00:00.000Z"
+excerpt: "Learn which field types, field properties, and widgets the CMS supports, and how to declare them in a schema."
+---
+
+CMS schemas use [JSON Schema](https://json-schema.org/) to define the data that editors can add to a Content Type or component. Each property in a schema becomes a field in the CMS Admin. Its `type` determines the default control, while the optional `widget` property can replace that control with a specialized editing interface.
+
+This guide covers the field types, field properties, and widgets supported by the CMS.
+
+In this guide, you will find:
+
+- [Field types](#field-types): The types you can declare and the control each one renders in the CMS Admin.
+- [Key field properties](#key-field-properties): Properties that control how fields appear and how the CMS validates their values.
+- [Widgets](#widgets): An overview of each supported widget and its function.
+- [Adding a widget to a store section](#adding-a-widget-to-a-store-section): Instructions to incorporate a widget into a section schema.
+- [Migrating widgets from Headless CMS](#migrating-widgets-from-headless-cms): How the widgets from the legacy Headless CMS map to the CMS.
+
+## Field types
+
+The CMS supports the following field types:
+
+| Field | JSON Schema declaration | CMS Admin control |
+| :---- | :---- | :---- |
+| Short text | `"type": "string"` | Single-line text input |
+| Number | `"type": "number"` | Number input that accepts decimals |
+| Integer | `"type": "integer"` | Number input that accepts whole numbers |
+| Boolean | `"type": "boolean"` | Checkbox |
+| Select | `"type": "string"` with `enum` | Dropdown |
+| Object | `"type": "object"` with `properties` | Group of nested fields |
+| Array | `"type": "array"` with `items` | Repeatable list of items |
+
+### String
+
+Use `string` for short text values such as titles, labels, and URLs:
+
+```json
+"title": {
+  "title": "Title",
+  "description": "Headline displayed in the banner.",
+  "type": "string",
+  "default": "Shop the latest collection"
+}
+```
+
+For long text, slugs, dates, media, or rich text, combine a `string` field with a [widget](#widgets).
+
+### Number and integer
+
+Use `number` for values that can include decimals and `integer` for whole numbers:
+
+```json
+"discount": {
+  "title": "Discount percentage",
+  "type": "number",
+  "minimum": 0,
+  "maximum": 100
+},
+"itemsPerPage": {
+  "title": "Items per page",
+  "type": "integer",
+  "minimum": 1,
+  "default": 12
+}
+```
+
+### Boolean
+
+Use `boolean` for true-or-false settings. The CMS automatically renders a checkbox, so you don't need to declare a widget:
+
+```json
+"showPromotion": {
+  "title": "Show promotion?",
+  "type": "boolean",
+  "default": true
+}
+```
+
+### Select
+
+Add `enum` to restrict a field to a list of values. The CMS automatically renders a dropdown. Use `enumNames` to define the labels displayed to editors while keeping stable values in the published content:
+
+```json
+"colorVariant": {
+  "title": "Color variant",
+  "type": "string",
+  "enum": ["main", "light", "accent"],
+  "enumNames": ["Main", "Light", "Accent"],
+  "default": "main"
+}
+```
+
+### Object
+
+Use `object` to group related fields. Declare each nested field in `properties`:
+
+```json
+"link": {
+  "title": "Link",
+  "type": "object",
+  "required": ["text", "url"],
+  "properties": {
+    "text": {
+      "title": "Text",
+      "type": "string"
+    },
+    "url": {
+      "title": "URL",
+      "type": "string"
+    }
+  }
+}
+```
+
+### Array
+
+Use `array` for repeatable content. The `items` property defines the structure of each item:
+
+```json
+"links": {
+  "title": "Links",
+  "type": "array",
+  "minItems": 1,
+  "maxItems": 8,
+  "items": {
+    "title": "Link",
+    "type": "object",
+    "properties": {
+      "text": {
+        "title": "Text",
+        "type": "string"
+      },
+      "url": {
+        "title": "URL",
+        "type": "string"
+      }
+    }
+  }
+}
+```
+
+## Key field properties
+
+Use these properties to control how fields appear and how the CMS validates their values:
+
+| Property | Applies to | Description |
+| :---- | :---- | :---- |
+| `title` | Any field | Label displayed in the CMS Admin. |
+| `description` | Any field | Help text that explains what editors should enter. |
+| `type` | Any field | Data type accepted by the field. |
+| `default` | Any field | Initial value assigned to new content. The value must match the field type. |
+| `required` | Object | List of property names that editors must complete. Declare it on the parent object, not on the individual fields. |
+| `minLength`, `maxLength` | String | Minimum and maximum number of characters. |
+| `minimum`, `maximum` | Number or integer | Minimum and maximum numeric values. |
+| `minItems`, `maxItems` | Array | Minimum and maximum number of items. |
+| `enum` | String | Values editors can select from a dropdown. |
+| `enumNames` | Field with `enum` | Labels displayed for the corresponding `enum` values. |
+| `widget` | String | Specialized CMS Admin control used instead of the default control. |
+
+The following example makes `title` required and limits it to 60 characters:
+
+```json
+{
+  "type": "object",
+  "required": ["title"],
+  "properties": {
+    "title": {
+      "title": "Title",
+      "type": "string",
+      "maxLength": 60
+    }
+  }
+}
+```
+
+## Widgets
+
+Widgets replace a string field's default single-line input with a specialized control. Declare a widget in the field's `widget` object:
+
+```json
+"widget": {
+  "ui:widget": "widget-name"
+}
+```
+
+The CMS supports the following widgets. For detailed information about each widget, click its name.
+
+| Widget | Purpose | Stored value |
+| :---- | :---- | :---- |
+| [`text-area`](#text-area) | Multi-line plain text | String |
+| [`slug`](#slug) | URL slug with `/` prefix normalization | String |
+| [`date-time`](#date-time) | Date and time picker | ISO 8601 string |
+| [`media-gallery`](#media-gallery) | Image or video selector | Media asset URL as a string |
+| [`draftjs-rich-text-v2`](#rich-text) | Formatted text editor with image support | Rich text data as a string |
+
+> ⚠️ Use only supported widget names. An unsupported widget doesn't render an input in the CMS Admin.
+
+<CH.Scrollycoding>
+
+### Text area
+
+Use `text-area` for multi-line plain text, such as descriptions and disclaimers.
+
+{/* TODO: add CMS Admin screenshot of the text-area widget. */}
+
+<CH.Code>
+
+```json text-area
+"description": {
+  "title": "Description",
+  "type": "string",
+  "widget": {
+    "ui:widget": "text-area"
+  }
+}
+```
+
+</CH.Code>
+
+---
+
+### Slug
+
+Use `slug` for a Content Type identifier that represents a URL path. The widget normalizes the value with a `/` prefix.
+
+When using this field to identify a non-singleton Content Type entry, include its name in the Content Type's `identifierKeys`, for example, `"identifierKeys": ["slug"]`.
+
+{/* TODO: add CMS Admin screenshot of the slug widget. */}
+
+<CH.Code>
+
+```json slug
+"slug": {
+  "title": "Slug",
+  "type": "string",
+  "widget": {
+    "ui:widget": "slug"
+  }
+}
+```
+
+</CH.Code>
+
+---
+
+### Date and time
+
+Use `date-time` to display date and time controls through a calendar popup. It is ideal for deadlines, event times, or any scenario that requires a specific date and time in your content. For example, you can show a product's expiration date or display a time-limited coupon badge. The CMS stores the selected value as an ISO 8601 string.
+
+{/* TODO: add CMS Admin screenshot of the date-time widget. */}
+
+<CH.Code>
+
+```json date-time
+"startsAt": {
+  "title": "Start date and time",
+  "type": "string",
+  "widget": {
+    "ui:widget": "date-time"
+  }
+}
+```
+
+</CH.Code>
+
+---
+
+### Media gallery
+
+Use `media-gallery` to let editors select an image or video reference from the CMS Media Gallery.
+
+The optional `restrictMediaTypes` property limits which media editors can select for the field. For supported formats and configuration details, see [Media gallery](https://developers.vtex.com/docs/guides/media-gallery).
+
+{/* TODO: add CMS Admin screenshot of the media-gallery widget. */}
+
+<CH.Code>
+
+```json media-gallery
+"media": {
+  "title": "Media",
+  "type": "string",
+  "widget": {
+    "ui:widget": "media-gallery",
+    "restrictMediaTypes": {
+      "video": true,
+      "image": ["png", "jpg", "jpeg", "webp"]
+    }
+  }
+}
+```
+
+</CH.Code>
+
+---
+
+### Rich text with images
+
+Use `draftjs-rich-text-v2` when editors also need to insert images. It offers the same editor as `draftjs-rich-text`, with image support.
+
+<CH.Code>
+
+```json draftjs-rich-text-v2
+"content": {
+  "title": "Content",
+  "type": "string",
+  "widget": {
+    "ui:widget": "draftjs-rich-text-v2"
+  }
+}
+```
+
+</CH.Code>
+
+</CH.Scrollycoding>
+
+## Adding a widget to a store section
+
+Widgets are useful when you create a new store section and want to add a field to it. This example adds the [`media-gallery`](#media-gallery) widget to a new `CustomNewsletter` section, based on the native `Newsletter` section.
+
+> ℹ️ To learn how components and sections relate, see [Understanding components and sections](https://developers.vtex.com/docs/guides/understanding-components-and-sections).
+
+1. Open your store project in a code editor and go to `cms/faststore/components/`.
+2. Create the `cms_component__CustomNewsletter.jsonc` file. The component ID must match `$componentKey`.
+3. Declare the section fields and add the widget to the field that should use it. In the following example, `mediaGallery` receives the `media-gallery` widget and `privacyPolicy` receives the `draftjs-rich-text` widget:
+
+    ```jsonc
+    {
+      "$extends": ["#/$defs/base-component"],
+      "$componentKey": "CustomNewsletter",
+      "$componentTitle": "Custom Newsletter",
+      "title": "Custom Newsletter",
+      "description": "Short description for the section's purpose",
+      "type": "object",
+      "required": ["title"],
+      "properties": {
+        "title": {
+          "title": "Title",
+          "type": "string",
+          "default": "Get News and Special Offers!"
+        },
+        "mediaGallery": {
+          "title": "Media Gallery",
+          "type": "string",
+          "widget": {
+            "ui:widget": "media-gallery"
+          }
+        },
+        "description": {
+          "title": "Description",
+          "type": "string",
+          "default": "Receive our news and promotions in advance"
+        },
+        "privacyPolicy": {
+          "title": "Privacy Policy Disclaimer",
+          "type": "string",
+          "widget": {
+            "ui:widget": "draftjs-rich-text"
+          }
+        }
+      }
+    }
+    ```
+
+4. Open the terminal and run the following command to generate the consolidated schema and upload it to the CMS:
+
+    ```shell
+    yarn cms-sync
+    ```
+
+    Alternatively, run `vtex content generate-schema` followed by `vtex content upload-schema`.
+
+    > ℹ️ For more information about these commands, see [Content plugin](https://developers.vtex.com/docs/guides/content-plugin).
+
+5. In the VTEX Admin, go to **Storefront > Content > All Content**.
+6. Open the page where you want to add the new section. In this example, `Home`.
+7. Add the `Custom Newsletter` section to the page. The `Media Gallery` field now displays the `media-gallery` widget.
+
+    {/* TODO: add CMS Admin screenshot of the Custom Newsletter section with the media-gallery widget. */}
+
+8. Save your changes and use the branch preview to check the section on your storefront.
+
+## Migrating widgets from Headless CMS
+
+If you are upgrading from the legacy Headless CMS, some widgets changed:
+
+| Headless CMS (legacy) widget | In the CMS |
+| :---- | :---- |
+| `checkboxes` | Not needed. Fields with `"type": "boolean"` render a checkbox automatically. |
+| `image-uploader` | Use [`media-gallery`](#media-gallery), which supports images and videos from the Media Gallery. |
+| `date-time` | Supported. No changes needed. |
+| `draftjs-rich-text` | Supported. Use `draftjs-rich-text-v2` if editors need to insert images. |
+| `media-gallery` | Supported. You can now restrict the selectable media with `restrictMediaTypes`. |
+
+For a complete comparison, see [Comparing Headless CMS and CMS features](https://developers.vtex.com/docs/guides/comparing-headless-cms-legacy-and-cms-features).
