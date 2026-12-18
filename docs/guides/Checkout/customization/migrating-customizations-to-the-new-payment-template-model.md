@@ -3,15 +3,15 @@ title: "Migrating CSS and JavaScript customizations to the new payment template 
 slug: "migrating-customizations-to-the-new-payment-template-model"
 hidden: false
 excerpt: "Learn how to adapt CSS and JavaScript customizations of Checkout payment templates to the new model, in which the payment method content is rendered inside an isolated iframe."
-createdAt: "2026-12-02T12:00:00.000Z"
-updatedAt: "2026-12-02T12:00:00.000Z"
+createdAt: "2026-12-18T12:00:00.000Z"
+updatedAt: "2026-12-18T12:00:00.000Z"
 ---
 
 Checkout payment method templates are moving to a new model, in which the content displayed when the buyer selects a payment method is rendered inside an isolated iframe. The payment method item in the list of payment methods stays the same, but [CSS and JavaScript customizations](https://developers.vtex.com/docs/guides/checkout-customization-guide) that target the payment method content in the previous DOM structure must be updated to work with the new container.
 
 This guide describes how to identify the affected customizations and migrate them. The examples use Pix (`instantPayment`).
 
-> ⚠️ The new model will be activated on February 15, 2027. To keep your customizations working, follow the steps in this guide by this date. For more information, see the [Checkout: Change in payment templates may impact CSS and JavaScript customizations](https://developers.vtex.com/updates/release-notes/2026-12-22-checkout-change-in-payment-templates-may-impact-css-and-javascript-customizations) release note.
+> ⚠️ The new model will be activated on February 15, 2027. To keep your customizations working, follow the steps in this guide by this date. For more information, see the [Checkout: Change in payment templates may impact CSS and JavaScript customizations](https://developers.vtex.com/updates/release-notes/2026-12-18-checkout-change-in-payment-templates-may-impact-css-and-javascript-customizations) release note.
 
 ## How the new model works
 

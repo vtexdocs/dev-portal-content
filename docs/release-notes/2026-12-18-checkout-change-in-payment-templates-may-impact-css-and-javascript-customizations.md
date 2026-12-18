@@ -1,9 +1,9 @@
 ---
 title: "Checkout: Change in payment templates may impact CSS and JavaScript customizations"
-slug: "2026-12-22-checkout-change-in-payment-templates-may-impact-css-and-javascript-customizations"
+slug: "2026-12-18-checkout-change-in-payment-templates-may-impact-css-and-javascript-customizations"
 hidden: true
 type: "deprecated"
-createdAt: "2026-12-22T12:00:00.000Z"
+createdAt: "2026-12-18T12:00:00.000Z"
 excerpt: "Checkout payment method templates are moving to a new model rendered inside an isolated iframe. Custom CSS and JavaScript applied to the content of payment templates must be migrated by February 15, 2027."
 ---
 
