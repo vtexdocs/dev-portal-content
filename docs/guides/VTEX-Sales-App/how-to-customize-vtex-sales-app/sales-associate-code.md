@@ -4,10 +4,12 @@ slug: "sales-associate-code"
 excerpt: "Learn how to enable the sales associate code."
 hidden: false
 createdAt: "2021-03-26T16:37:08.694Z"
-updatedAt: "2025-09-30T15:21:12.126Z"
+updatedAt: "2026-12-18T00:00:00.000Z"
 ---
 
 >⚠️ The sales associate code is enabled by default for stores that start using the VTEX Sales App. This article is intended for stores that may have disabled this field due to customizations. To retrieve the sales associate code, use the [Get order](https://developers.vtex.com/docs/api-reference/orders-api-pii-version#get-/api/orders/pvt/document/-orderId-) endpoint and check the `salesAssociateId` value inside the `merchantContextData` object.
+
+>ℹ️ For integrations such as ERP, BI, or commission systems, we recommend using the sales associate data stored in the order. See [Retrieve the sales associate data from orders](#retrieve-the-sales-associate-data-from-orders).
 
 The sales associate code field is an additional customization of the [**Observation** field](https://developers.vtex.com/vtex-rest-api/docs/enable-the-remarks-field-in-the-order-screen) that turns this component into a field where vendors should insert their code during the purchase flow.
 
@@ -21,7 +23,7 @@ Before customizing the **sales associate code** field, you must enable the **Obs
 
 ## Edit the `checkout-instore-custom.js` file
 
-After enabling the **Observation** field, you should [configure the sales associate code](https://help.vtex.com/en/tracks/vtex-sales-app-customizations--1z9kBm12oBPyVNDo1ivVc2/5kNtS80hbBGg58jMeF8CRv) by editing the `checkout-instore-custom.js` file.
+After enabling the **Observation** field, you should [configure the sales associate code](https://help.vtex.com/en/docs/tutorials/sales-associate-code-field-at-checkout) by editing the `checkout-instore-custom.js` file.
 
 You can configure the JavaScript file according to your needs, using different value combinations for the three properties: `type`, `skipValidation`, and `mask`.
 
@@ -116,6 +118,34 @@ In VTEX, the JavaScript regular expressions follow the ECMAScript flavor. Check 
   ]
 }
 [/block]
+
+## Retrieve the sales associate data from orders
+
+Orders placed through VTEX Sales App, including [Social Selling](https://help.vtex.com/en/docs/tracks/sharing-shopping-cart-using-vtex-sales-app-social-selling) carts completed by the customer on the store website, store the sales associate data in the order. To retrieve it, use the [Get order](https://developers.vtex.com/docs/api-reference/orders-api-pii-version#get-/api/orders/pvt/document/-orderId-) endpoint and check the `customData.customApps` item whose `id` is `sales-app`:
+
+```json
+"customData": {
+  "customApps": [
+    {
+      "id": "sales-app",
+      "major": 1,
+      "fields": {
+        "salesOperationPointId": "3f1c2a7e-8b4d-4e2a-9c61-5d7e0a9b1c23",
+        "salesAgentId": "a7d4e9b2-1c3f-4b8e-8f2a-6e5d4c3b2a10",
+        "salesAgentCode": "715"
+      }
+    }
+  ]
+}
+```
+
+| Field | Type | Description | Example |
+| - | - | - | - |
+| `fields.salesOperationPointId` | String | ID of the store where the sale originated. | `"3f1c2a7e-8b4d-4e2a-9c61-5d7e0a9b1c23"` |
+| `fields.salesAgentId` | String | Unique ID of the sales associate. | `"a7d4e9b2-1c3f-4b8e-8f2a-6e5d4c3b2a10"` |
+| `fields.salesAgentCode` | String | Sales associate code. | `"715"` |
+
+>ℹ️ To identify Sales App orders in integrations, such as ERP, BI, or commission systems, use these fields instead of marketing tags, which can be overwritten by checkout scripts.
 
 [block:callout]
 {

@@ -3,7 +3,7 @@ title: "orderForm fields reference"
 slug: "orderform-fields"
 hidden: false
 createdAt: "2020-09-02T13:59:41.676Z"
-updatedAt: "2026-10-02T00:00:00.000Z"
+updatedAt: "2026-12-18T00:00:00.000Z"
 excerpt: "Reference of all orderForm fields returned by the Checkout API, organized by section, with descriptions, types, and examples."
 ---
 
@@ -1084,6 +1084,8 @@ It supports two structures:
 | `customFields[].fields[].name` | String | Custom field name. | `"desktop"` |
 | `customFields[].fields[].value` | String | Custom field value. | `"DK1"` |
 | `customFields[].fields[].refId` | String | Custom field reference ID. | `"DK1"` |
+
+>ℹ️ In [VTEX Sales App](https://help.vtex.com/en/docs/tracks/what-is-vtex-sales-app) orders, the `customApps` item with the `id` `sales-app` contains the store (`salesOperationPointId`), the sales associate ID (`salesAgentId`), and the sales associate code (`salesAgentCode`). For more information, see [Retrieve the sales associate data from orders](https://developers.vtex.com/docs/guides/sales-associate-code#retrieve-the-sales-associate-data-from-orders).
 
 ### openTextField
 
