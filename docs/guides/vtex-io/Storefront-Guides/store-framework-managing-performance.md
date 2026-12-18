@@ -3,7 +3,7 @@ title: "Managing Performance"
 slug: "store-framework-managing-performance"
 hidden: false
 createdAt: "2024-11-22T18:14:56.195Z"
-updatedAt: ""
+updatedAt: "2026-12-03T13:00:00.000Z"
 excerpt: "Explore the key configurations to improve your store performance on Store Framework."
 ---
 
@@ -69,6 +69,13 @@ linkTitle="See more"
 title="Lazy loading components"
 description="Implement lazy loading by using fold blocks to improve the initial page load speed."
 linkTo="https://developers.vtex.com/docs/guides/vtex-io-documentation-using-the-fold-blocks"
+linkTitle="See more"
+/>
+
+<WhatsNextCard
+title="Optimizing Core Web Vitals"
+description="Understand how single-page navigation affects Core Web Vitals and prevent layout shifts."
+linkTo="https://developers.vtex.com/docs/guides/vtex-io-documentation-optimizing-core-web-vitals"
 linkTitle="See more"
 />
 
