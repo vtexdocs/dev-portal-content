@@ -3,8 +3,8 @@ title: "Extending My Account"
 slug: "vtex-io-extending-my-account"
 excerpt: "Learn how to add custom pages, menu links, and profile fields to My Account."
 hidden: false
-createdAt: "2026-11-12T17:00:00.000Z"
-updatedAt: "2026-11-12T17:00:00.000Z"
+createdAt: "2026-12-18T00:00:00.000Z"
+updatedAt: "2026-12-18T00:00:00.000Z"
 ---
 
 [My Account](https://developers.vtex.com/docs/apps/vtex.my-account) is the page where customers manage their personal information, addresses, orders, and credit cards in a VTEX IO store. It provides extension points to add your own pages, menu links, and profile fields.
