@@ -71,17 +71,16 @@ In VTEX, the JavaScript regular expressions follow the ECMAScript flavor. Check 
 
 ### Example code
 
-[block:code]
-{
-  "codes": [
-    {
-      "code": "window.INSTORE_CONFIG = {\n  noteAsVendorCode: {\n    type: 'input',\n    skipValidation: true,\n    mask: '^(HE|TU)[A-Za-z0-9]{5,8}$',\n    autofill: false,\n  },\n}",
-      "language": "javascript",
-      "name": "JavaScript"
-    }
-  ]
+```javascript
+window.INSTORE_CONFIG = {
+  noteAsVendorCode: {
+    type: 'input',
+    skipValidation: true,
+    mask: '^(HE|TU)[A-Za-z0-9]{5,8}$',
+    autofill: false,
+  },
 }
-[/block]
+```
 
 ### Use cases
 
