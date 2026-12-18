@@ -4,10 +4,12 @@ slug: "sales-associate-code"
 excerpt: "Learn how to enable the sales associate code."
 hidden: false
 createdAt: "2021-03-26T16:37:08.694Z"
-updatedAt: "2025-09-30T15:21:12.126Z"
+updatedAt: "2026-12-18T00:00:00.000Z"
 ---
 
 >⚠️ The sales associate code is enabled by default for stores that start using the VTEX Sales App. This article is intended for stores that may have disabled this field due to customizations. To retrieve the sales associate code, use the [Get order](https://developers.vtex.com/docs/api-reference/orders-api-pii-version#get-/api/orders/pvt/document/-orderId-) endpoint and check the `salesAssociateId` value inside the `merchantContextData` object.
+
+>ℹ️ For integrations such as ERP, BI, or commission systems, we recommend identifying the sales associate with the `customData.customApps` item whose `id` is `sales-app`. It contains the store (`salesOperationPointId`), the sales associate ID (`salesAgentId`), and the sales associate code (`salesAgentCode`), including for Social Selling orders completed by the customer on the store website. For more information, see [orderForm fields reference](https://developers.vtex.com/docs/guides/orderform-fields#customdata).
 
 The sales associate code field is an additional customization of the [**Observation** field](https://developers.vtex.com/vtex-rest-api/docs/enable-the-remarks-field-in-the-order-screen) that turns this component into a field where vendors should insert their code during the purchase flow.
 
