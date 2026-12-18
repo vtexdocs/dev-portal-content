@@ -1085,31 +1085,7 @@ It supports two structures:
 | `customFields[].fields[].value` | String | Custom field value. | `"DK1"` |
 | `customFields[].fields[].refId` | String | Custom field reference ID. | `"DK1"` |
 
-Orders placed through [VTEX Sales App](https://help.vtex.com/en/docs/tracks/what-is-vtex-sales-app), including [Social Selling](https://help.vtex.com/en/docs/tracks/sharing-shopping-cart-using-vtex-sales-app-social-selling) carts completed by the customer on the store website, contain a `customApps` item with the `id` `sales-app`. This item identifies the store and the sales associate responsible for the sale:
-
-```json
-"customData": {
-  "customApps": [
-    {
-      "id": "sales-app",
-      "major": 1,
-      "fields": {
-        "salesOperationPointId": "3f1c2a7e-8b4d-4e2a-9c61-5d7e0a9b1c23",
-        "salesAgentId": "a7d4e9b2-1c3f-4b8e-8f2a-6e5d4c3b2a10",
-        "salesAgentCode": "715"
-      }
-    }
-  ]
-}
-```
-
-| Field | Type | Description | Example |
-| - | - | - | - |
-| `fields.salesOperationPointId` | String | ID of the store where the sale originated. | `"3f1c2a7e-8b4d-4e2a-9c61-5d7e0a9b1c23"` |
-| `fields.salesAgentId` | String | Unique ID of the sales associate. | `"a7d4e9b2-1c3f-4b8e-8f2a-6e5d4c3b2a10"` |
-| `fields.salesAgentCode` | String | Sales associate code. | `"715"` |
-
->ℹ️ To identify Sales App orders in integrations, such as ERP, BI, or commission systems, use these fields instead of marketing tags, which can be overwritten by checkout scripts.
+>ℹ️ In [VTEX Sales App](https://help.vtex.com/en/docs/tracks/what-is-vtex-sales-app) orders, the `customApps` item with the `id` `sales-app` contains the store (`salesOperationPointId`), the sales associate ID (`salesAgentId`), and the sales associate code (`salesAgentCode`). Use these fields to identify the sales associate in integrations.
 
 ### openTextField
 
