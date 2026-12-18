@@ -74,8 +74,8 @@ In your customization files, search for:
 Classify each rule you found according to the element it targets:
 
 - **Payment method item** (`#payment-group-{groupName}PaymentGroup` and its children): Keeps working. In the new model, the payment method icon is defined with a CSS custom property, so your store's icon rules take precedence over it. For payment methods that already have more specific icon rules in Checkout, such as Pix and Nubank, your rule must have the same specificity and be loaded afterward, which is already the case for rules in `checkout6-custom.css`.
-- **Content container as a whole**, such as rules that use `display`: Must be updated to target the iframe. See [Step 3](#step-3---point-container-rules-to-the-iframe).
-- **Elements inside the content**, such as titles, texts, colors, fonts, and backgrounds: Stop working, except for the font family and the border radius in some cases. See [Step 4](#step-4---remove-or-replace-rules-for-inner-elements).
+- **Content container as a whole**, such as rules that use `display`: Must be updated to target the iframe. See [Step 3](#step-3-point-container-rules-to-the-iframe).
+- **Elements inside the content**, such as titles, texts, colors, fonts, and backgrounds: Stop working, except for the font family and the border radius in some cases. See [Step 4](#step-4-remove-or-replace-rules-for-inner-elements).
 
 ### Step 3 - Point container rules to the iframe
 
@@ -249,6 +249,6 @@ In the updated code:
 - The warning is inserted as a sibling of the container, not inside it.
 - The `MutationObserver` runs the function again when Checkout renders new elements.
 
-When testing, check whether the warning appears in the expected position and whether it's hidden when you switch payment methods, as described in [Step 5](#step-5---check-the-element-visibility). With the previous model, this code inserts the warning next to the container instead of inside it, so its position may change slightly.
+When testing, check whether the warning appears in the expected position and whether it's hidden when you switch payment methods, as described in [Step 5](#step-5-check-the-element-visibility). With the previous model, this code inserts the warning next to the container instead of inside it, so its position may change slightly.
 
 > ❗ VTEX doesn't support the use of custom scripts and isn't responsible for any damages that their use may cause. Using custom scripts can break your store or stop sales.
