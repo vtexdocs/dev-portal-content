@@ -2,7 +2,7 @@
 title: "FastStore Release Notes — Version 4.12.2"
 slug: "2026-12-21-faststore-release-notes-4-12-2"
 type: improved
-excerpt: "FastStore 4.12.2 corrects SEO metadata and structured data, stops cart message toasts from reappearing, and raises the Next.js minimum version for security fixes"
+excerpt: "FastStore 4.12.2 corrects SEO metadata and structured data, stops cart message toasts from reappearing, raises the Next.js minimum version for security fixes, and slims store installs"
 createdAt: "2026-12-21T00:00:00.000Z"
 updatedAt: "2026-12-21T00:00:00.000Z"
 hidden: true
@@ -10,7 +10,7 @@ tags:
   - FastStore
 ---
 
-FastStore `v4.12.2` covers the changes from `v4.12.1` through `v4.12.2`, after `v4.12.0`. It corrects the SEO metadata and structured data that `@faststore/core` renders on product, home, landing, listing, and search pages, and it stops cart message toasts from reappearing when shoppers switch browser tabs. It also raises the minimum `next` version to receive Next.js security fixes. See the fixes and the dependency update below.
+FastStore `v4.12.2` covers the changes from `v4.12.1` through `v4.12.2`, after `v4.12.0`. It corrects the SEO metadata and structured data that `@faststore/core` renders on product, home, landing, listing, and search pages, and it stops cart message toasts from reappearing when shoppers switch browser tabs. It also raises the minimum `next` version to receive Next.js security fixes, and it slims store installs by no longer pulling in Lighthouse CI tooling through `@faststore/core`. See the fixes and the dependency updates below.
 
 > ⚠️ Follow the instructions in [Updating the CLI package version](https://developers.vtex.com/docs/guides/faststore/developer-tools-updating-the-cli-package-version) to upgrade to `v4.12.2` and keep your store up to date with the following improvements.
 
@@ -44,3 +44,13 @@ The cart store now reconciles the cart read from IndexedDB: persisted messages a
 FastStore now requires `next` and `@next/third-parties` `^16.4.5`, up from `^16.4.3`, and resolves to `next` `16.4.5`. According to the PR, this version includes Next.js security fixes for `'use cache'` cross-tenant cache disclosure and poisoning, cache poisoning of shared fallback shells, cross-client response injection when forwarding fetched responses in self-hosted setups, SVG rejection bypass in image optimization, and HttpOnly cookie exposure on Edge runtime routes.
 
 Because `next` is a direct dependency of `@faststore/core`, stores inherit the new minimum version. Upgrade to `v4.12.2` and make sure your lockfile resolves `next` to `16.4.5` or later, so a lockfile pinned to `16.4.3` or `16.4.4` doesn't keep a vulnerable version.
+
+### Stores no longer install Lighthouse CI tooling with `@faststore/core` (PR: [#3619](https://github.com/vtex/faststore/pull/3619))
+
+`@lhci/cli` was declared in the `dependencies` of `@faststore/core`, but it is only used by the `lhci` script (Lighthouse CI) and isn't imported in `src/`. Because of that, every store that installed `@faststore/core` also installed the `lighthouse` and `puppeteer` dependency tree, even though none of it runs at runtime. It is now a `devDependency`, still at `^0.15.1`.
+
+Stores no longer install `@lhci/cli` through `@faststore/core`. The CLI still copies `lighthouserc.js` to the store during `build`, and the WebOps Lighthouse CI step doesn't depend on the copy bundled with the core. If your store runs `lhci` itself and relied on getting it through `@faststore/core`, add `@lhci/cli` to your store's own dependencies. Otherwise, no action is required beyond upgrading.
+
+### `@faststore/diagnostics` clears `@grpc/grpc-js` security advisories (PR: [#3626](https://github.com/vtex/faststore/pull/3626))
+
+`@faststore/diagnostics` now uses the OpenTelemetry `0.222` line, up from `0.219`, and `@grpc/grpc-js` `^1.14.5`, which clears advisories GHSA-m9gg-hp2v-232j and GHSA-f596-whhp-79r4 from `pnpm audit`. The version line is kept because newer OpenTelemetry releases require Node `>=22.15`, while `@faststore/core` supports Node `>=20.9.0`.
