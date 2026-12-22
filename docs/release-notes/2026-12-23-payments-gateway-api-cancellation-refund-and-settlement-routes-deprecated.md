@@ -40,8 +40,6 @@ After the deadline of each phase, calls to the corresponding routes will return 
 }
 ```
 
-Until June 30, 2027, the settlement route keeps working as usual.
-
 ## Why did we make this change?
 
 This change is part of the evolution of the VTEX architecture and product vision. Centralizing post-purchase operations in the OMS keeps financial operations consistent with business rules and with the order lifecycle.
@@ -62,8 +60,6 @@ This migration isn't limited to replacing endpoints. Since operations are now ba
 - Order cancellation applies to the whole order and doesn't accept an amount. Orders that are already invoiced can't be canceled this way.
 - Partial refunds are no longer sent as an amount. Send an input invoice (return invoice) with the returned items instead.
 - Settlement is no longer a direct call. It happens as a result of the order's output invoice.
-
-We recommend starting the phase 2 migration as soon as possible, even though its deadline is later than phase 1.
 
 Integrations that already cancel, refund, and invoice orders through the Orders API aren't affected and don't need any action.
 
