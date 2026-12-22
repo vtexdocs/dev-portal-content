@@ -11,7 +11,7 @@ The cancellation, refund, and settlement routes of the [Payments Gateway API](ht
 
 ## What has changed?
 
-Post-purchase operations are being centralized in the Order Management System (OMS). As part of this change, integrations no longer cancel, refund, or settle payments by acting on the transaction and on amounts in the Payments Gateway. Instead, they act on the order through the Orders API, and the payment operation follows as a result of the action taken on the order.
+Post-purchase operations are being centralized in the Order Management System (OMS). As part of this change, integrations no longer cancel, refund, or settle payments by acting on transactions or on amounts in the Payments Gateway. Instead, they act on the order via the Orders API, and the payment operation follows as a result of that action.
 
 The following endpoints are deprecated and were removed from the [Payments Gateway API](https://developers.vtex.com/docs/api-reference/payments-gateway-api) reference:
 
