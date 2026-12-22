@@ -1,9 +1,9 @@
 ---
 title: "Payments Gateway API: Cancellation, refund, and settlement routes deprecated"
-slug: "2026-12-15-payments-gateway-api-cancellation-refund-and-settlement-routes-deprecated"
+slug: "2026-12-23-payments-gateway-api-cancellation-refund-and-settlement-routes-deprecated"
 hidden: false
 type: "deprecated"
-createdAt: "2026-12-15T12:00:00.000Z"
+createdAt: "2026-12-23T12:00:00.000Z"
 excerpt: "Integrations that cancel, refund, or settle payments directly in the Payments Gateway API must migrate these operations to the Orders API in two phases: cancellation and refund routes by March 31, 2027, and the settlement route by June 30, 2027."
 ---
 
