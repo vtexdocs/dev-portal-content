@@ -4,7 +4,7 @@ slug: "2026-12-16-billing-api-new-endpoints-manage-credit-and-monitor-add-on-cos
 hidden: false
 type: "added"
 createdAt: "2026-12-16T16:46:00.000Z"
-updatedAt: "2026-12-16T16:46:00.000Z"
+updatedAt: "2026-12-17T16:46:00.000Z"
 excerpt: "Check your credit balance, transfer credit between companies of the same economic group, and monitor the Master Data add-on cost and coverage through the new Billing API."
 ---
 
