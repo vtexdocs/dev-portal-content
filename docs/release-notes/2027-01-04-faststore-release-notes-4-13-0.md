@@ -10,12 +10,11 @@ tags:
   - FastStore
 ---
 
-FastStore `v4.13.0` brings fixes to page loading, search, and cart, along with a new option to improve your store's accessibility. Pages no longer stay stuck on loading skeletons when a query fails, product listing and search pages avoid hydration errors, product pages load less code, and shoppers keep newly added cart items while their session starts. You can also turn on an optional `<main>` landmark to help keyboard and screen reader users reach the main content.
+FastStore `v4.13.0` brings fixes to page loading, search, and cart, along with a new option to improve your store's accessibility. Pages no longer get stuck on loading skeletons when a query fails; product listing and search pages avoid hydration errors; product pages load less code; and shoppers keep newly added cart items while their session starts. You can also turn on an optional `<main>` landmark to help keyboard and screen reader users reach the main content.
 
 For stores in the B2B Buyer Portal closed beta, buyers now see only the products covered by their contract.
 
 > ⚠️ Follow the instructions in [Updating the CLI package version](https://developers.vtex.com/docs/guides/faststore/developer-tools-updating-the-cli-package-version) to upgrade to `v4.13.0` and keep your store up to date with the following improvements.
-
 ## Features
 
 ### Help keyboard and screen reader users reach the main content (PR: [#3632](https://github.com/vtex/faststore/pull/3632))
@@ -36,9 +35,9 @@ Storefronts avoid sections staying stuck on loading skeletons when a query fails
 
 ### Shoppers keep newly added cart items while their session starts (PR: [#3639](https://github.com/vtex/faststore/pull/3639))
 
-Updated `isOrderFormStale` in `packages/api/src/platforms/vtex/resolvers/validateCart.ts` to treat an orderForm as up to date when the stored `cartEtag` matches the ETag computed for the same items with no session and the incoming request now carries a `vtex_session` cookie. On the first cart validation carrying the session, `bindEtagFromBeforeSession` rewrites `cartEtag` with the session ID so the empty-session ETag is accepted only once.
+Updated `isOrderFormStale` in `packages/api/src/platforms/vtex/resolvers/validateCart.ts` to treat an orderForm as up to date when the stored `cartEtag` matches the ETag computed for the same items with no session, and the incoming request now carries a `vtex_session` cookie. During the first cart validation that carries the session, `bindEtagFromBeforeSession` rewrites `cartEtag` with the session ID, so the empty-session ETag is accepted only once.
 
-This prevents first-time and returning shoppers from losing newly added browser cart items when an initial `validateCart` runs before `vtex_session` is available. No developer action is required beyond upgrading.
+This prevents first-time and returning shoppers from losing newly added items in the browser cart when an initial `validateCart` runs before `vtex_session` is available. No developer action is required beyond upgrading.
 
 ### Fewer catalog requests for invalid URLs (PR: [#3643](https://github.com/vtex/faststore/pull/3643))
 
@@ -54,4 +53,4 @@ Because brands and collections are always single-segment, invalid multi-segment 
 
 Updated `concatSelectedFacets` in `packages/api/src/platforms/vtex/utils/intelligentSearchRequest.ts` so positive `productClusterIds` facets coming from `vtex_segment` are sent with the Intelligent Search `and:` prefix (`and:productClusterIds`), while `not:` exclusion values keep the plain key after trimming.
 
-In B2B stores where a buyer's contract restricts the catalog via segment collections, shelves and pages configured with their own collection now intersect with the contract assortment instead of combining with OR and displaying products outside the contract. No developer action is required beyond upgrading.
+In B2B stores, where a buyer's contract restricts the catalog via segment collections, shelves, and pages configured with their own collection, these now intersect with the contract assortment instead of combining with OR and displaying products outside the contract. No developer action is required beyond upgrading.
