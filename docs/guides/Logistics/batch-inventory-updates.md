@@ -77,14 +77,37 @@ The CSV file must contain one row per SKU, warehouse, and account combination yo
 
 | **Field** | **Type** | **Required** | **Description** |
 | :--- | :--- | :--- | :--- |
-| `item_id` | string | Yes | SKU ID as registered in the catalog. Rows with a nonexistent SKU return the `UNKNOWN` error code. |
+| `item_id` | string | Yes | SKU ID as registered in the catalog. |
 | `account_name` | string | Yes | VTEX account name of the warehouse, exactly as it appears in the store URL (`https://{accountName}.myvtex.com`). |
 | `container_id` | string | Yes | Warehouse ID where the inventory update should be applied, as configured in **Warehouse & Inventory Management**. An incorrect or nonexistent ID causes the row to fail. |
 | `quantity` | integer | Yes | Number of units available for the SKU in the given warehouse. Must be a non-negative integer. Still required when `unlimited` is `true`, but the quantity value is ignored in that case. |
 | `unlimited` | boolean | No | Indicates whether the SKU has [unlimited inventory](https://help.vtex.com/docs/tutorials/managing-stock-items#inventory-information) (`true`) or a finite `quantity` (`false`). Use lowercase `true` or `false` only. Defaults to `false` when omitted. |
-| `lead_time` | string | No | Shipping [lead time](https://help.vtex.com/docs/tutorials/managing-stock-items#inventory-information) for the SKU at the warehouse, in ISO 8601 duration format (for example, `PT24H` for 24 hours or `PT0S` for immediate availability). Defaults to `0` when omitted. An invalid format causes the row to fail. |
+| `lead_time` | string | No | Shipping [lead time](https://help.vtex.com/docs/tutorials/managing-stock-items#inventory-information) for the SKU at the warehouse, in ISO 8601 duration format (for example, `PT24H` for 24 hours or `PT0S` for immediate availability) or in `d.hh:mm:ss` format. See [Lead time format](#lead-time-format). Defaults to `0` when omitted. An invalid format causes the row to fail. |
 
 > ❗ Do not rename, reorder, or remove the header columns. Submit every field in the order defined above.
+
+#### Lead time format
+
+The `lead_time` field uses the ISO 8601 duration format `PnDTnHnMnS`. The value starts with `P`, and the `T` separates days from hours, minutes, and seconds. Use the following examples as a reference:
+
+| **Value** | **Lead time** |
+| :--- | :--- |
+| `PT0S` | Immediate availability |
+| `PT90M` | 90 minutes |
+| `PT24H` | 24 hours |
+| `P1D` | 1 day |
+| `P1DT12H` | 1 day and 12 hours |
+
+>⚠️ Express lead time in days (`D`), hours (`H`), minutes (`M` after `T`), and seconds (`S`) only. Avoid years (`Y`) and months (`M` before `T`), since they don't have a fixed length.
+
+You can also use the `d.hh:mm:ss` format, where the day part is optional and hours range from `00` to `23`:
+
+| **Value** | **Lead time** |
+| :--- | :--- |
+| `00:00:00` | Immediate availability |
+| `10:00:00` | 10 hours |
+| `1.00:00:00` | 1 day |
+| `1.12:30:00` | 1 day, 12 hours, and 30 minutes |
 
 **CSV example:**
 
