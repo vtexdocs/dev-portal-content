@@ -75,7 +75,7 @@ Similarly, `{"!": {"in": [139, {"var": "collectionIds"}]}}` matches items outsid
 | `Exclude` | Removes the listed payment systems from matching items. |
 | `Include` | Restricts matching items to the listed payment systems. |
 
-All active rules that match an item are applied. Rules are applied in ascending priority order, and the order doesn't change the result. `Exclude` removes payment systems from the allowed set; `Include` only filters what remains and can't restore systems removed by an `Exclude` rule. When both actions match the same item, exclusion therefore prevails over inclusion: the item keeps the payment systems listed in the `Include` rule, minus those listed in the `Exclude` rule.
+All active rules that match an item are applied. Rules are applied in ascending priority order, and the order doesn't change the result. `Exclude` removes payment systems from the allowed set; `Include` only filters what remains and can't restore systems removed by an `Exclude` rule. When both actions match the same item, exclusion takes precedence over inclusion: the item keeps the payment systems listed in the `Include` rule, except those listed in the `Exclude` rule.
 
 Disabled rules are ignored. Payment systems not mentioned in any policy rule are always returned. Payment systems mentioned in a rule are returned normally when the rule condition isn't met.
 
@@ -230,7 +230,7 @@ Consider the following when reading the response:
 
 After validating the rule with the search endpoint, test the behavior in Checkout:
 
-1. Create a cart with [Get current or create a new cart](https://developers.vtex.com/docs/api-reference/checkout-api#get-/api/checkout/pub/orderForm) endpoint.
+1. Create a cart with the [Get current or create a new cart](https://developers.vtex.com/docs/api-reference/checkout-api#get-/api/checkout/pub/orderForm) endpoint.
 2. Add an item from the collection configured in the policy rule.
 3. Add a delivery address with the state configured in the policy rule.
 4. Inspect `paymentData.availableAssociations` in the `orderForm` response.
@@ -367,14 +367,14 @@ Expressions used in the scenarios:
 
 | Symptom | Likely cause | What to check |
 | --- | --- | --- |
-| Policy rules were created, but Checkout is not filtering payment systems. | The feature isn't enabled for the account. | Confirm the account enablement with VTEX Support or your VTEX representative. |
-| `POST /policy-rules` returns `401` or `403`. | API credentials do not have `ManageStore`. | Review the permissions assigned to the app key and app token. |
-| `GET /policy-rules` or `POST /search` returns `401` or `403`. | API credentials do not have `ViewPayments`. | Review the permissions assigned to the app key and app token. |
-| The rule was created, but the search result did not change. | The rule is disabled, the expression doesn't match the test item, or the wrong payment system ID was used. | Check `enabled`, `collectionIds`, `seller`, `shippingData.state`, and `paymentSystems` with `GET /policy-rules/{id}`. |
+| Policy rules were created, but Checkout isn't filtering payment systems. | The feature isn't enabled for the account. | Confirm the account enablement with VTEX Support or your VTEX representative. |
+| `POST /policy-rules` returns `401` or `403`. | API credentials don't have `ManageStore`. | Review the permissions assigned to the app key and app token. |
+| `GET /policy-rules` or `POST /search` returns `401` or `403`. | API credentials don't have `ViewPayments`. | Review the permissions assigned to the app key and app token. |
+| The rule was created, but the search result didn't change. | The rule is disabled, the expression doesn't match the test item, or the wrong payment system ID was used. | Check `enabled`, `collectionIds`, `seller`, `shippingData.state`, and `paymentSystems` with `GET /policy-rules/{id}`. |
 | A rule never applies, or a rule applies to all items. | The expression uses a variable name that doesn't exist, such as `shippingState`. | Use only `collectionIds`, `seller`, and `shippingData.state`. See [Context variables](#context-variables). |
 | The rule is rejected with `400`. | The request body is missing `expression`, `enabled`, `priority`, or `action`, or `action` has a value other than `Include` or `Exclude`. | Send all required fields and use `Include` or `Exclude` with this exact capitalization. |
 | The expression is rejected with `422`. | Invalid JSONLogic syntax, an unsupported operator, or more than 500 operators. | Validate the JSONLogic object against the [supported operators](#operators) and keep the expression within 500 operators. See [Error messages](#error-messages). |
-| The search endpoint returns the expected result, but the `orderForm` does not. | Checkout isn't using the payment policies contract for the account. | Confirm the account enablement and test with a fresh `orderForm`. |
+| The search endpoint returns the expected result, but the `orderForm` doesn't. | Checkout isn't using the payment policies contract for the account. | Confirm the account enablement and test with a fresh `orderForm`. |
 
 ### Error messages
 
