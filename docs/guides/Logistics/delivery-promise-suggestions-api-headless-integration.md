@@ -3,7 +3,7 @@ title: "Delivery Promise Suggestions API headless integration"
 slug: "delivery-promise-suggestions-api-headless-integration"
 hidden: false
 createdAt: "2026-03-05T00:00:00.000Z"
-updatedAt: "2026-03-05T00:00:00.000Z"
+updatedAt: "2026-12-22T00:00:00.000Z"
 excerpt: "This guide explains how to integrate the Delivery Promise Suggestions API into any storefront to display delivery promises and pickup options, creating meaningful visual indicators for shoppers."
 seeAlso:
  - "/docs/guides/delivery-promise"
@@ -17,6 +17,8 @@ seeAlso:
 [**Delivery Promise**](https://developers.vtex.com/docs/guides/delivery-promise) is VTEX's new solution that allows customers to view only the products they can buy in their shopping experience, considering both the product availability and valid shipping methods for their delivery address. To further enhance this experience, the [Delivery Promise Suggestions API](https://developers.vtex.com/docs/api-reference/delivery-promise-suggestions-api) allows you to highlight the most relevant delivery options directly in the storefront.
 
 In this guide, you will learn how to integrate the [Delivery Promise Suggestions API](https://developers.vtex.com/docs/api-reference/delivery-promise-suggestions-api) to display delivery promises and pickup options to shoppers in your [headless](https://developers.vtex.com/docs/guides/headless-commerce) storefront.
+
+> ℹ️ The Delivery Promise Suggestions API is a paid feature included in the [VTEX Discovery](https://help.vtex.com/en/docs/tutorials/vtex-discovery) pack. To use it, your store must have contracted this additional pack.
 
 ![delivery-promise](https://cdn.jsdelivr.net/gh/vtexdocs/dev-portal-content@main/docs/guides/Logistics/delivery-promise-suggestions-api-integration_1.png)
 

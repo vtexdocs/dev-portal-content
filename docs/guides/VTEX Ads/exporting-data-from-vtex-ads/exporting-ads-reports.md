@@ -4,8 +4,9 @@ slug: "exporting-ads-reports"
 excerpt: "Access and download platform data automatically through API endpoints with JSON or XLSX export options."
 hidden: false
 createdAt: "2026-06-18T00:00:00.000Z"
-updatedAt: "2026-12-14T00:00:00.000Z"
+updatedAt: "2026-12-15T00:00:00.000Z"
 ---
+
 Report export allows you to access and download platform information automatically, without the need for manual extraction through the interface. Report routes return data in JSON format by default. Most of them can also be exported as XLSX files by including the `download=true` parameter in the query. The [New to Brand reports](#new-to-brand-reports) return JSON only.
 
 > ℹ️ API Authentication
@@ -16,6 +17,14 @@ Report export allows you to access and download platform information automatical
 
 > ⚠️ Rate limit on Reports endpoints
 > Reports endpoints are limited to 100 requests per minute per account. This limit applies only to API Key-authenticated calls and does not affect normal platform use through the UI. Requests that exceed the limit return `429 Too Many Requests` and the error message `Rate limit exceeded for this account`. Wait for the next window before retrying. Spread large export workloads over time, including historical loads and full daily syncs. Contact [our support](https://help.vtex.com/en/tutorial/how-does-vtex-support-work--2eAT5EyOvaLoHdIWDVaxC3) if your integration needs a higher volume.
+
+## Language of XLSX exports
+
+When you call a report route with `download=true`, the XLSX file is generated in the language sent in the `Accept-Language` header: `pt-BR`, `en`, or `es`. Regional variants such as `en-US` or `es-AR`, and the base tag `pt`, are also accepted. When the header lists several languages, the supported language with the highest priority (`q` value) is used. For example, `fr, es;q=0.8` returns the file in Spanish. Without the header, with `*`, or when no listed language is supported, the file is generated in `pt-BR`.
+
+The language applies to the file's column headers, sheet names, status values, and file name (`Content-Disposition`). The report data, such as numbers, currency values, and names, doesn't change. Without `download=true`, the report data returned as JSON is the same in any language, and status values keep the API codes, such as `enabled`.
+
+For a request example, see [Advertisers](#advertisers). To check which endpoints accept the header, see the [VTEX Ads API reference](https://developers.vtex.com/docs/api-reference/vtex-ads-api).
 
 ## Reports
 
@@ -28,8 +37,9 @@ This endpoint allows you to search for information from all advertisers associat
 #### Request
 
 ```http
-GET https://api-retail-media.newtail.com.br/report/v2/advertisers?start_date=2025-01-01&end_date=2025-01-01 HTTP/1.1
+GET https://api-retail-media.newtail.com.br/report/v2/advertisers?start_date=2025-01-01&end_date=2025-01-01&download=true HTTP/1.1
 accept: application/json
+accept-language: en
 content-type: application/json
 x-app-id: <PUBLISHER_APP_ID>
 x-api-key: <API_KEY>
