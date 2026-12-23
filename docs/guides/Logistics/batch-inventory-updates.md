@@ -77,7 +77,7 @@ The CSV file must contain one row per SKU, warehouse, and account combination yo
 
 | **Field** | **Type** | **Required** | **Description** |
 | :--- | :--- | :--- | :--- |
-| `item_id` | string | Yes | SKU ID as registered in the catalog. Rows with a nonexistent SKU return the `UNKNOWN` error code. |
+| `item_id` | string | Yes | SKU ID as registered in the catalog. |
 | `account_name` | string | Yes | VTEX account name of the warehouse, exactly as it appears in the store URL (`https://{accountName}.myvtex.com`). |
 | `container_id` | string | Yes | Warehouse ID where the inventory update should be applied, as configured in **Warehouse & Inventory Management**. An incorrect or nonexistent ID causes the row to fail. |
 | `quantity` | integer | Yes | Number of units available for the SKU in the given warehouse. Must be a non-negative integer. Still required when `unlimited` is `true`, but the quantity value is ignored in that case. |
