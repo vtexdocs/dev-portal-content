@@ -36,7 +36,7 @@ Storefronts avoid sections staying stuck on loading skeletons when a query fails
 
 ### Shoppers keep newly added cart items while their session starts (PR: [#3639](https://github.com/vtex/faststore/pull/3639))
 
-Updated `isOrderFormStale` in `packages/api/src/platforms/vtex/resolvers/validateCart.ts` to treat an orderForm as up to date when the stored `cartEtag` matches the etag computed for the same items with no session and the incoming request now carries a `vtex_session` cookie. On the first cart validation carrying the session, `bindEtagFromBeforeSession` rewrites `cartEtag` with the session ID so the empty-session etag is accepted only once.
+Updated `isOrderFormStale` in `packages/api/src/platforms/vtex/resolvers/validateCart.ts` to treat an orderForm as up to date when the stored `cartEtag` matches the ETag computed for the same items with no session and the incoming request now carries a `vtex_session` cookie. On the first cart validation carrying the session, `bindEtagFromBeforeSession` rewrites `cartEtag` with the session ID so the empty-session ETag is accepted only once.
 
 This prevents first-time and returning shoppers from losing newly added browser cart items when an initial `validateCart` runs before `vtex_session` is available. No developer action is required beyond upgrading.
 
