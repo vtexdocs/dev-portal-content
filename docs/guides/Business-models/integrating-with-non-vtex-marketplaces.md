@@ -58,7 +58,7 @@ For unsupported marketplaces, consider developing a custom connector.
 * The integration requires unique business logic.
 * Volume justifies development investment.
 
-> ℹ️ To develop a custom marketplace integration, see the guides [External Marketplace Integration](https://developers.vtex.com/vtex-developer-docs/docs/external-marketplace-integration-guide) and [Integration app template](https://developers.vtex.com/docs/guides/external-marketplace-integration-app-template).
+> ℹ️ To develop a custom marketplace integration, see the guide [External Marketplace Integration](https://developers.vtex.com/docs/guides/external-marketplace-integration-guide).
 
 ### Defining sales channels
 
@@ -72,7 +72,7 @@ To define sales channels for your marketplace, follow the steps below:
 
 You can use the same sales channel to integrate with multiple marketplaces. [Requesting additional sales channels](https://help.vtex.com/docs/tutorials/requesting-an-additional-trade-policy) for marketplace integrations may incur a monthly fee.
 2. If you need specific settings, [create a new sales channel](https://help.vtex.com/docs/tutorials/creating-a-trade-policy) for your operations.
-3. Configure the sales channel with the appropriate settings for catalog, pricing, promotions, and logistics. For detailed configuration instructions, see [Configuring a marketplace trade policy](https://help.vtex.com/docs/tutorials/configuring-a-marketplace-trade-policy).
+3. Configure the sales channel with the appropriate settings for catalog, pricing, promotions, and logistics. For detailed configuration instructions, see [Configuring a marketplace sales channel](https://help.vtex.com/docs/tutorials/configuring-a-marketplace-trade-policy).
 
 ### Creating an affiliate
 

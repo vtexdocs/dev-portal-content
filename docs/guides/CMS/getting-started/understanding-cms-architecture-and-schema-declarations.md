@@ -130,6 +130,8 @@ The table below summarizes the key differences between schema declarations in th
 | **File extension** | `.json` | `.json` or `.jsonc` |
 | **Deployment** | Synced via `vtex cms sync`. | Uploaded via `vtex content upload-schema`. |
 
+> ℹ️ For the field types and the full list of widgets you can declare in the CMS, see [Supported fields and widgets in the CMS](https://developers.vtex.com/docs/guides/supported-fields-and-widgets-in-the-cms).
+
 ### Schema format comparison
 
 To understand the practical differences, let's compare how the same Banner component is defined in the CMS and the Headless CMS (legacy).
