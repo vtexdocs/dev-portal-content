@@ -23,7 +23,7 @@ In the table below, you will find every API request needed for each step of the 
 | [Cancellation by the Seller](#cancellation-by-the-seller) | <span class="api pg-type type-post">post</span><a href="https://developers.vtex.com/docs/api-reference/marketplace-protocol#post-/pvt/orders/-marketplaceOrderId-/cancel">Cancel Order</a>  | ⮕ Marketplace |
 | [Order invoicing (Marketplace Protocol)](#order-invoicing)                   | <span class="api pg-type type-post">post</span><a href="https://developers.vtex.com/docs/api-reference/marketplace-protocol#post-/pvt/orders/-marketplaceOrderId-/invoice">Send invoice</a>                     | ⮕ Marketplace  |
 | [Send tracking information](#order-tracking)       | <span class="api pg-type type-post">post</span><a href="https://developers.vtex.com/docs/api-reference/marketplace-protocol#post-/pvt/orders/-marketplaceOrderId-/invoice/-invoiceNumber-">Send tracking information</a>     | ⮕ Marketplace  |
-| [Update tracking status](#order-tracking)          | <span class="api pg-type type-post">post</span><a href="https://developers.vtex.com/docs/api-reference/marketplace-protocol#post-/pvt/orders/-marketplaceOrderId-/invoice/-invoiceNumber-/tracking">Update tracking status</a>         | ⮕ Marketplace  |
+| [Update tracking status](#order-tracking)          | <span class="api pg-type type-put">put</span><a href="https://developers.vtex.com/docs/api-reference/marketplace-protocol#put-/pvt/orders/-marketplaceOrderId-/invoice/-invoiceNumber-/tracking">Update tracking status</a>         | ⮕ Marketplace  |
 | [Send agreement for order modifications](#order-modifications)          | <span class="api pg-type type-post">post</span><a href="https://developers.vtex.com/docs/api-reference/marketplace-protocol#post-/pvt/orders/-participantOrderId-/changes/-changeRequestId-/send-agreement">Send agreement for order modifications</a>         | ⮕ Marketplace / ⬅ Seller  |
 
 >ℹ️ To help you test the integration requests and see in practice how they behave, we've assembled a Postman API Collection with the requests listed in this guide, including the necessary URLs, methods, headers, and example request bodies.[![Run in Postman](https://cdn.jsdelivr.net/gh/vtexdocs/dev-portal-content@main/docs/guides/Integration-Guides/external-seller-integration-guide/button_32.svg)](https://cdn.jsdelivr.net/gh/vtexdocs/dev-portal-content@main/images/external-seller-integration-connector-0.png)
@@ -152,7 +152,7 @@ Once the customer finishes their checkout, the marketplace needs to let the sell
 
 The marketplace notifies the seller about a new order through the <span class="pg-type type-post">post</span><span class="api"><a href="https://developers.vtex.com/docs/api-reference/marketplace-protocol-external-seller-fulfillment#post-/pvt/orders">Order Placement</a></span> endpoint, which needs to be implemented by the seller.
 
-The marketplace will send information such as the items contained in the cart, the client’s profile data, the shipping data, and the payment data. With that, the seller will be able to create the order in their own store.
+The marketplace sends an array of orders, including when the request contains a single order. Each entry contains the items, customer profile, shipping, and payment data for that order. Return an array with one response per order and include the seller-generated `orderId` in each entry. The marketplace uses that ID as `sellerOrderId` when it calls Authorize fulfillment.
 
 ## Order dispatching
 
@@ -166,7 +166,7 @@ The body of this request contains only one information: the `marketplaceOrderId`
 
 ## Order invoicing
 
-Once the fulfillment process is triggered and the invoice is issued by the seller, the invoice data must be sent to the marketplace. The seller sends this information through the <span class="pg-type type-post">post</span><span class="api"><a href="https://developers.vtex.com/docs/api-reference/orders-api#post-/api/oms/pvt/orders/-orderId-/invoice">Order Invoice Notification</a></span> request. The Order Invoice Notification and the Marketplace Protocol invoice and tracking endpoints [Send invoice](https://developers.vtex.com/docs/api-reference/marketplace-protocol#post-/pvt/orders/-marketplaceOrderId-/invoice), [Send tracking information](https://developers.vtex.com/docs/api-reference/marketplace-protocol#post-/pvt/orders/-marketplaceOrderId-/invoice/-invoiceNumber-), and [Update tracking status](https://developers.vtex.com/docs/api-reference/marketplace-protocol#post-/pvt/orders/-marketplaceOrderId-/invoice/-invoiceNumber-/tracking) are equivalent, because the `marketplaceServicesEndpoint` value is `{accountName}.{environment}.com.br/api/oms`, so both reach the same route; use the Marketplace Protocol endpoints when your integration reads the endpoint from the `marketplaceServicesEndpoint` variable sent by each marketplace, so one implementation works with many VTEX marketplaces, and use the Order Invoice Notification when you call the OMS URL directly.
+Once the fulfillment process is triggered and the invoice is issued by the seller, the invoice data must be sent to the marketplace. The seller sends this information through the <span class="pg-type type-post">post</span><span class="api"><a href="https://developers.vtex.com/docs/api-reference/orders-api#post-/api/oms/pvt/orders/-orderId-/invoice">Order Invoice Notification</a></span> request. [Send invoice](https://developers.vtex.com/docs/api-reference/marketplace-protocol#post-/pvt/orders/-marketplaceOrderId-/invoice) reaches the same OMS endpoint when you append its path to the `marketplaceServicesEndpoint` received during order placement. That base URL includes `/api/oms`.
 
 ## Order tracking
 
@@ -176,7 +176,7 @@ The same endpoint called by the seller to send the invoice is used to send the o
 - Tracking identifier
 - Tracking URL
 
-In this case, the <span class="pg-type type-post">post</span><span class="api"><a href="https://developers.vtex.com/docs/api-reference/orders-api#post-/api/oms/pvt/orders/-orderId-/invoice">Order Invoice Notification</a></span> should happen once the seller delivers the package to the carrier and receives the tracking data from it.
+Once the invoice has a tracking number, send tracking events with [Update tracking status](https://developers.vtex.com/docs/api-reference/marketplace-protocol#put-/pvt/orders/-marketplaceOrderId-/invoice/-invoiceNumber-/tracking). Append `/pvt/orders/{marketplaceOrderId}/invoice/{invoiceNumber}/tracking` to `marketplaceServicesEndpoint` and use `PUT`. Tracking events can omit `city` and `state` when the carrier does not provide them.
 
 ## Order modifications
 
